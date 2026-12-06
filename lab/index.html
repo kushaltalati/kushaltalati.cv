@@ -233,12 +233,17 @@ html:not(.js) .rv{opacity:1;transform:none}
 .verdict.show{opacity:1;transform:translate(-50%,-50%)}
 .verdict b{display:block;font:800 clamp(40px,7vw,84px)/.9 var(--sans);font-stretch:75%;text-transform:uppercase}
 .verdict span{display:block;margin-top:10px}
-.balloon{position:fixed;bottom:-90px;z-index:94;width:34px;height:42px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:rise 5.5s ease-in forwards}
+.balloon{position:fixed;bottom:-90px;animation-fill-mode:both!important;z-index:94;width:34px;height:42px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:rise 5.5s ease-in forwards}
 .balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:currentColor;opacity:.5}
-@keyframes rise{to{transform:translate(var(--dx),-125vh) rotate(var(--r))}}
+@keyframes rise{to{transform:translate(var(--dx),var(--up,-125vh)) rotate(var(--r))}}
 #thread{position:absolute;left:0;top:0;width:100%;z-index:50;pointer-events:none;overflow:visible}
 #thread path{fill:none;stroke:url(#tg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .35s linear}
 #thread circle{fill:var(--accent);transition:cx .35s linear,cy .35s linear}
+.track{position:relative}
+#tthread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;display:none}
+#tthread path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tthread circle{fill:var(--accent)}
+@media (min-width:901px){.bar{display:none}}
 .mail{border-bottom-color:transparent!important}
 .contact{padding-bottom:96px}
 @media (max-width:700px){.clock{margin-left:auto;padding:8px 10px;white-space:nowrap}.clock::before{display:none}.nav nav a:first-child{display:none}.dex{margin-left:0!important}.board a{width:46px}.board .tot{padding:0 9px;font-size:15px}}
@@ -330,6 +335,7 @@ html:not(.js) .rv{opacity:1;transform:none}
     <div class="pin">
       <h2 class="lab mono"><span>C — Selected builds</span><span>Keep scrolling →</span></h2>
       <div class="track" id="track">
+        <svg id="tthread" aria-hidden="true"><path id="ttp"/><circle id="ttc" r="5"/></svg>
 
         <article class="panel intro">
           <span class="tag mono">Six of them</span>
@@ -586,7 +592,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 })();
 </script>
 <script>if(location.hostname==='kushaltalati.cv')try{fetch('https://kt-views.kushal-bt21.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){})}catch(e){}</script>
-<svg id="thread" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b2e"/></linearGradient></defs><path id="tp"/><circle id="tc" r="5"/></svg>
+<svg id="thread" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b2e"/></linearGradient></defs><path id="tp"/><path id="tp2"/><circle id="tc" r="5"/></svg>
 <div class="board" id="board" aria-label="Sections read">
   <a href="#about" data-s="about"><b>A</b><i>--:--</i></a><a href="#work" data-s="work"><b>B</b><i>--:--</i></a><a href="#builds" data-s="builds"><b>C</b><i>--:--</i></a><a href="#numbers" data-s="numbers"><b>D</b><i>--:--</i></a><a href="#contact" data-s="contact"><b>E</b><i>--:--</i></a><span class="tot" id="tot">0 / 5</span>
 </div>
@@ -599,59 +605,103 @@ html:not(.js) .rv{opacity:1;transform:none}
   function mmss(ms){ var s = Math.floor(ms / 1000), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
   setInterval(function(){ var left = Math.max(0, 18000 - Math.floor((Date.now() - t0) / 1000)), h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60; clock.textContent = h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }, 1000);
 
+  /* balloons are fixed to the screen: once released they rise on their own, whatever the scroll does */
   var COL = ['#ff5b2e', '#ffd23f', '#2fbf71', '#5aa9ff', '#ece7dc'];
-  function balloon(i, x){
+  function balloon(i, x, y, delay){
     if (reduce) return;
     var b = document.createElement('i'); b.className = 'balloon';
-    b.style.left = x + 'px'; b.style.background = b.style.color = COL[i % COL.length];
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.bottom = 'auto';
+    b.style.background = b.style.color = COL[i % COL.length];
     b.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); b.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg');
-    document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 6000);
+    b.style.setProperty('--up', -(y + 160) + 'px'); b.style.animationDelay = (delay || 0) + 'ms';
+    document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 7000 + (delay || 0));
   }
-  function solve(cell, i){
+  function solve(cell, i, edgeY){
     var id = cell.dataset.s; if (solved[id]) return; solved[id] = 1; nsolved++;
     var t = Date.now() - t0;
     cell.classList.add('ok'); cell.querySelector('i').textContent = mmss(t);
     $('tot').textContent = nsolved + ' / 5';
-    var r = cell.getBoundingClientRect(); balloon(i, r.left + r.width / 2 - 17);
+    /* released at the line where the section ends */
+    var y = Math.min(innerHeight - 30, edgeY - 21);
+    balloon(i, innerWidth * (0.18 + Math.random() * 0.14), y, 0);
+    balloon(i, innerWidth * (0.44 + Math.random() * 0.12), y, 160);
+    balloon(i, innerWidth * (0.70 + Math.random() * 0.14), y, 320);
     if (nsolved === 5) {
       $('vtxt').textContent = '5 / 5 solved · ' + mmss(t) + ' · thanks for reading';
       var v = $('verdict'); v.classList.add('show'); setTimeout(function(){ v.classList.remove('show'); }, 3600);
-      for (var k = 0; k < 14; k++) (function(k){ setTimeout(function(){ balloon(k, Math.random() * (innerWidth - 40)); }, k * 140); })(k);
+      for (var k = 0; k < 14; k++) balloon(k, Math.random() * (innerWidth - 40), innerHeight + 10, 300 + k * 140);
     }
   }
 
-  /* the thread: one line from the dot after the name to the email */
-  var svg = $('thread'), path = $('tp'), tip = $('tc'), grad = $('tg'), total = 0, H = 0;
+  /* the thread: one line from the dot after the name to the email.
+     On wide screens it turns and runs sideways with the builds gallery. */
+  var svg = $('thread'), pre = $('tp'), post = $('tp2'), tip = $('tc'), grad = $('tg');
+  var tsvg = $('tthread'), tpath = $('ttp'), ttip = $('ttc'), track = $('track'), builds = $('builds');
+  var wide = matchMedia('(min-width:901px)'), L1 = 0, L2 = 0, LT = 0, vert = 0, H = 0, g = 10, trackW = 0, yPost = 0;
   function oy(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function build(){
     var de = document.documentElement, W = de.clientWidth; H = de.scrollHeight;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
-    var hero = $('top'), pad = parseFloat(getComputedStyle(hero).paddingLeft), g = Math.max(7, pad * 0.42), sy = scrollY;
+    var hero = $('top'), pad = parseFloat(getComputedStyle(hero).paddingLeft), sy = scrollY; g = Math.max(7, pad * 0.42);
     var em = document.querySelector('h1 em').getBoundingClientRect(), dx = em.left + em.width * 0.5, dy = em.bottom + sy - em.height * 0.16;
     var yA = $('about').offsetTop + Math.min(44, pad), R = Math.min(26, g * 2), xr = W - g;
     var d = 'M' + dx + ',' + (dy + 6) + ' C' + dx + ',' + (dy + 70) + ' ' + xr + ',' + (dy + 10) + ' ' + xr + ',' + (dy + 110);
     d += ' L' + xr + ',' + (yA - R) + ' Q' + xr + ',' + yA + ' ' + (xr - R) + ',' + yA + ' L' + (g + R) + ',' + yA + ' Q' + g + ',' + yA + ' ' + g + ',' + (yA + R);
     [].forEach.call(document.querySelectorAll('#work .row'), function(row){ var y = oy(row) + 30; d += ' L' + g + ',' + y + ' l' + (pad * 0.34) + ',0 l0,9 l-' + (pad * 0.34) + ',0'; });
     var me = document.querySelector('.mail'), m = me.getBoundingClientRect(), my = oy(me) + me.offsetHeight - 3;
-    d += ' L' + g + ',' + (my - R) + ' Q' + g + ',' + my + ' ' + (g + R) + ',' + my + ' L' + m.right + ',' + my;
-    path.setAttribute('d', d); total = path.getTotalLength();
-    path.style.strokeDasharray = total; 
+    var tail = ' L' + g + ',' + (my - R) + ' Q' + g + ',' + my + ' ' + (g + R) + ',' + my + ' L' + m.right + ',' + my;
+    if (wide.matches) {
+      /* 1: down to the top of the gallery */
+      d += ' L' + g + ',' + oy(track);
+      /* 2: inside the gallery, down the first panel's edge then sideways along the bottom */
+      var th = track.offsetHeight, yl = th - 12; trackW = track.scrollWidth;
+      tsvg.style.display = 'block'; tsvg.setAttribute('viewBox', '0 0 ' + trackW + ' ' + th); tsvg.style.width = trackW + 'px'; tsvg.style.height = th + 'px';
+      var td = 'M' + g + ',0 L' + g + ',' + (yl - R) + ' Q' + g + ',' + yl + ' ' + (g + R) + ',' + yl;
+      [].forEach.call(track.querySelectorAll('.panel'), function(pn, k){ if (!k) return; var x = pn.offsetLeft; td += ' L' + (x - 7) + ',' + yl + ' l0,-11 l14,0 l0,11'; });
+      td += ' L' + (trackW - g) + ',' + yl;
+      tpath.setAttribute('d', td); LT = tpath.getTotalLength(); tpath.style.strokeDasharray = LT;
+      vert = (yl - R) + R * 1.3;
+      /* 3: out of the gallery on the right, across, then down to the email */
+      var bB = builds.offsetTop + builds.offsetHeight, yC = $('contact').offsetTop + Math.min(44, pad); yPost = bB - 14;
+      var d2 = 'M' + xr + ',' + yPost + ' L' + xr + ',' + (yC - R) + ' Q' + xr + ',' + yC + ' ' + (xr - R) + ',' + yC + ' L' + (g + R) + ',' + yC + ' Q' + g + ',' + yC + ' ' + g + ',' + (yC + R) + tail;
+      post.setAttribute('d', d2); L2 = post.getTotalLength(); post.style.strokeDasharray = L2; post.style.display = '';
+    } else {
+      d += tail; tsvg.style.display = 'none'; post.style.display = 'none'; L2 = 0; LT = 0;
+    }
+    pre.setAttribute('d', d); L1 = pre.getTotalLength(); pre.style.strokeDasharray = L1;
     var n = $('numbers'), a = n.offsetTop / H, b = (n.offsetTop + n.offsetHeight) / H;
     grad.setAttribute('y2', H);
     grad.innerHTML = '<stop offset="0" stop-color="#ff5b2e"/><stop offset="' + a + '" stop-color="#ff5b2e"/><stop offset="' + a + '" stop-color="#0b0b0d"/><stop offset="' + b + '" stop-color="#0b0b0d"/><stop offset="' + b + '" stop-color="#ff5b2e"/><stop offset="1" stop-color="#ff5b2e"/>';
   }
-  function lenAtY(y){ var lo = 0, hi = total; for (var i = 0; i < 16; i++) { var mid = (lo + hi) / 2; if (path.getPointAtLength(mid).y < y) lo = mid; else hi = mid; } return lo; }
+  function lenAt(p, total, v, axis){ var lo = 0, hi = total; for (var i = 0; i < 16; i++) { var mid = (lo + hi) / 2; if (p.getPointAtLength(mid)[axis] < v) lo = mid; else hi = mid; } return lo; }
   function update(){
-    var atEnd = scrollY + innerHeight >= H - 6, L = reduce || atEnd ? total : (scrollY < 4 ? 0 : lenAtY(scrollY + innerHeight * 0.6));
-    path.style.strokeDashoffset = total - L;
-    var p = path.getPointAtLength(L); tip.setAttribute('cx', p.x); tip.setAttribute('cy', p.y); tip.style.opacity = L > 0 ? 1 : 0;
-    var onNum = (function(){ var n = $('numbers'); return p.y >= n.offsetTop && p.y <= n.offsetTop + n.offsetHeight; })();
-    tip.style.fill = onNum ? '#0b0b0d' : '#ff5b2e';
-    board.classList.toggle('show', scrollY > innerHeight * 0.45);
+    var vh = innerHeight, atEnd = scrollY + vh >= H - 6, target = scrollY + vh * 0.6, active = 'pre';
+    var a = reduce ? L1 : (scrollY < 4 ? 0 : (atEnd && !L2 ? L1 : lenAt(pre, L1, target, 'y')));
+    pre.style.strokeDashoffset = L1 - a;
+    if (L2) {
+      var br = builds.getBoundingClientRect(), tr = track.getBoundingClientRect(), dist = Math.max(1, trackW - innerWidth);
+      var p = Math.max(0, Math.min(1, -br.top / dist));
+      /* the downward part finishes as the gallery pins; after that the line follows the sideways scroll */
+      var lead = vh * 0.6 - (tr.top - br.top), q = Math.max(0, Math.min(1, (lead - br.top) / Math.max(1, lead)));
+      var t = reduce ? LT : (p > 0 ? Math.max(vert, lenAt(tpath, LT, g + p * (trackW - 2 * g), 'x')) : q * vert);
+      if (p >= 1) t = LT;
+      tpath.style.strokeDashoffset = LT - t;
+      var tp = tpath.getPointAtLength(t); ttip.setAttribute('cx', tp.x); ttip.setAttribute('cy', tp.y);
+      var b = reduce || atEnd ? L2 : (target <= yPost || p < 1 ? 0 : lenAt(post, L2, target, 'y'));
+      post.style.strokeDashoffset = L2 - b;
+      if (b > 0) { active = 'post'; a = b; } else if (t > 0) active = 'track';
+      ttip.style.opacity = active === 'track' ? 1 : 0;
+    }
+    var path = active === 'post' ? post : pre, pt = path.getPointAtLength(a);
+    tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y); tip.style.opacity = active !== 'track' && a > 0 ? 1 : 0;
+    var n = $('numbers'); tip.style.fill = pt.y >= n.offsetTop && pt.y <= n.offsetTop + n.offsetHeight ? '#0b0b0d' : '#ff5b2e';
+
+    board.classList.toggle('show', scrollY > vh * 0.45);
     cells.forEach(function(c, i){
-      var el = $(c.dataset.s), r = el.getBoundingClientRect();
-      c.classList.toggle('now', !solved[c.dataset.s] && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.6);
-      if (c.dataset.s === 'contact' ? atEnd : r.bottom < innerHeight * 0.9) solve(c, i);
+      var r = $(c.dataset.s).getBoundingClientRect(), last = c.dataset.s === 'contact';
+      /* a section is done the moment its end line comes into view */
+      if (last ? atEnd : r.bottom <= vh - 8) solve(c, i, last ? vh : r.bottom);
+      c.classList.toggle('now', !solved[c.dataset.s] && r.top < vh * 0.6 && r.bottom > vh * 0.6);
     });
   }
   function both(){ build(); update(); }
