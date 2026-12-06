@@ -18,6 +18,7 @@
 :root{
   --red:#d83a34;--red2:#b32a26;--red3:#8f1f1c;--navy:#1d2433;--ink:#232a3a;--muted:#5c6577;--faint:#8a92a3;
   --paper:#f3f1ea;--panel:#fff;--line:#d9d5c8;--screen:#e9f1e3;--screen2:#d5e2cd;--gold:#f2c230;--blue:#3aa0f0;
+  --shadow:#1d2433;
   --px:"Press Start 2P",ui-monospace,monospace;--sans:"Inter",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
@@ -49,7 +50,7 @@ section{padding:70px 0 0}
 
 /* trainer card */
 .hero{padding:44px 0 0}
-.tcard{background:linear-gradient(135deg,#fdfcf8,#eef2f8);border:3px solid var(--navy);border-radius:18px;box-shadow:8px 8px 0 var(--navy);overflow:hidden}
+.tcard{background:linear-gradient(135deg,#fdfcf8,#eef2f8);border:3px solid var(--navy);border-radius:18px;box-shadow:8px 8px 0 var(--shadow);overflow:hidden}
 .tcard-head{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;padding:12px 22px;font:10px var(--px)}
 .tcard-head span:last-child{color:var(--gold)}
 .tcard-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;padding:30px 30px 28px}
@@ -61,16 +62,16 @@ section{padding:70px 0 0}
 .rows dt{font:8.5px var(--px);color:var(--faint);text-transform:uppercase}
 .rows dd{margin:0;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{font:700 14.5px var(--sans);text-decoration:none;padding:11px 18px;border-radius:10px;border:2.5px solid var(--navy);color:var(--navy);background:#fff;box-shadow:3px 3px 0 var(--navy);transition:transform .1s,box-shadow .1s}
-.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--navy)}
+.btn{font:700 14.5px var(--sans);text-decoration:none;padding:11px 18px;border-radius:10px;border:2.5px solid var(--navy);color:var(--navy);background:#fff;box-shadow:3px 3px 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 .btn.red{background:var(--red);color:#fff}
 .avatar{background:var(--screen);border:3px solid var(--navy);border-radius:12px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background-image:linear-gradient(var(--screen2) 1px,transparent 1px),linear-gradient(90deg,var(--screen2) 1px,transparent 1px);background-size:14px 14px}
-.avatar canvas{width:168px;height:168px;image-rendering:pixelated}
+.avatar canvas{width:144px;height:180px;image-rendering:pixelated}
 .avatar p{margin:0;font:8.5px/1.8 var(--px);color:#3d5a3a;text-align:center}
 
 /* badges */
-.badges{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;background:var(--panel);border:3px solid var(--navy);border-radius:16px;padding:22px 18px;box-shadow:6px 6px 0 var(--navy)}
+.badges{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;background:var(--panel);border:3px solid var(--navy);border-radius:16px;padding:22px 18px;box-shadow:6px 6px 0 var(--shadow)}
 .badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px}
 .badge svg{width:62px;height:62px;transition:transform .25s;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 .badge:hover svg{transform:rotate(-10deg) scale(1.12)}
@@ -78,7 +79,7 @@ section{padding:70px 0 0}
 .badge span{font-size:12px;line-height:1.3;color:var(--muted)}
 
 /* dex */
-.dex{display:grid;grid-template-columns:330px minmax(0,1fr);border:3px solid var(--navy);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--navy);background:var(--panel);min-height:560px}
+.dex{display:grid;grid-template-columns:330px minmax(0,1fr);border:3px solid var(--navy);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--shadow);background:var(--panel);min-height:560px}
 .dex-side{position:relative;background:var(--red)}
 .dex-list{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:7px;overflow-y:auto}
 .dex-list button{display:grid;grid-template-columns:34px 46px 1fr;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font:600 14.5px var(--sans);padding:7px 10px;cursor:pointer}
@@ -128,7 +129,7 @@ section{padding:70px 0 0}
 .box p{margin:0 0 8px;color:#394154}
 
 /* dialogue */
-.talk{background:#fff;border:4px solid var(--navy);border-radius:14px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #9aa3b5,8px 8px 0 var(--navy);padding:30px 34px}
+.talk{background:#fff;border:4px solid var(--navy);border-radius:14px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #9aa3b5,8px 8px 0 var(--shadow);padding:30px 34px}
 .talk p{font:700 clamp(19px,2.6vw,26px)/1.45 var(--sans);color:var(--navy);margin:0 0 20px;min-height:2.9em;letter-spacing:-.01em}
 .talk p::after{content:"▼";font-size:.6em;color:var(--red);margin-left:8px;animation:bounce .8s steps(2) infinite;display:inline-block}
 @keyframes bounce{50%{transform:translateY(4px)}}
@@ -162,8 +163,8 @@ footer a{color:#fff}
 .tback b{font:700 16px/1.3 var(--sans);color:var(--navy)}
 
 .starter{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.pick{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--panel);border:3px solid var(--navy);border-radius:16px;padding:24px 16px 20px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:5px 5px 0 var(--navy);transition:transform .12s,box-shadow .12s}
-.pick:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--navy)}
+.pick{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--panel);border:3px solid var(--navy);border-radius:16px;padding:24px 16px 20px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:5px 5px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+.pick:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--shadow)}
 .pick[aria-pressed=true]{background:#fff6d6}
 .pick b{font:800 19px var(--sans);color:var(--navy)}
 .pick span{font-size:14px;color:var(--muted);line-height:1.4}
@@ -180,7 +181,7 @@ button.badge[aria-pressed=true]{background:#fff6d6;box-shadow:inset 0 0 0 2.5px 
 button.badge[aria-pressed=true] svg{animation:spin .7s cubic-bezier(.3,.7,.3,1)}
 @keyframes spin{to{transform:rotateY(360deg)}}
 
-.grass{position:relative;background:linear-gradient(#bfe3a4,#9fd27f);border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--navy);padding:26px 20px 0;overflow:hidden}
+.grass{position:relative;background:linear-gradient(#bfe3a4,#9fd27f);border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:26px 20px 0;overflow:hidden}
 .grass p{margin:0 0 20px;font:8.5px/1.9 var(--px);color:#27502a}
 .tufts{display:grid;grid-template-columns:repeat(14,1fr);gap:0}
 .tuft{position:relative;height:58px;border:0;background:none;cursor:pointer;padding:0}
@@ -211,11 +212,9 @@ button.badge[aria-pressed=true] svg{animation:spin .7s cubic-bezier(.3,.7,.3,1)}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b0f18}
 .pad .a{background:var(--red);border-radius:99px;padding:13px 18px 12px}
 .pad span{font:8px/1.8 var(--px);color:#587455}
-.complete{margin:18px 0 0;background:var(--gold);border:3px solid var(--navy);border-radius:12px;padding:16px 20px;font:700 16.5px/1.5 var(--sans);color:var(--navy);box-shadow:5px 5px 0 var(--navy)}
+.complete{margin:18px 0 0;background:var(--gold);border:3px solid var(--navy);border-radius:12px;padding:16px 20px;font:700 16.5px/1.5 var(--sans);color:var(--navy);box-shadow:5px 5px 0 var(--shadow)}
 .complete[hidden]{display:none}
 
-#walker{position:absolute;left:-6px;top:0;width:36px;height:36px;image-rendering:pixelated;z-index:2;background:var(--paper);border-radius:8px;transition:top .12s linear;pointer-events:none}
-.stop.passed::before{background:var(--red)}
 
 dialog#wild{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));color:var(--ink)}
 dialog#wild::backdrop{background:rgba(20,26,40,.72)}
@@ -240,6 +239,90 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 .wmenu button.go{background:var(--red);color:#fff}
 .wmenu button[disabled]{opacity:.45;cursor:default}
 
+/* top-bar toggles */
+.tog{flex:none;font:8px var(--px);color:#fff;background:rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.55);border-radius:7px;padding:8px 9px 7px;cursor:pointer;white-space:nowrap}
+.tog:hover{background:rgba(0,0,0,.4)}
+.tog[aria-pressed=true]{background:#fff;color:var(--red2);border-color:#fff}
+
+/* evolution */
+.evo{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:8px}
+.stage{background:var(--panel);border:3px solid var(--navy);border-radius:14px;padding:20px 18px;box-shadow:5px 5px 0 var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .3s}
+.stage .spr{height:132px;display:flex;align-items:flex-end;margin-bottom:12px}
+.stage canvas{image-rendering:pixelated;transition:filter .3s}
+.stage small{font:8px var(--px);color:var(--red2)}
+.stage b{font:800 21px/1.2 var(--sans);color:var(--navy);margin:8px 0 6px;letter-spacing:-.015em}
+.stage p{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.stage dl{margin:auto 0 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stage dl div{border:2px solid var(--line);border-radius:8px;padding:7px 4px;background:#fff}
+.stage dt{font:6.5px/1.5 var(--px);color:var(--faint)}
+.stage dd{margin:3px 0 0;font:800 15px var(--sans);color:var(--navy)}
+.speed{width:100%;height:12px;border:2.5px solid var(--navy);border-radius:99px;margin-top:12px;background:#fff;overflow:hidden}
+.speed i{display:block;height:100%;width:var(--w);background:var(--c);transition:width .8s}
+.stage .cap2{font:7px/1.6 var(--px);color:var(--faint);margin-top:6px}
+.stage.locked b,.stage.locked p,.stage.locked dl,.stage.locked .speed,.stage.locked .cap2{visibility:hidden}
+.stage.locked canvas{filter:brightness(0) opacity(.55)}
+.stage.locked small::after{content:" · ???"}
+.stage.flash canvas{animation:evoflash .22s steps(1) 7}
+@keyframes evoflash{50%{filter:brightness(0) invert(1)}}
+.evo .arr{align-self:center;font:16px var(--px);color:var(--red);text-align:center}
+.fine{font-size:13px;color:var(--faint);margin:14px 2px 0}
+
+/* gyms */
+.gyms{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.gym{background:var(--panel);border:3px solid var(--navy);border-radius:14px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden}
+.roof{background:repeating-linear-gradient(90deg,var(--c) 0 22px,color-mix(in srgb,var(--c) 82%,#000) 22px 44px);border-bottom:3px solid var(--navy);padding:16px 20px 13px;font:10.5px/1.6 var(--px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.gym-body{padding:20px 22px 22px}
+.gstat{display:inline-block;font:8px var(--px);padding:6px 9px 5px;border-radius:6px;background:var(--navy);color:#fff;margin-bottom:12px}
+.gstat.live{background:#2f9c4a}
+.gym h3{font:800 21px/1.2 var(--sans);margin:0 0 3px;color:var(--navy);letter-spacing:-.015em}
+.gym .org{color:var(--muted);margin:0 0 14px;font-size:15px}
+.gym summary{list-style:none;display:inline-block;cursor:pointer;font:9px var(--px);color:#fff;background:var(--red);border:3px solid var(--navy);border-radius:9px;padding:11px 14px 10px;box-shadow:0 4px 0 #0b0f18}
+.gym summary::-webkit-details-marker{display:none}
+.gym details[open] summary{background:var(--navy)}
+.gym ol{margin:16px 0 0;padding:0;list-style:none}
+.gym li{position:relative;padding:9px 0 9px 34px;border-top:2px dashed var(--line);color:#394154;opacity:0;animation:clear .35s ease-out forwards;animation-delay:calc(var(--k)*.28s)}
+.gym li::before{content:"✓";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:#2f9c4a;color:#fff;font:700 13px/22px var(--sans);text-align:center}
+@keyframes clear{from{opacity:0;transform:translateX(-10px)}to{opacity:1}}
+.earned{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:2.5px solid var(--navy);border-radius:10px;background:#fff6d6;font-weight:700;color:var(--navy);opacity:0;animation:clear .35s ease-out forwards;animation-delay:calc(var(--k)*.28s)}
+.earned svg{width:40px;height:40px;flex:none}
+.earned small{display:block;font:7.5px var(--px);color:var(--red2);margin-bottom:5px}
+
+/* region map */
+.map{position:relative;border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;background:#7cc4ee}
+.map svg{display:block;width:100%;height:auto}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3.5px solid var(--navy);background:#fff;cursor:pointer;padding:0;z-index:2}
+.pin::after{content:attr(data-l);position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font:7.5px var(--px);color:var(--navy);background:rgba(255,255,255,.9);border:2px solid var(--navy);border-radius:5px;padding:5px 6px 4px;white-space:nowrap}
+.pin.left::after{left:auto;right:calc(100% + 6px)}
+.pin:hover,.pin[aria-pressed=true]{background:var(--gold)}
+.pin[aria-pressed=true]{animation:ping 1.2s ease-out infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 rgba(242,194,48,.8)}to{box-shadow:0 0 0 16px rgba(242,194,48,0)}}
+#hiker{position:absolute;width:32px;height:40px;margin:-48px 0 0 -16px;image-rendering:pixelated;z-index:3;pointer-events:none;transition:left 1s cubic-bezier(.4,0,.2,1),top 1s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+#hiker.moving{animation:stepy .25s steps(2) infinite}
+@keyframes stepy{50%{transform:translateY(-4px)}}
+.stops{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stops button{font:8.5px var(--px);border:2.5px solid var(--navy);border-radius:7px;background:#fff;color:var(--navy);padding:8px 10px 7px;cursor:pointer}
+.stops button[aria-pressed=true]{background:var(--navy);color:#fff}
+
+/* night */
+html[data-time=night]{--paper:#10152a;--shadow:#04060d}
+html[data-time=night] body{background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:190px 170px,130px 110px;background-position:20px 40px,80px 10px;background-attachment:fixed}
+html[data-time=night] .h{color:#eef1fb}
+html[data-time=night] h2{color:#ff8c84}
+html[data-time=night] .fine{color:#9aa4c0}
+html[data-time=night] .dex-bar .count{color:#ffd76a}
+html[data-time=night] .evo .arr{color:#ffd76a}
+html[data-time=night] .grass{background:linear-gradient(#2f5a45,#244a39)}
+html[data-time=night] .grass p{color:#cfe8d0}
+html[data-time=night] .arena{background:linear-gradient(#18204a 0 46%,#2c5a44 46%)}
+html[data-time=night] .map{background:#1d3566}
+html[data-time=night] .map .land{fill:#3f7a52}
+html[data-time=night] .map .wave{stroke:#35508c}
+html[data-time=night] .top{box-shadow:0 3px 0 rgba(0,0,0,.4)}
+body,.map,.grass,.arena{transition:background-color .5s}
+
+@media (max-width:900px){.evo{grid-template-columns:minmax(0,1fr)}.evo .arr{transform:rotate(90deg);padding:4px 0}.gyms{grid-template-columns:minmax(0,1fr)}.pin{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}.pin::after{display:none}#hiker{width:24px;height:30px;margin:-36px 0 0 -12px}.tog{padding:7px 6px 6px;font-size:7px}}
+@media (prefers-reduced-motion:reduce){.gym li,.earned{animation:none;opacity:1}#hiker{transition:none}.pin[aria-pressed=true],.stage.flash canvas{animation:none}}
+
 @media (max-width:900px){.starter{grid-template-columns:1fr}.pick{flex-direction:row;text-align:left}.tufts{grid-template-columns:repeat(8,1fr)}.tuft:nth-child(n+9){display:none}.tback{grid-template-columns:1fr}.dex-bar .count{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.tcard{transform:none}.cap,.tuft i,.tuft::before,.tuft::after,.arena canvas,button.badge svg{animation:none!important}}
 
@@ -257,7 +340,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 @media (max-width:540px){
   .wrap{padding:0 16px}
   section{padding-top:54px}
-  .tcard{box-shadow:5px 5px 0 var(--navy)}.tcard-body{padding:22px 18px}
+  .tcard{box-shadow:5px 5px 0 var(--shadow)}.tcard-body{padding:22px 18px}
   .rows div{grid-template-columns:1fr;gap:2px}
   .badges{grid-template-columns:1fr 1fr}
   .entry{padding:20px 18px}.entry h3{font-size:24px}
@@ -278,10 +361,13 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     <nav aria-label="Sections">
       <a href="#badges" class="opt">Badges</a>
       <a href="#dex">Dex</a>
-      <a href="#journey" class="opt">Journey</a>
+      <a href="#gyms" class="opt">Gyms</a>
+      <a href="#map" class="opt">Map</a>
       <a href="#contact">Contact</a>
       <a href="/" class="back">Main site</a>
     </nav>
+    <button type="button" class="tog" id="timeb" aria-pressed="false" aria-label="Switch between day and night">DAY</button>
+    <button type="button" class="tog" id="sndb" aria-pressed="false" aria-label="Sound effects">SOUND OFF</button>
   </div>
 </header>
 
@@ -307,7 +393,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
           </div>
         </div>
         <div class="avatar">
-          <canvas id="me" width="12" height="12" aria-hidden="true"></canvas>
+          <canvas id="me" width="16" height="20" aria-hidden="true"></canvas>
           <p>KUSHAL<br>Lv. 3rd year</p>
         </div>
       </div>
@@ -373,40 +459,97 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     <p class="complete" id="complete" hidden>DEX COMPLETE! You have caught everything I have built. The only thing left is to <a href="#contact">say hello</a>.</p>
   </section>
 
-  <section id="journey">
-    <h2>THE JOURNEY</h2>
-    <p class="h">The route so far.</p>
-    <div class="route" id="route">
-      <canvas id="walker" width="12" height="12" aria-hidden="true"></canvas>
-      <div class="stop now">
-        <p class="when">OCT 2026 → NOW</p>
-        <h3>Teaching Assistant, Advanced Data Structures &amp; Algorithms</h3>
-        <p class="org">Scaler School of Technology · Bengaluru</p>
-        <ul><li>Run tutorial and doubt-solving sessions for a batch of 50 students, and set their practice problems and contests.</li></ul>
+  <section id="evo">
+    <h2>EVOLUTION</h2>
+    <p class="h">One order book, three forms.</p>
+    <div class="evo" id="evoline">
+      <div class="stage" data-name="std::map book">
+        <div class="spr"><canvas aria-hidden="true" style="width:72px;height:72px"></canvas></div>
+        <small>STAGE 1</small><b>std::map book</b>
+        <p>A red-black tree: a tree walk and an allocation on every order. I wrote this baseline.</p>
+        <dl><div><dt>NS PER ADD</dt><dd>204.5</dd></div><div><dt>P99 ADD</dt><dd>583 ns</dd></div><div><dt>L1D MISSES</dt><dd>18.9M</dd></div></dl>
+        <div class="speed" style="--w:100%;--c:#ef6b3b"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
       </div>
-      <div class="stop">
-        <p class="when">OCT 2026</p>
-        <h3>ICPC 2026, Chennai Regionals</h3>
-        <p class="org">Team O(1) hope</p>
-        <ul><li>Selected for the regional round after the October 2026 online preliminary round.</li></ul>
+      <span class="arr" aria-hidden="true">▶</span>
+      <div class="stage" data-name="Heap book">
+        <div class="spr"><canvas aria-hidden="true" style="width:100px;height:100px"></canvas></div>
+        <small>STAGE 2</small><b>Heap book</b>
+        <p>A hash map with a lazy-deletion heap. I wrote this one too: 1.9× faster adds than the baseline.</p>
+        <dl><div><dt>NS PER ADD</dt><dd>109.0</dd></div><div><dt>P99 ADD</dt><dd>333 ns</dd></div><div><dt>L1D MISSES</dt><dd>15.2M</dd></div></dl>
+        <div class="speed" style="--w:53.3%;--c:#f2c230"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
       </div>
-      <div class="stop">
-        <p class="when">NOV 2025 → JUL 2026</p>
-        <h3>Software Development Engineer Intern</h3>
-        <p class="org">Scaler AI Labs · Bengaluru · 9 months</p>
-        <ul>
-          <li>Built fully interactive RL environments that replicate production software (MS Word, Excel, Power BI, Tableau, Adobe XD), and authored 2,000+ benchmark tasks used to train and evaluate agentic AI models.</li>
-          <li>Designed and shipped a multi-agent automation layer adopted by 100–200 people across the engineering org.</li>
-          <li>Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services into Amazon ECR.</li>
-        </ul>
-      </div>
-      <div class="stop">
-        <p class="when">AUG 2024 → 2028</p>
-        <h3>Computer Science, two programs in parallel</h3>
-        <p class="org">Scaler School of Technology (to 2028) · BITS Pilani, B.Sc. (Hons.) (to 2027)</p>
-        <ul><li>Coursework: Algorithm Design, Data Structures, Computer Systems &amp; Performance, Relational Databases, Probability &amp; Statistics.</li></ul>
+      <span class="arr" aria-hidden="true">▶</span>
+      <div class="stage" data-name="Flat-array book">
+        <div class="spr"><canvas aria-hidden="true" style="width:128px;height:128px"></canvas></div>
+        <small>STAGE 3</small><b>Flat-array book</b>
+        <p>A flat tick array with an occupancy bitmap. My teammate's design; I profiled it and wrote the analysis of why it wins.</p>
+        <dl><div><dt>NS PER ADD</dt><dd>40.6</dd></div><div><dt>P99 ADD</dt><dd>84 ns</dd></div><div><dt>L1D MISSES</dt><dd>2.2M</dd></div></dl>
+        <div class="speed" style="--w:19.9%;--c:#2f9c4a"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
       </div>
     </div>
+    <div class="pad"><button type="button" class="a" id="evolve">EVOLVE ▶</button><span id="evohint">PRESS TO EVOLVE THE BOOK</span></div>
+    <p class="say" id="esay" aria-live="polite">The first form is slow, and that is the point: its numbers are what made the next two worth building.</p>
+    <p class="fine">Measured on Ubuntu in Docker on an M3 Pro, g++ 13 -O2, median of 5 runs over a deterministic 1M-operation workload. Built with one teammate.</p>
+  </section>
+
+  <section id="gyms">
+    <h2>GYMS</h2>
+    <p class="h">Two gyms on the route.</p>
+    <div class="gyms">
+      <article class="gym">
+        <div class="roof" style="--c:#b05cc8">SCALER AI LABS GYM</div>
+        <div class="gym-body">
+          <span class="gstat">CLEARED · NOV 2025 → JUL 2026</span>
+          <h3>Software Development Engineer Intern</h3>
+          <p class="org">Bengaluru · 9 months · speciality: AI agent environments</p>
+          <details>
+            <summary>ENTER GYM</summary>
+            <ol>
+              <li style="--k:0">Built fully interactive RL environments that replicate production software (MS Word, Excel, Power BI, Tableau, Adobe XD), and authored 2,000+ benchmark tasks used to train and evaluate agentic AI models.</li>
+              <li style="--k:1">Designed and shipped a multi-agent automation layer that helps engineers build those environments, adopted by 100–200 people across the engineering org.</li>
+              <li style="--k:2">Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services into Amazon ECR.</li>
+            </ol>
+            <div class="earned" style="--k:3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="18" fill="#e2557a" stroke="#1d2433" stroke-width="3"/><path d="M20 38l6-12 6 9 5-6 7 9z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span><small>BADGE EARNED</small>2,000+ agent tasks</span></div>
+          </details>
+        </div>
+      </article>
+      <article class="gym">
+        <div class="roof" style="--c:#2f9c4a">ADVANCED DSA GYM</div>
+        <div class="gym-body">
+          <span class="gstat live">IN SESSION · OCT 2026 → NOW</span>
+          <h3>Teaching Assistant, Advanced Data Structures &amp; Algorithms</h3>
+          <p class="org">Scaler School of Technology · Bengaluru · on the staff side of this one</p>
+          <details>
+            <summary>ENTER GYM</summary>
+            <ol>
+              <li style="--k:0">Run tutorial and doubt-solving sessions for a batch of 50 students.</li>
+              <li style="--k:1">Set their practice problems and contests.</li>
+            </ol>
+            <div class="earned" style="--k:2"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#5fc46a" stroke="#1d2433" stroke-width="3"/><path d="M32 16L10 27l22 11 22-11zM19 35v9c8 6 18 6 26 0v-9l-13 7z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span><small>BADGE EARNED</small>Teaching Assistant</span></div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>REGION MAP</h2>
+    <p class="h">Where the route has gone.</p>
+    <div class="map" id="mapbox">
+      <svg viewBox="0 0 900 480" role="img" aria-label="Stylised map of India and Japan with five stops">
+        <g class="wave" stroke="#a9dbf5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M420 90h26M470 150h26M520 260h26M600 330h26M430 380h26M660 60h26M560 110h26M840 300h26M30 330h26M40 60h26M700 400h26M380 250h26"/></g>
+        <polygon class="land" fill="#8fd16f" stroke="#1d2433" stroke-width="4" stroke-linejoin="round" points="120,60 170,30 230,40 250,80 310,110 330,150 290,170 300,210 285,260 300,320 280,390 245,440 225,455 205,420 185,350 165,280 120,250 70,200 95,170 80,120"/>
+        <ellipse class="land" cx="282" cy="452" rx="13" ry="18" fill="#8fd16f" stroke="#1d2433" stroke-width="4"/>
+        <polygon class="land" fill="#8fd16f" stroke="#1d2433" stroke-width="4" stroke-linejoin="round" points="700,232 720,192 745,172 760,132 790,92 812,102 797,142 777,182 767,217 737,237 715,252"/>
+        <g fill="none" stroke="#1d2433" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"><path d="M212 352L190 112"/><path d="M212 352L276 318L286 374"/><path d="M212 352Q470 40 752 172"/></g>
+        <text x="150" y="212" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#1d2433" opacity=".35">INDIA</text>
+        <text x="800" y="205" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#1d2433" opacity=".45">JAPAN</text>
+        <text x="878" y="466" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1d2433" opacity=".55">not to scale</text>
+      </svg>
+      <canvas id="hiker" width="16" height="20" aria-hidden="true"></canvas>
+    </div>
+    <div class="stops" id="stops" role="group" aria-label="Map stops"></div>
+    <p class="say" id="msay" aria-live="polite">Pick a stop to send the trainer there.</p>
   </section>
 
   <section id="kit">
@@ -521,8 +664,47 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     }
     c.fillStyle = '#1d2433'; c.fillRect(4, 4, 1, 1); c.fillRect(7, 4, 1, 1);
   }
-  glyph($('me'), 'Kushal Talati', '#d83a34');
-  glyph($('walker'), 'Kushal Talati', '#d83a34');
+
+  /* my sprite: hand-drawn 16×20, with a blink frame */
+  var SPR = ['....NNNNNNNN....','...NHHHHHHHHN...','..NHHHHHHHHHHN..','..NHHHHHHHHHHN..','..NHHSSSSSSHHN..','..NHSSSSSSSSHN..','..NSGGGGGGGGSN..','..NSGWEGGWEGSN..','..NSGGGGGGGGSN..','..NSSSSMMSSSSN..','...NSSSSSSSSN...','..NNRRRSSRRRNN..','.NRRRRRYYRRRRRN.','.NRRRRRRRRRRRRN.','.NSRLLLLLLLLRSN.','.NNRLllllllLRNN.','..NRLLLLLLLLRN..','..NPPPPNNPPPPN..','..NPPPN..NPPPN..','..NBBBN..NBBBN..'];
+  var PAL = { N:'#1d2433', H:'#2b2019', S:'#e2ac7d', G:'#1d2433', W:'#ffffff', E:'#1d2433', M:'#9c4f3f', R:'#d83a34', Y:'#f2c230', L:'#b9c1d2', l:'#6c768c', P:'#34405f', B:'#1d2433' };
+  function sprite(cv, blink){
+    var c = cv.getContext('2d'); cv.width = 16; cv.height = 20; c.clearRect(0, 0, 16, 20);
+    for (var y = 0; y < 20; y++) for (var x = 0; x < 16; x++) {
+      var ch = SPR[y][x]; if (ch === '.') continue;
+      if (blink && y === 7 && (ch === 'W' || ch === 'E')) ch = 'S';
+      c.fillStyle = PAL[ch]; c.fillRect(x, y, 1, 1);
+    }
+  }
+  sprite($('me')); sprite($('hiker'));
+  if (!reduce) setInterval(function(){ sprite($('me'), true); setTimeout(function(){ sprite($('me')); }, 140); }, 3400);
+
+  /* sound: square-wave blips, off until the visitor turns them on */
+  var actx = null, soundOn = false, sndb = $('sndb');
+  try { soundOn = localStorage.getItem('ksnd') === '1'; } catch (e) {}
+  var SFX = { sel:[[880,.05,0]], ok:[[660,.07,0],[990,.1,.07]], wild:[[392,.09,0],[523,.09,.1],[392,.09,.2],[659,.18,.3]], throw_:[[520,.06,0],[420,.06,.06],[330,.1,.12]],
+    wob:[[196,.07,.55],[196,.07,1.05],[196,.07,1.55]], caught:[[523,.1,0],[659,.1,.1],[784,.1,.2],[1047,.28,.3]], evo:[[330,.1,0],[392,.1,.16],[494,.1,.32],[587,.1,.48],[659,.1,.64],[784,.1,.8],[988,.3,1.25]], step:[[240,.04,0],[280,.04,.25],[240,.04,.5],[280,.04,.75]] };
+  function sfx(name){
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      SFX[name].forEach(function(nt){
+        var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + nt[2];
+        o.type = 'square'; o.frequency.value = nt[0];
+        g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.0001, t + nt[1]);
+        o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + nt[1] + 0.02);
+      });
+    } catch (e) {}
+  }
+  function paintSound(){ sndb.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF'; sndb.setAttribute('aria-pressed', String(soundOn)); }
+  sndb.addEventListener('click', function(){ soundOn = !soundOn; try { localStorage.setItem('ksnd', soundOn ? '1' : '0'); } catch (e) {} paintSound(); sfx('ok'); });
+  paintSound();
+
+  /* day and night, from the visitor's clock unless they choose */
+  var timeb = $('timeb'), root = document.documentElement;
+  function setTime(t){ root.dataset.time = t; timeb.textContent = t === 'night' ? 'NIGHT' : 'DAY'; timeb.setAttribute('aria-pressed', String(t === 'night')); }
+  (function(){ var pref = null; try { pref = localStorage.getItem('ktime'); } catch (e) {} var h = new Date().getHours(); setTime(pref || (h >= 19 || h < 6 ? 'night' : 'day')); })();
+  timeb.addEventListener('click', function(){ var t = root.dataset.time === 'night' ? 'day' : 'night'; setTime(t); try { localStorage.setItem('ktime', t); } catch (e) {} sfx('sel'); });
 
   /* progress: which entries this visitor has seen and caught */
   var st = { seen: {}, caught: {} };
@@ -552,7 +734,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
   var bsay = $('bsay'), badges = [].slice.call(document.querySelectorAll('button.badge'));
   badges.forEach(function(b){ b.addEventListener('click', function(){
     badges.forEach(function(o){ o.setAttribute('aria-pressed', String(o === b)); });
-    type(bsay, b.dataset.say);
+    sfx('ok'); type(bsay, b.dataset.say);
   }); });
 
   /* dex */
@@ -583,7 +765,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
   function move(dir, focus){
     var i = cur;
     for (var k = 0; k < D.length; k++) { i = (i + dir + D.length) % D.length; if (match(i)) break; }
-    show(i, focus);
+    sfx('sel'); show(i, focus);
   }
   function setFilter(f){
     filt = f;
@@ -595,7 +777,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab');
     b.innerHTML = '<span class="no">' + pad(i) + '</span><canvas aria-hidden="true"></canvas><span>' + e.n + '</span><i class="got" aria-hidden="true"></i>';
-    b.addEventListener('click', function(){ show(i); });
+    b.addEventListener('click', function(){ sfx('sel'); show(i); });
     list.appendChild(b); btns.push(b);
     glyph(b.querySelector('canvas'), e.n, TYPES[e.t[0]]);
   });
@@ -618,7 +800,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
   var ssay = $('ssay'), picks = [].slice.call(document.querySelectorAll('.pick'));
   picks.forEach(function(p){ p.addEventListener('click', function(){
     picks.forEach(function(o){ o.setAttribute('aria-pressed', String(o === p)); });
-    setFilter(p.dataset.t);
+    sfx('ok'); setFilter(p.dataset.t);
     var c = 0; for (var i = 0; i < D.length; i++) if (match(i)) c++;
     type(ssay, 'You chose ' + p.querySelector('b').textContent.toUpperCase() + '! The dex now shows its ' + c + ' entries of that type. Scroll down, or walk into the grass.');
   }); });
@@ -636,7 +818,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     wcatch.disabled = !!st.caught[i];
     wcatch.textContent = st.caught[i] ? 'Already caught' : 'Catch';
     if (wild.showModal) wild.showModal(); else wild.setAttribute('open', '');
-    type(wline, 'A wild ' + e.n.toUpperCase() + ' appeared!');
+    type(wline, 'A wild ' + e.n.toUpperCase() + ' appeared!'); sfx('wild');
     st.seen[i] = 1; save(); tally();
     if (auto) setTimeout(throwIt, reduce ? 0 : 500);
   }
@@ -646,14 +828,14 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     function got(){
       arena.classList.add('done');
       st.caught[wi] = 1; save(); tally();
-      type(wline, 'Gotcha! ' + D[wi].n.toUpperCase() + ' was registered in the dex.');
+      sfx('caught'); type(wline, 'Gotcha! ' + D[wi].n.toUpperCase() + ' was registered in the dex.');
       wcatch.textContent = 'Caught';
       if (wi === cur) show(cur);
       busy = false;
     }
     if (reduce) return got();
     arena.classList.add('thrown');
-    type(wline, 'You threw a capsule…');
+    type(wline, 'You threw a capsule…'); sfx('throw_'); sfx('wob');
     setTimeout(got, 2150);
   }
   function shut(){ if (wild.close) wild.close(); else wild.removeAttribute('open'); }
@@ -678,18 +860,57 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
     tufts.appendChild(tb);
   }
 
-  /* journey: the trainer walks the route as you scroll */
-  var route = $('route'), walker = $('walker'), stops = [].slice.call(route.querySelectorAll('.stop')), ticking = false;
-  function walk(){
-    ticking = false;
-    var r = route.getBoundingClientRect(), p = (innerHeight * 0.55 - r.top) / r.height;
-    p = Math.max(0, Math.min(1, p));
-    var y = p * (r.height - 36);
-    walker.style.top = y + 'px';
-    stops.forEach(function(s){ s.classList.toggle('passed', s.offsetTop + 20 < y + 18); });
+  /* evolution line */
+  var stages = [].slice.call(document.querySelectorAll('.stage')), evb = $('evolve'), esay = $('esay'), ev = 0, evBusy = false;
+  var SC = ['#ef6b3b', '#e0a81c', '#2f9c4a'], NS = ['204.5', '109.0', '40.6'];
+  stages.forEach(function(sg, i){ glyph(sg.querySelector('canvas'), 'orderbook-stage-' + i, SC[i]); if (i) sg.classList.add('locked'); });
+  evb.addEventListener('click', function(){
+    if (evBusy) return;
+    if (ev >= 2) { ev = 0; stages.forEach(function(sg, i){ sg.classList.toggle('locked', i > 0); }); evb.textContent = 'EVOLVE ▶'; $('evohint').textContent = 'PRESS TO EVOLVE THE BOOK'; type(esay, 'Back to the first form.'); sfx('sel'); return; }
+    var from = stages[ev], to = stages[ev + 1], a = from.dataset.name.toUpperCase(), b = to.dataset.name.toUpperCase(), k = ev;
+    function done(){
+      to.classList.remove('locked', 'flash'); from.classList.remove('flash'); ev = k + 1; evBusy = false;
+      type(esay, 'Congratulations! ' + a + ' evolved into ' + b + '. ' + NS[k] + ' → ' + NS[k + 1] + ' ns per add.');
+      if (ev >= 2) { evb.textContent = 'RESET'; $('evohint').textContent = 'FINAL FORM · 5× FASTER THAN STAGE 1'; }
+    }
+    if (reduce) return done();
+    evBusy = true; from.classList.add('flash'); to.classList.add('flash');
+    type(esay, 'What? ' + a + ' is evolving!'); sfx('evo');
+    setTimeout(done, 1600);
+  });
+
+  /* gyms */
+  [].forEach.call(document.querySelectorAll('.gym details'), function(d){ d.addEventListener('toggle', function(){ d.querySelector('summary').textContent = d.open ? 'LEAVE GYM' : 'ENTER GYM'; if (d.open) sfx('ok'); }); });
+
+  /* region map */
+  var STOPS = [
+    { l:'BENGALURU', x:212, y:352, left:true, t:'Bengaluru, home base. Computer science at Scaler School of Technology, nine months as an SDE intern at Scaler AI Labs, and now a Teaching Assistant for Advanced DSA.' },
+    { l:'CHENNAI', x:276, y:318, t:'Chennai. ICPC 2026 Chennai Regionals: team O(1) hope was selected for the regional round after the October 2026 online preliminary round.' },
+    { l:'IIT MADRAS', x:286, y:374, t:'IIT Madras. Shaastra Programming Contest: reached the on-site final round.' },
+    { l:'PILANI', x:190, y:112, t:'BITS Pilani. B.Sc. (Hons.) in Computer Science, a work-integrated program taken in parallel with Scaler School of Technology.' },
+    { l:'TOKYO', x:752, y:172, left:true, t:'Tokyo. HPAIR Asia Conference 2025.' }
+  ];
+  var mapbox = $('mapbox'), hiker = $('hiker'), msay = $('msay'), pins = [], chips = [], hikeT;
+  function go(i, quiet){
+    var sp = STOPS[i];
+    hiker.style.left = (sp.x / 9) + '%'; hiker.style.top = (sp.y / 4.8) + '%';
+    pins.forEach(function(b, k){ b.setAttribute('aria-pressed', String(k === i)); });
+    chips.forEach(function(b, k){ b.setAttribute('aria-pressed', String(k === i)); });
+    if (quiet) return;
+    hiker.classList.add('moving'); clearTimeout(hikeT); hikeT = setTimeout(function(){ hiker.classList.remove('moving'); }, 1000);
+    sfx('step'); type(msay, sp.t);
   }
-  addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
-  addEventListener('resize', walk); walk();
+  STOPS.forEach(function(sp, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pin' + (sp.left ? ' left' : ''); b.dataset.l = sp.l; b.setAttribute('aria-label', sp.l);
+    b.style.left = (sp.x / 9) + '%'; b.style.top = (sp.y / 4.8) + '%';
+    b.addEventListener('click', function(){ go(i); });
+    mapbox.appendChild(b); pins.push(b);
+    var c = document.createElement('button');
+    c.type = 'button'; c.textContent = sp.l; c.addEventListener('click', function(){ go(i); });
+    $('stops').appendChild(c); chips.push(c);
+  });
+  go(0, true);
 
   /* bag */
   function fill(id, items, color){ $(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
