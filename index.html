@@ -160,27 +160,8 @@ dialog[open] .sheet{animation:flip .45s cubic-bezier(.2,.8,.2,1)}
 .x:hover{background:var(--ink);color:var(--cream)}
 
 /* market */
-.market{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:34px;align-items:start}
-.book{background:var(--rail);border:1px solid rgba(227,178,74,.3);border-radius:14px;font:400 13px/1 var(--mono);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.book-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);color:var(--brass)}
-.book-head button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer;padding:4px 10px}
-.book-head button:hover{color:var(--text)}
-.cols,.lvl{display:grid;grid-template-columns:1fr 1fr 1.2fr;padding:0 16px}
-.cols{color:var(--faint);padding-top:10px;padding-bottom:5px;font-size:11px}
-.cols span:nth-child(n+2),.lvl span:nth-child(n+2){text-align:right}
-.lvl{position:relative;height:23px;align-items:center;font-variant-numeric:tabular-nums}
-.lvl .fill{position:absolute;right:0;top:1px;bottom:1px;transition:width .14s linear}
-.lvl span{position:relative}
-.lvl.a span:first-of-type{color:var(--ask)}.lvl.a .fill{background:rgba(255,127,138,.17)}
-.lvl.b span:first-of-type{color:var(--bid)}.lvl.b .fill{background:rgba(95,227,169,.16)}
-.lvl span:last-child{color:var(--faint)}
-.spread{display:flex;justify-content:space-between;padding:9px 16px;margin:3px 0;border-block:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
-.spread b{color:var(--text);font-weight:700}
-.book-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:4px}
-.book-foot div{padding:12px 16px}.book-foot div+div{border-left:1px solid var(--line)}
-.book-foot small{display:block;color:var(--faint);font-size:10.5px;margin-bottom:7px}
-.book-foot b{font-weight:700;font-size:16px;color:var(--brass);font-variant-numeric:tabular-nums}
-.book-note{font-size:13.5px;line-height:1.5;color:var(--faint);margin:12px 4px 0}
+.market{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+.market .pos{margin:0}
 
 .pos{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);padding:24px 26px;margin-bottom:18px}
 .pos-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
@@ -446,23 +427,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </section>
 
   <section id="market">
-    <div class="sec"><h2>The <em>market</em></h2><p>Where I have held a position, next to a book that is matching orders in your tab right now.</p></div>
+    <div class="sec"><h2>The <em>market</em></h2><p>Where I have held a position.</p></div>
     <div class="market">
-      <div>
-        <div class="book" id="book" aria-label="Animated limit order book demo">
-          <div class="book-head"><span>KT / USD</span><button type="button" id="pause" aria-pressed="false">pause</button></div>
-          <div class="cols"><span>price</span><span>size</span><span>total</span></div>
-          <div id="asks" aria-hidden="true"></div>
-          <div class="spread"><span>last <b id="last">–</b></span><span>spread <b id="spr">–</b></span></div>
-          <div id="bids" aria-hidden="true"></div>
-          <div class="book-foot">
-            <div><small>orders matched</small><b id="ops">0</b></div>
-            <div><small>per order, in your tab</small><b id="nsop">–</b></div>
-          </div>
-        </div>
-        <p class="book-note">A toy matching engine in JavaScript: integer ticks in a flat array, nothing allocated per order. The timing is your browser's; the measured C++ one is the ace of spades.</p>
-      </div>
-      <div>
         <div class="pos">
           <div class="pos-top"><span class="side open">OPEN</span><span class="when">Oct 2026 → now</span></div>
           <h3>Teaching Assistant, Advanced DSA</h3>
@@ -479,7 +445,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
             <li>Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services into Amazon ECR.</li>
           </ul>
         </div>
-      </div>
     </div>
   </section>
 
@@ -548,7 +513,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Kushal Talati</span><span>Hand-dealt in HTML and CSS. No frameworks were shuffled.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Kushal Talati</span><span>Hand-dealt in HTML and CSS. <a href="/pokemon/">Try the Pokémon edition</a></span></div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-t">
   <div class="sheet">
@@ -604,92 +569,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   function shut(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
   document.getElementById('dlg-x').addEventListener('click', shut);
   dlg.addEventListener('click', function(e){ if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) shut(); });
-
-  /* order book: flat arrays indexed by integer tick */
-  var N = 4096, LV = 7, CAP = 480, TICK = 0.05, BASE = 100 - (N / 2) * TICK;
-  var bid = new Int32Array(N), ask = new Int32Array(N);
-  var bestBid = N / 2 - 1, bestAsk = N / 2 + 1, last = N / 2, total = 0;
-  var seed = 0x2f6e2b1;
-  function rnd(){ seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
-  function fixBid(){ while (bestBid > 0 && bid[bestBid] === 0) bestBid--; }
-  function fixAsk(){ while (bestAsk < N - 1 && ask[bestAsk] === 0) bestAsk++; }
-  function op(){
-    var r = rnd(), buy = rnd() < 0.5, q = 1 + (rnd() * 40 | 0), p, d;
-    if (r < 0.62) {
-      d = 1 + (rnd() * rnd() * 14 | 0);
-      if (buy) { p = bestAsk - d; if (p < 1) p = 1; if (bid[p] < CAP) bid[p] += q; if (p > bestBid) bestBid = p; }
-      else { p = bestBid + d; if (p > N - 2) p = N - 2; if (ask[p] < CAP) ask[p] += q; if (p < bestAsk) bestAsk = p; }
-    } else if (r < 0.9) {
-      d = rnd() * 10 | 0;
-      if (buy) { p = bestBid - d; if (p > 0 && bid[p]) { bid[p] -= Math.min(bid[p], q); fixBid(); } }
-      else { p = bestAsk + d; if (p < N - 1 && ask[p]) { ask[p] -= Math.min(ask[p], q); fixAsk(); } }
-    } else {
-      q += 20;
-      if (buy) { while (q > 0 && bestAsk < N - 1) { var a = Math.min(q, ask[bestAsk]); ask[bestAsk] -= a; q -= a; last = bestAsk; if (ask[bestAsk] === 0) { fixAsk(); if (ask[bestAsk] === 0) break; } } }
-      else { while (q > 0 && bestBid > 0) { var b = Math.min(q, bid[bestBid]); bid[bestBid] -= b; q -= b; last = bestBid; if (bid[bestBid] === 0) { fixBid(); if (bid[bestBid] === 0) break; } } }
-    }
-    if (bestAsk > N - 200 || bestBid < 200 || bestAsk - bestBid > 12) reset();
-  }
-  function reset(){
-    bid.fill(0); ask.fill(0);
-    bestBid = N / 2 - 1; bestAsk = N / 2 + 1; last = N / 2;
-    for (var i = 0; i < 24; i++) { bid[bestBid - i] = 20 + (rnd() * 180 | 0); ask[bestAsk + i] = 20 + (rnd() * 180 | 0); }
-  }
-  reset();
-  function mk(parent, cls){
-    var rows = [];
-    for (var i = 0; i < LV; i++) {
-      var d = document.createElement('div'); d.className = 'lvl ' + cls;
-      d.innerHTML = '<i class="fill"></i><span></span><span></span><span></span>';
-      parent.appendChild(d); rows.push(d);
-    }
-    return rows;
-  }
-  var aRows = mk(document.getElementById('asks'), 'a'), bRows = mk(document.getElementById('bids'), 'b');
-  var elLast = document.getElementById('last'), elSpr = document.getElementById('spr'), elOps = document.getElementById('ops'), elNs = document.getElementById('nsop');
-  function px(t){ return (BASE + t * TICK).toFixed(2); }
-  function collect(arr, from, step){
-    var out = [], p = from, cum = 0;
-    while (out.length < LV && p > 0 && p < N - 1) { if (arr[p]) { cum += arr[p]; out.push([p, arr[p], cum]); } p += step; }
-    return out;
-  }
-  function paint(rows, lv, max, flip){
-    for (var i = 0; i < LV; i++) {
-      var row = rows[flip ? LV - 1 - i : i], l = lv[i], s = row.children;
-      if (!l) { s[1].textContent = s[2].textContent = s[3].textContent = ''; s[0].style.width = '0'; continue; }
-      s[0].style.width = (l[2] / max * 100).toFixed(1) + '%';
-      s[1].textContent = px(l[0]); s[2].textContent = l[1]; s[3].textContent = l[2];
-    }
-  }
-  var ema = 0;
-  function step(){
-    var n = 40000, t0 = performance.now();
-    for (var i = 0; i < n; i++) op();
-    var dt = performance.now() - t0;
-    total += n;
-    if (dt > 0) { var ns = dt * 1e6 / n; ema = ema ? ema * 0.8 + ns * 0.2 : ns; }
-    for (i = 0; i < 6; i++) op();
-    total += 6;
-    var a = collect(ask, bestAsk, 1), b = collect(bid, bestBid, -1);
-    var max = Math.max(a.length ? a[a.length - 1][2] : 1, b.length ? b[b.length - 1][2] : 1);
-    paint(aRows, a, max, true); paint(bRows, b, max, false);
-    elLast.textContent = px(last);
-    elSpr.textContent = ((bestAsk - bestBid) * TICK).toFixed(2);
-    elOps.textContent = total.toLocaleString('en-US');
-    if (ema) elNs.textContent = ema < 1000 ? ema.toFixed(0) + ' ns' : (ema / 1000).toFixed(2) + ' µs';
-  }
-  var timer = null, visible = true, paused = reduce, pb = document.getElementById('pause');
-  function sync(){
-    var run = visible && !paused && !document.hidden;
-    if (run && !timer) timer = setInterval(step, 260);
-    if (!run && timer) { clearInterval(timer); timer = null; }
-    pb.textContent = paused ? 'play' : 'pause';
-    pb.setAttribute('aria-pressed', String(paused));
-  }
-  pb.addEventListener('click', function(){ paused = !paused; sync(); });
-  document.addEventListener('visibilitychange', sync);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ visible = e[0].isIntersecting; sync(); }).observe(document.getElementById('book'));
-  step(); sync();
 })();
 </script>
 </body>
