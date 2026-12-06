@@ -4,485 +4,606 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kushal Talati</title>
-<meta name="description" content="Kushal Talati: competitive programmer and systems-minded engineer in Bengaluru. Low-latency C++, RL environments for AI agents, open source.">
+<meta name="description" content="Kushal Talati: competitive programmer and systems-minded engineer in Bengaluru. Low-latency C++, RL environments for AI agents, open source, and a soft spot for card games.">
 <link rel="canonical" href="https://kushaltalati.cv/">
 <meta property="og:title" content="Kushal Talati">
-<meta property="og:description" content="Competitive programmer and systems-minded engineer. Low-latency C++, RL environments for AI agents, open source.">
+<meta property="og:description" content="Competitive programmer who builds systems. Low-latency C++, AI agent environments, open source, card games.">
 <meta property="og:url" content="https://kushaltalati.cv/">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://kushaltalati.cv/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c0f12">
+<meta name="theme-color" content="#08271e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Kushal Talati","url":"https://kushaltalati.cv/","email":"mailto:kushal.bt21@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Scaler School of Technology"},{"@type":"CollegeOrUniversity","name":"Birla Institute of Technology and Science (BITS Pilani)"}],"sameAs":["https://github.com/kushaltalati","https://www.linkedin.com/in/kushaltalati/","https://codeforces.com/profile/kushaltalati_07","https://www.codechef.com/users/kushaltalati","https://leetcode.com/u/kushaltalati/"]}
 </script>
-<script>
-(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();
-</script>
 <style>
 :root{
-  --bg:#0c0f12;--surface:#12171c;--raised:#171d23;--line:#232b33;--text:#e7eaed;--muted:#8d98a4;--faint:#5b6671;
-  --bid:#2fbf8f;--ask:#ef5a6f;--accent:#22c3b6;--link:#7fb4ff;--ok:#3fd07f;--tle:#7f9bff;
-  --bidbar:rgba(47,191,143,.16);--askbar:rgba(239,90,111,.16);
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --felt:#0c3a2c;--felt2:#072419;--rail:#041a12;--brass:#e3b24a;--brass2:#b98a2c;
+  --cream:#f8f1e1;--cream2:#efe5cd;--ink:#1c1a1a;--red:#c9342b;
+  --text:#f4edda;--muted:rgba(244,237,218,.72);--faint:rgba(244,237,218,.46);--line:rgba(244,237,218,.16);
+  --bid:#5fe3a9;--ask:#ff7f8a;
+  --display:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
-@media (prefers-color-scheme:light){:root:not([data-theme]){
-  --bg:#f6f5f0;--surface:#fffefb;--raised:#fff;--line:#dcd9cf;--text:#16191d;--muted:#5a636d;--faint:#8b929a;
-  --bid:#0a8a5f;--ask:#c5334a;--accent:#04847c;--link:#1a4fb5;--ok:#0a8a2e;--tle:#2a3fb8;
-  --bidbar:rgba(10,138,95,.13);--askbar:rgba(197,51,74,.12);color-scheme:light}}
-:root[data-theme=light]{
-  --bg:#f6f5f0;--surface:#fffefb;--raised:#fff;--line:#dcd9cf;--text:#16191d;--muted:#5a636d;--faint:#8b929a;
-  --bid:#0a8a5f;--ask:#c5334a;--accent:#04847c;--link:#1a4fb5;--ok:#0a8a2e;--tle:#2a3fb8;
-  --bidbar:rgba(10,138,95,.13);--askbar:rgba(197,51,74,.12);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-decoration:none;text-underline-offset:3px}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px 12px;z-index:9}
+body{margin:0;color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(rgba(255,255,255,.035) 1px,transparent 1.2px) 0 0/7px 7px,
+    radial-gradient(120% 90% at 50% 0%,#12503c 0%,var(--felt) 38%,var(--felt2) 100%) fixed;
+  background-color:var(--felt2);overflow-x:hidden}
+a{color:var(--brass);text-underline-offset:3px}
+a:hover{color:#f6cf74}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--cream);color:var(--ink);padding:8px 12px;z-index:99}
 
-/* top bar */
-header.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:20px;height:54px}
-.brand{font:500 14px var(--mono);color:var(--text);white-space:nowrap}
-.brand b{color:var(--accent);font-weight:500}
-nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{font:400 13px var(--mono);color:var(--muted);white-space:nowrap}
-nav a:hover{color:var(--text);text-decoration:none}
-#theme{flex:none;background:none;border:1px solid var(--line);color:var(--muted);font:400 12px var(--mono);padding:5px 9px;border-radius:4px;cursor:pointer}
-#theme:hover{color:var(--text);border-color:var(--faint)}
+/* ticker */
+.tape{background:var(--rail);border-bottom:1px solid rgba(227,178,74,.35);overflow:hidden;font:500 12.5px var(--mono);white-space:nowrap}
+.tape-run{display:inline-flex;animation:tape 46s linear infinite}
+.tape:hover .tape-run{animation-play-state:paused}
+.tape span{padding:9px 22px;color:var(--muted)}
+.tape b{color:var(--text);font-weight:700;margin-right:8px}
+.tape .up{color:var(--bid)}.tape .dn{color:var(--ask)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* nav */
+.bar{display:flex;align-items:center;gap:22px;padding:20px 0 0}
+.brand{font:900 22px var(--display);color:var(--text);text-decoration:none;letter-spacing:-.01em}
+.brand i{color:var(--brass);font-style:normal}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font:500 14px var(--sans);color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:99px}
+nav a:hover{color:var(--ink);background:var(--brass)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:72px 0 56px}
-.eyebrow{font:400 13px var(--mono);color:var(--muted);margin:0 0 18px}
-.eyebrow i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:8px;vertical-align:1px}
-h1{font:400 clamp(52px,8vw,92px)/.95 var(--serif);letter-spacing:-.01em;margin:0 0 24px;text-wrap:balance}
-.lede{font-size:18px;line-height:1.6;color:var(--muted);max-width:33em;margin:0 0 28px}
-.lede strong{color:var(--text);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{font:500 13px var(--mono);padding:10px 16px;border-radius:4px;border:1px solid var(--line);color:var(--text);background:var(--surface)}
-.btn:hover{border-color:var(--faint);text-decoration:none}
-.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.btn.primary:hover{opacity:.88}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;padding:56px 0 40px;min-height:560px}
+.kicker{font:500 13px var(--mono);color:var(--brass);letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px}
+h1{font:900 clamp(60px,9.4vw,128px)/.86 var(--display);letter-spacing:-.035em;margin:0 0 26px}
+h1 em{font-style:italic;font-weight:500;color:var(--brass);display:block}
+.lede{font-size:19px;line-height:1.55;color:var(--muted);max-width:30em;margin:0 0 30px}
+.lede strong{color:var(--text);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:700 15px var(--sans);padding:13px 22px;border-radius:99px;text-decoration:none;border:2px solid var(--brass);color:var(--brass);transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px);background:var(--brass);color:var(--ink)}
+.btn.gold{background:var(--brass);color:var(--ink);box-shadow:0 5px 0 var(--brass2)}
+.btn.gold:hover{background:#f3c765}
 
-/* order book */
-.book{background:var(--surface);border:1px solid var(--line);border-radius:8px;font:400 12.5px/1 var(--mono);overflow:hidden}
-.book-head{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
-.book-head button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:2px 4px}
-.book-head button:hover{color:var(--text)}
-.cols,.lvl{display:grid;grid-template-columns:1fr 1fr 1.3fr;padding:0 14px}
-.cols{color:var(--faint);padding-top:9px;padding-bottom:5px;font-size:11px}
-.cols span:nth-child(n+2),.lvl span:nth-child(n+2){text-align:right}
-.lvl{position:relative;height:22px;align-items:center;font-variant-numeric:tabular-nums}
-.lvl .bar{position:absolute;right:0;top:1px;bottom:1px;transition:width .12s linear}
-.lvl span{position:relative}
-.lvl.a span:first-child{color:var(--ask)}.lvl.a .bar{background:var(--askbar)}
-.lvl.b span:first-child{color:var(--bid)}.lvl.b .bar{background:var(--bidbar)}
-.lvl span:last-child{color:var(--muted)}
-.spread{display:flex;justify-content:space-between;padding:8px 14px;margin:3px 0;border-block:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
-.spread b{font-weight:500;color:var(--text)}
-.book-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:4px}
-.book-foot div{padding:11px 14px}
-.book-foot div+div{border-left:1px solid var(--line)}
-.book-foot small{display:block;color:var(--faint);font-size:10.5px;margin-bottom:6px}
-.book-foot b{font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
-.book-note{font:400 12.5px/1.5 var(--sans);color:var(--faint);margin:10px 2px 0}
+/* hand of aces */
+.hand{position:relative;height:440px;perspective:1200px}
+.ace{position:absolute;left:50%;top:50%;width:164px;height:236px;margin:-118px 0 0 -82px;border-radius:14px;background:linear-gradient(160deg,#fffaf0,var(--cream2));color:var(--ink);text-decoration:none;
+  box-shadow:0 2px 0 #cdbf9c,0 22px 40px rgba(0,0,0,.45);padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:deal .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.13s + .15s)}
+.ace:hover,.ace:focus-visible{transform:translate(var(--x),calc(var(--y) - 34px)) rotate(var(--r)) scale(1.05);z-index:5;color:var(--ink)}
+.ace.red{color:var(--red)}.ace.red:hover{color:var(--red)}
+.ace .idx{position:absolute;left:13px;top:10px;font:700 26px/1 var(--display);display:flex;flex-direction:column;align-items:center;gap:2px}
+.ace .idx i{font-style:normal;font-size:20px}
+.ace .idx.btm{left:auto;top:auto;right:13px;bottom:10px;transform:rotate(180deg)}
+.ace .big{font-size:70px;line-height:1}
+.ace strong{font:900 19px/1.1 var(--display);margin-top:6px;color:var(--ink)}
+.ace small{font:500 11.5px/1.3 var(--sans);color:#6a6052;margin-top:5px;max-width:11em}
+@keyframes deal{from{transform:translate(60vw,-70vh) rotate(200deg);opacity:0}}
 
-/* facts */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
-.facts div{padding:22px 20px 22px 0}
-.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
-.facts b{display:block;font:400 34px/1 var(--serif);margin-bottom:8px}
-.facts span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+/* chips */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:18px 0 10px}
+.chip{display:flex;align-items:center;gap:16px}
+.chip .disc{flex:none;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:900 21px/1 var(--display);color:var(--cream);letter-spacing:-.02em;
+  background:radial-gradient(circle,var(--c) 0 54%,transparent 55%),repeating-conic-gradient(var(--cream) 0 15deg,var(--c) 15deg 45deg);
+  box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 6px 0 rgba(0,0,0,.35),0 14px 22px rgba(0,0,0,.3);transition:transform .3s}
+.chip:hover .disc{transform:rotate(45deg) translateY(-3px)}
+.chip:hover .disc span{transform:rotate(-45deg)}
+.chip .disc span{transition:transform .3s;display:block}
+.chip p{margin:0;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.chip p b{display:block;color:var(--text);font:700 16px var(--sans)}
 
 /* sections */
-section{padding:72px 0 0}
-.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
-h2{font:400 38px/1.1 var(--serif);margin:0}
-.sec-head span{font:400 12.5px var(--mono);color:var(--faint)}
+section{padding:92px 0 0}
+.sec{display:flex;align-items:flex-end;gap:18px;margin-bottom:30px;flex-wrap:wrap}
+h2{font:900 clamp(40px,5.6vw,68px)/.95 var(--display);letter-spacing:-.03em;margin:0}
+h2 em{font-style:italic;font-weight:500;color:var(--brass)}
+.sec p{margin:0 0 6px;color:var(--muted);font-size:15.5px;max-width:28em}
 
-/* experience */
-.job{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
-.job .when{font:400 13px var(--mono);color:var(--muted);padding-top:3px}
-.job h3{font:600 17px/1.3 var(--sans);margin:0 0 2px}
-.job .org{color:var(--muted);font-size:14.5px;margin:0 0 10px}
-.job ul{margin:0;padding-left:18px;color:var(--muted);max-width:44em}
-.job li{margin:6px 0}.job li strong{color:var(--text);font-weight:500}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{font:700 14px var(--sans);padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:rgba(0,0,0,.18);color:var(--muted);cursor:pointer}
+.filters button:hover{color:var(--text);border-color:var(--faint)}
+.filters button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.filters .r{color:#ff9d93}.filters button[aria-pressed=true] .r{color:var(--red)}
 
-/* status table */
-.status{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
-.row,.thead{display:grid;grid-template-columns:86px minmax(0,1fr) 118px 190px 104px 20px;gap:14px;align-items:center;padding:0 18px}
-.thead{font:500 11.5px var(--mono);color:var(--faint);height:38px;border-bottom:1px solid var(--line);background:var(--raised)}
-details.sub{border-bottom:1px solid var(--line)}
-details.sub:last-child{border-bottom:0}
-summary.row{min-height:64px;padding-block:11px;cursor:pointer;list-style:none}
-summary.row::-webkit-details-marker{display:none}
-summary.row:hover{background:var(--raised)}
-.row .when,.row .lang,.row .note{font:400 12.5px var(--mono);color:var(--muted)}
-.row .name b{display:block;font:600 15.5px/1.3 var(--sans);color:var(--text)}
-.row .name span{display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
-.verdict{font:600 13px var(--mono);color:var(--ok)}
-.verdict.pending{color:var(--muted);font-weight:400}
-.verdict.tle{color:var(--tle);font-weight:500;font-size:12px;line-height:1.3}
-.chev{color:var(--faint);transition:transform .15s}
-details[open] .chev{transform:rotate(90deg)}
-.more{padding:2px 18px 20px 118px;color:var(--muted);font-size:15px;max-width:780px}
-.more p{margin:0 0 10px}.more strong{color:var(--text);font-weight:500}
-.more .links{font:400 13px var(--mono);display:flex;flex-wrap:wrap;gap:6px 18px}
-code{font:400 .9em var(--mono);background:var(--raised);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+/* card grid */
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:22px}
+.slot[hidden]{display:none}
+.card{position:relative;width:100%;aspect-ratio:5/7;border:0;border-radius:14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);padding:52px 18px 46px;
+  background:linear-gradient(160deg,#fffaf0,var(--cream2));box-shadow:0 2px 0 #cdbf9c,0 14px 26px rgba(0,0,0,.38);display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:translateY(40px) rotate(var(--tilt,0deg));transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .2s;transition-delay:calc(var(--n,0)*60ms)}
+.card.in{opacity:1;transform:rotate(var(--tilt,0deg))}
+.card.in:hover,.card.in:focus-visible{transform:translateY(-12px) rotate(0deg) scale(1.03);box-shadow:0 2px 0 #cdbf9c,0 28px 44px rgba(0,0,0,.5);transition-delay:0s}
+.card.red .idx,.card.red .pip{color:var(--red)}
+.card .idx{position:absolute;left:14px;top:11px;font:700 24px/1 var(--display);display:flex;flex-direction:column;align-items:center;gap:1px}
+.card .idx i{font-style:normal;font-size:17px}
+.card .idx.btm{left:auto;top:auto;right:14px;bottom:11px;transform:rotate(180deg)}
+.card .pip{position:absolute;right:-18px;top:26px;font-size:150px;line-height:1;opacity:.09;pointer-events:none}
+.card .ttl{font:900 23px/1.05 var(--display);letter-spacing:-.02em;margin:auto 0 8px;position:relative}
+.card .one{font-size:14px;line-height:1.35;color:#5d5446;position:relative}
+.card .tag{position:absolute;left:18px;bottom:14px;font:700 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#7a6f5e}
+.card .open{position:absolute;right:46px;bottom:13px;font:700 11px var(--mono);color:var(--brass2);opacity:0;transition:opacity .2s}
+.card:hover .open,.card:focus-visible .open{opacity:1}
+/* joker + folded */
+.card.joker{background:linear-gradient(150deg,#5a1022,#2a0a12);color:var(--cream);box-shadow:0 2px 0 #1a050a,0 14px 26px rgba(0,0,0,.4)}
+.card.joker .idx,.card.joker .pip{color:var(--brass)}.card.joker .pip{opacity:.16}
+.card.joker .one{color:rgba(248,241,225,.75)}.card.joker .tag{color:var(--brass)}
+.card.fold{background:repeating-linear-gradient(45deg,#7c2430 0 9px,#6a1c28 9px 18px);color:var(--cream);border:7px solid var(--cream);padding:40px 14px 40px;filter:saturate(.75)}
+.card.fold .ttl{font-size:21px}.card.fold .one{color:rgba(248,241,225,.8)}
+.card.fold .stamp{position:absolute;right:10px;top:14px;font:700 12px var(--mono);letter-spacing:.14em;color:var(--cream);border:2px solid var(--cream);padding:3px 8px;border-radius:4px;transform:rotate(9deg)}
+.card.fold .tag{color:rgba(248,241,225,.75);left:14px;bottom:10px}
 
-/* open source */
-.prs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.prs li{display:grid;grid-template-columns:70px 62px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.prs a{font:400 13px var(--mono)}
-.prs .kind{font:500 11.5px var(--mono);color:var(--ok)}
-.prs .kind.m{color:var(--muted)}
-.prs span:last-child{color:var(--muted);font-size:15px}
-.blurb{color:var(--muted);max-width:44em;margin:0 0 22px}
-.blurb strong{color:var(--text);font-weight:500}
+/* dialog */
+dialog{border:0;padding:0;background:none;max-width:min(680px,calc(100vw - 28px));width:100%;color:var(--ink);overflow:visible}
+dialog::backdrop{background:rgba(3,18,13,.78);backdrop-filter:blur(4px)}
+dialog[open] .sheet{animation:flip .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}}
+.sheet{position:relative;background:linear-gradient(160deg,#fffaf0,var(--cream2));border-radius:20px;padding:34px 38px 34px;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:calc(100vh - 40px);overflow:auto}
+.sheet .rank{font:700 34px/1 var(--display);display:inline-flex;gap:6px;align-items:baseline;margin-bottom:10px}
+.sheet .rank.red{color:var(--red)}
+.sheet h3{font:900 36px/1 var(--display);letter-spacing:-.025em;margin:0 0 6px}
+.sheet .meta{font:500 12.5px var(--mono);color:#7a6f5e;margin:0 0 18px;text-transform:uppercase;letter-spacing:.04em}
+.sheet p{margin:0 0 12px;color:#3c362d;font-size:16.5px}
+.sheet strong{color:var(--ink)}
+.sheet code{font:500 .88em var(--mono);background:rgba(0,0,0,.07);border-radius:4px;padding:1px 5px}
+.sheet .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sheet .links a{font:700 14px var(--sans);background:var(--ink);color:var(--cream);text-decoration:none;padding:10px 18px;border-radius:99px}
+.sheet .links a:hover{background:var(--red);color:#fff}
+.x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.08);font:500 22px/1 var(--sans);cursor:pointer;color:var(--ink)}
+.x:hover{background:var(--ink);color:var(--cream)}
 
-/* two-col */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.kv{margin:0;border-top:1px solid var(--line)}
-.kv div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.kv dt{font:400 12.5px var(--mono);color:var(--faint);padding-top:3px}
-.kv dd{margin:0;color:var(--muted);font-size:15px}
-.kv dd strong{color:var(--text);font-weight:500}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.tags span{font:400 12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 8px;background:var(--surface)}
+/* market */
+.market{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:34px;align-items:start}
+.book{background:var(--rail);border:1px solid rgba(227,178,74,.3);border-radius:14px;font:400 13px/1 var(--mono);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.book-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);color:var(--brass)}
+.book-head button{background:none;border:1px solid var(--line);border-radius:99px;color:var(--muted);font:inherit;font-size:11.5px;cursor:pointer;padding:4px 10px}
+.book-head button:hover{color:var(--text)}
+.cols,.lvl{display:grid;grid-template-columns:1fr 1fr 1.2fr;padding:0 16px}
+.cols{color:var(--faint);padding-top:10px;padding-bottom:5px;font-size:11px}
+.cols span:nth-child(n+2),.lvl span:nth-child(n+2){text-align:right}
+.lvl{position:relative;height:23px;align-items:center;font-variant-numeric:tabular-nums}
+.lvl .fill{position:absolute;right:0;top:1px;bottom:1px;transition:width .14s linear}
+.lvl span{position:relative}
+.lvl.a span:first-of-type{color:var(--ask)}.lvl.a .fill{background:rgba(255,127,138,.17)}
+.lvl.b span:first-of-type{color:var(--bid)}.lvl.b .fill{background:rgba(95,227,169,.16)}
+.lvl span:last-child{color:var(--faint)}
+.spread{display:flex;justify-content:space-between;padding:9px 16px;margin:3px 0;border-block:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums}
+.spread b{color:var(--text);font-weight:700}
+.book-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:4px}
+.book-foot div{padding:12px 16px}.book-foot div+div{border-left:1px solid var(--line)}
+.book-foot small{display:block;color:var(--faint);font-size:10.5px;margin-bottom:7px}
+.book-foot b{font-weight:700;font-size:16px;color:var(--brass);font-variant-numeric:tabular-nums}
+.book-note{font-size:13.5px;line-height:1.5;color:var(--faint);margin:12px 4px 0}
 
-/* io */
-.io{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);font:400 14px/1.9 var(--mono)}
-.io>div{padding:0 0 14px}
-.io>div+div{border-left:1px solid var(--line)}
-.io h3{font:500 11.5px var(--mono);color:var(--faint);margin:0 0 12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--raised)}
-.io p{margin:0;padding:0 18px;color:var(--muted)}
-.io p a{color:var(--text)}
-.io .prompt{color:var(--accent)}
+.pos{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);padding:24px 26px;margin-bottom:18px}
+.pos-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.side{font:700 11.5px var(--mono);letter-spacing:.1em;padding:4px 10px;border-radius:5px}
+.side.open{background:var(--bid);color:#06281b}
+.side.closed{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pos .when{font:500 12.5px var(--mono);color:var(--faint);margin-left:auto}
+.pos h3{font:900 25px/1.1 var(--display);letter-spacing:-.02em;margin:6px 0 2px}
+.pos .org{color:var(--brass);font-size:15px;margin:0 0 12px}
+.pos ul{margin:0;padding-left:19px;color:var(--muted);font-size:16px}
+.pos li{margin:7px 0}.pos li strong{color:var(--text)}
 
-footer{margin-top:88px;border-top:1px solid var(--line);padding:26px 0 40px;font:400 12.5px var(--mono);color:var(--faint)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* blotter */
+.blotter{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.22)}
+.fillrow{display:grid;grid-template-columns:78px 70px minmax(0,1fr) 92px;gap:16px;align-items:center;padding:15px 22px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--muted);transition:background .15s}
+.fillrow:last-child{border-bottom:0}
+.fillrow:hover{background:rgba(227,178,74,.1);color:var(--text)}
+.fillrow .id{font:700 14px var(--mono);color:var(--brass)}
+.fillrow .k{font:700 11.5px var(--mono);letter-spacing:.06em}
+.fillrow .k.fix{color:var(--bid)}.fillrow .k.mnt{color:var(--faint)}
+.fillrow .st{font:700 11px var(--mono);letter-spacing:.1em;color:#06281b;background:var(--bid);border-radius:5px;padding:4px 0;text-align:center}
+.fillrow code{font:500 .9em var(--mono);color:var(--text)}
 
-@media (max-width:880px){
-  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding:48px 0 44px}
-  .facts{grid-template-columns:1fr 1fr}
-  .facts div:nth-child(3){padding-left:0;border-left:0}
-  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
-  .duo{grid-template-columns:1fr;gap:56px}
-  .job{grid-template-columns:1fr;gap:6px}
-  .thead{display:none}
-  .row{grid-template-columns:minmax(0,1fr) auto 16px;gap:4px 12px}
-  .row .when{grid-column:1/-1;order:-1;font-size:11.5px}
-  .row .lang,.row .note{display:none}
-  .more{padding-left:18px}
-  .io{grid-template-columns:1fr}.io>div+div{border-left:0;border-top:1px solid var(--line)}
+/* contests */
+.arena{position:relative}
+.balloons{position:absolute;right:10px;top:34px;display:flex;gap:26px;pointer-events:none}
+.bl{position:relative;width:74px;height:90px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:var(--c);display:grid;place-items:center;font:700 11.5px/1.1 var(--mono);color:rgba(0,0,0,.72);text-align:center;
+  box-shadow:inset -9px -11px 0 rgba(0,0,0,.13),inset 9px 9px 0 rgba(255,255,255,.2);animation:bob 5s ease-in-out infinite;animation-delay:var(--d)}
+.bl::before{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--c);border-top:0}
+.bl::after{content:"";position:absolute;top:calc(100% + 8px);left:50%;width:1px;height:46px;background:rgba(244,237,218,.4)}
+@keyframes bob{50%{transform:translateY(-16px) rotate(3deg)}}
+.board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.22)}
+.brow{display:grid;grid-template-columns:54px 230px minmax(0,1fr);gap:18px;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .n{font:900 26px/1 var(--display);color:var(--brass)}
+.brow .what{font:700 16.5px var(--sans)}
+.brow .how{color:var(--muted);font-size:16px}
+.brow.top{background:linear-gradient(90deg,rgba(227,178,74,.2),transparent 70%)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);padding:26px 28px}
+.panel h3{font:900 24px/1.1 var(--display);margin:0 0 14px;letter-spacing:-.02em}
+.panel dl{margin:0}
+.panel dt{font:500 12px var(--mono);color:var(--brass);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+.panel dt:first-child{margin-top:0}
+.panel dd{margin:3px 0 0;color:var(--muted);font-size:16px}
+.panel dd strong{color:var(--text)}
+
+/* contact */
+.dealme{text-align:center;padding:110px 0 30px}
+.dealme h2{font-size:clamp(54px,10vw,132px)}
+.dealme p{color:var(--muted);font-size:19px;max-width:30em;margin:22px auto 30px}
+.dealme .cta{justify-content:center}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:24px 0 36px;font:400 13px var(--mono);color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:40px;gap:0}
+  .hand{height:330px;transform:scale(.9);margin:0 -20px}
+  .chips{grid-template-columns:1fr 1fr;gap:22px 14px}
+  .market,.about{grid-template-columns:minmax(0,1fr)}
+  .balloons{position:static;margin:0 0 70px;justify-content:center;gap:16px}
+  .brow{grid-template-columns:40px minmax(0,1fr);gap:4px 14px}.brow .how{grid-column:2}
+  .fillrow{grid-template-columns:64px minmax(0,1fr);gap:4px 12px}.fillrow .k,.fillrow .st{display:none}
   nav a.opt{display:none}
 }
-@media (max-width:520px){
-  .wrap{padding:0 18px}
-  section{padding-top:56px}
-  .prs li{grid-template-columns:62px 1fr}.prs .kind{display:none}
-  .kv div{grid-template-columns:1fr;gap:2px}
+@media (max-width:560px){
+  body{font-size:16px}.wrap{padding:0 18px}
+  section{padding-top:68px}
+  .hand{transform:scale(.6);margin:-50px -110px -40px}
+  .chip{flex-direction:column;text-align:center;gap:10px}
+  .deck{grid-template-columns:1fr 1fr;gap:12px}
+  .card{padding:44px 12px 36px;border-radius:11px}
+  .card .ttl{font-size:17px}.card .one{font-size:12px}.card .idx{font-size:19px;left:10px;top:9px}.card .idx.btm{right:10px;bottom:9px}
+  .card .tag{left:12px;bottom:10px;font-size:9.5px}.card .open{display:none}
+  .card.fold .ttl{font-size:15.5px}.card.fold .stamp{font-size:9px;top:8px;right:6px}
+  .sheet{padding:28px 22px}.sheet h3{font-size:28px}
+  .bl{width:62px;height:76px;font-size:10px}
+  .pos{padding:20px 18px}.pos .when{margin-left:0;width:100%}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lvl .bar,.chev{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tape-run,.bl,.ace{animation:none}
+  .card{opacity:1;transform:none;transition:none}
+  dialog[open] .sheet{animation:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top">kushaltalati<b>.cv</b></a>
+
+<div class="tape" aria-hidden="true"><div class="tape-run" id="tape"></div></div>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top">kushaltalati<i>.cv</i></a>
     <nav aria-label="Sections">
-      <a href="#work">work</a>
-      <a href="#projects">submissions</a>
-      <a href="#oss" class="opt">open-source</a>
-      <a href="#cp" class="opt">contests</a>
-      <a href="#contact">contact</a>
+      <a href="#deck">The deck</a>
+      <a href="#market">The market</a>
+      <a href="#fills" class="opt">Open source</a>
+      <a href="#arena" class="opt">Contests</a>
+      <a href="#contact">Deal me in</a>
     </nav>
-    <button id="theme" type="button" aria-label="Switch colour theme">theme</button>
-  </div>
-</header>
+  </header>
+</div>
 
 <main id="main" class="wrap">
   <div class="hero" id="top">
     <div>
-      <p class="eyebrow"><i></i>Bengaluru, India · third-year CS undergraduate</p>
-      <h1>Kushal Talati</h1>
-      <p class="lede">Competitive programmer who builds systems. I count <strong>cache misses in C++</strong>, built the <strong>environments that train AI agents</strong> at Scaler AI Labs, and fix bugs in <strong>open source</strong>.</p>
+      <p class="kicker">Bengaluru · third-year CS · ICPC regionalist</p>
+      <h1>Kushal <em>Talati</em></h1>
+      <p class="lede">I solve problems against a clock, count <strong>nanoseconds in C++</strong>, build the <strong>worlds AI agents train in</strong>, and I will never say no to a hand of cards.</p>
       <div class="cta">
-        <a class="btn primary" href="resume.pdf">Resume (PDF)</a>
+        <a class="btn gold" href="#deck">See my hand</a>
+        <a class="btn" href="resume.pdf">Resume</a>
         <a class="btn" href="https://github.com/kushaltalati">GitHub</a>
-        <a class="btn" href="mailto:kushal.bt21@gmail.com">Email me</a>
       </div>
     </div>
-
-    <div>
-      <div class="book" id="book" aria-label="Animated limit order book demo">
-        <div class="book-head"><span>KT/USD · limit order book</span><button type="button" id="pause" aria-pressed="false">pause</button></div>
-        <div class="cols"><span>price</span><span>size</span><span>total</span></div>
-        <div id="asks" aria-hidden="true"></div>
-        <div class="spread"><span>last <b id="last">–</b></span><span>spread <b id="spr">–</b></span></div>
-        <div id="bids" aria-hidden="true"></div>
-        <div class="book-foot">
-          <div><small>orders processed</small><b id="ops">0</b></div>
-          <div><small>avg per order, in your tab</small><b id="nsop">–</b></div>
-        </div>
-      </div>
-      <p class="book-note">A toy matching engine running live in this tab: integer ticks in a flat array, nothing allocated per order. The timing is your browser's. The measured C++ version is in <a href="#projects">submissions</a>.</p>
+    <div class="hand" aria-label="Four suits I play">
+      <a class="ace" href="#deck" data-pick="s" style="--i:0;--x:-195px;--y:26px;--r:-12deg"><span class="idx"><b>A</b><i>♠</i></span><span class="big">♠</span><strong>Systems</strong><small>order books, databases, cache misses</small><span class="idx btm"><b>A</b><i>♠</i></span></a>
+      <a class="ace red" href="#deck" data-pick="h" style="--i:1;--x:-66px;--y:-6px;--r:-4deg"><span class="idx"><b>A</b><i>♥</i></span><span class="big">♥</span><strong>AI agents</strong><small>RL environments, red-teaming, evals</small><span class="idx btm"><b>A</b><i>♥</i></span></a>
+      <a class="ace red" href="#deck" data-pick="d" style="--i:2;--x:66px;--y:-6px;--r:4deg"><span class="idx"><b>A</b><i>♦</i></span><span class="big">♦</span><strong>Products</strong><small>things people can open and use</small><span class="idx btm"><b>A</b><i>♦</i></span></a>
+      <a class="ace" href="#arena" style="--i:3;--x:195px;--y:26px;--r:12deg"><span class="idx"><b>A</b><i>♣</i></span><span class="big">♣</span><strong>Contests</strong><small>ICPC, Codeforces, 2000+ solved</small><span class="idx btm"><b>A</b><i>♣</i></span></a>
     </div>
   </div>
 
-  <div class="facts">
-    <div><b>2000+</b><span>problems solved on Codeforces, CodeChef and LeetCode</span></div>
-    <div><b>ICPC 2026</b><span>Chennai Regionals, selected with team <em>O(1) hope</em></span></div>
-    <div><b>6 PRs</b><span>merged into Microsoft's PyRIT red-teaming framework</span></div>
-    <div><b>2,000+</b><span>benchmark tasks written to train and evaluate AI agents</span></div>
+  <div class="chips">
+    <div class="chip"><div class="disc" style="--c:#b8322a"><span>2000+</span></div><p><b>problems solved</b>Codeforces, CodeChef, LeetCode</p></div>
+    <div class="chip"><div class="disc" style="--c:#1d4e89"><span>ICPC</span></div><p><b>Chennai Regionals 2026</b>with team <em>O(1) hope</em></p></div>
+    <div class="chip"><div class="disc" style="--c:#1b1b1f"><span>6 PRs</span></div><p><b>merged into PyRIT</b>Microsoft's AI red-teaming toolkit</p></div>
+    <div class="chip"><div class="disc" style="--c:#7a4a12"><span>84 ns</span></div><p><b>p99 order add</b>the book I built with a teammate</p></div>
   </div>
 
-  <section id="work">
-    <div class="sec-head"><h2>Work</h2></div>
-    <div class="job">
-      <div class="when">Oct 2026 – Present</div>
-      <div>
-        <h3>Teaching Assistant, Advanced Data Structures &amp; Algorithms</h3>
-        <p class="org">Scaler School of Technology · Bengaluru</p>
-        <ul>
-          <li>Run tutorial and doubt-solving sessions for a batch of <strong>50 students</strong>, and set their practice problems and contests.</li>
-        </ul>
-      </div>
+  <section id="deck">
+    <div class="sec"><h2>The <em>deck</em></h2><p>Every card is something I built. Pick one up to read it.</p></div>
+    <div class="filters" role="group" aria-label="Filter by suit">
+      <button type="button" data-f="all" aria-pressed="true">All cards</button>
+      <button type="button" data-f="s" aria-pressed="false">♠ Systems</button>
+      <button type="button" data-f="h" aria-pressed="false"><span class="r">♥</span> AI agents</button>
+      <button type="button" data-f="d" aria-pressed="false"><span class="r">♦</span> Products</button>
     </div>
-    <div class="job">
-      <div class="when">Nov 2025 – Jul 2026</div>
-      <div>
-        <h3>Software Development Engineer Intern</h3>
-        <p class="org">Scaler AI Labs · Bengaluru · 9 months</p>
-        <ul>
-          <li>Built fully interactive <strong>RL environments</strong> in JavaScript and Python that replicate production software (MS Word, Excel, Power BI, Tableau, Adobe XD), and authored <strong>2,000+ benchmark tasks</strong> used to train and evaluate agentic AI models.</li>
-          <li>Designed and shipped a <strong>multi-agent automation layer</strong> (Claude Code skills and plugins) that helps engineers build RL environments, adopted by 100–200 people across the engineering org.</li>
-          <li>Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services and published images to Amazon ECR.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <section id="projects">
-    <div class="sec-head"><h2>Submissions</h2><span>things I built · open a row for details</span></div>
-    <div class="status" id="status">
-      <div class="thead"><span>When</span><span>Problem</span><span>Lang</span><span>Verdict</span><span>Note</span><span></span></div>
+    <div class="deck" id="cards">
 
-      <details class="sub">
-        <summary class="row"><span class="when">Dec 2026</span><span class="name"><b>Cardia</b><span>The card games I grew up with, at one table</span></span><span class="lang">TypeScript</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">play it here</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p><strong>23 card games</strong> behind one engine interface, from Call Break and Dehla Pakad to Twenty-Nine and Seep, each with easy, normal and hard bots and rules in English and Hindi. Play against the bots or pass one device around. It is still a work in progress: the WebSocket room server for online play is written but not hosted yet.</p>
-          <p class="links"><a href="/cardia/">kushaltalati.cv/cardia</a></p>
-        </div>
-      </details>
-
-      <details class="sub">
-        <summary class="row"><span class="when">Nov 2026</span><span class="name"><b>resumancer</b><span>Job posting in, tailored one-page resume out</span></span><span class="lang">Python</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">Claude skill</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>A Claude Code skill that takes a job posting and builds a one-page LaTeX resume using only facts from a profile you have approved, compiles it, and puts it in front of a seven-reviewer hiring panel. It fills the application form in an isolated browser and <strong>stops before Submit</strong>.</p>
-          <p class="links"><a href="https://github.com/kushaltalati/resumancer">github.com/kushaltalati/resumancer</a></p>
-        </div>
-      </details>
-
-      <details class="sub" open>
-        <summary class="row"><span class="when">Oct 2026</span><span class="name"><b>Low-latency limit order book</b><span>Three designs behind one API, verified in lockstep</span></span><span class="lang">C++17</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">p99 add 84 ns</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
+      <div class="slot" data-s="s">
+        <button class="card" type="button" style="--tilt:-1.5deg"><span class="idx"><b>A</b><i>♠</i></span><span class="pip">♠</span><span class="ttl">Low-latency limit order book</span><span class="one">Three designs, one API. p99 add in 84 ns.</span><span class="tag">C++17</span><span class="open">open →</span><span class="idx btm"><b>A</b><i>♠</i></span></button>
+        <div class="detail" hidden data-meta="C++17 · perf · cachegrind · Oct 2026">
           <p>Built with one teammate: a <code>std::map</code> book, a lazy-deletion heap book, and a flat array with an occupancy bitmap, all checked against each other on a deterministic 1M-operation workload.</p>
-          <p>I wrote the <code>std::map</code> baseline and the heap book (<strong>1.9× faster adds</strong> than the baseline), profiled all three under <strong>perf</strong> and <strong>cachegrind</strong>, and wrote the analysis of why my teammate's flat-array design wins <strong>5×</strong> with a p99 add of <strong>84 ns</strong>: 8.6× fewer L1d misses and no <code>malloc</code> on the hot path.</p>
-          <p class="links"><a href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">pull request #110</a></p>
+          <p>I wrote the <code>std::map</code> baseline and the heap book (<strong>1.9× faster adds</strong> than the baseline), profiled all three under perf and cachegrind, and wrote the analysis of why my teammate's flat-array design wins <strong>5×</strong> with a p99 add of <strong>84 ns</strong>: 8.6× fewer L1d misses and no <code>malloc</code> on the hot path.</p>
+          <p class="links"><a href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">Pull request #110</a></p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">Oct 2026</span><span class="name"><b>Low-latency limit order book · first attempt</b><span><code>std::map</code>: a tree walk and an allocation on every order</span></span><span class="lang">C++17</span><span class="verdict tle" data-v="Time limit exceeded on test 5" data-tle>Time limit exceeded on test 5</span><span class="note">5× slower</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>A status page lists every submission, including the ones that did not pass. The baseline measured <strong>204.5 ns</strong> per add and 18.9M L1d misses over the workload, against 40.6 ns and 2.2M for the flat array. Those numbers are what made the cache argument concrete.</p>
+      <div class="slot" data-s="s">
+        <button class="card fold" type="button" style="--tilt:2deg"><span class="stamp">FOLDED</span><span class="ttl">Order book, first attempt</span><span class="one">std::map. Five times too slow.</span><span class="tag">the hand I threw away</span></button>
+        <div class="detail" hidden data-meta="C++17 · Oct 2026 · folded" data-rank="✕" data-title="Order book, first attempt">
+          <p>Not every hand gets played. The first book was a <code>std::map</code>: a tree walk and an allocation on every order.</p>
+          <p>It measured <strong>204.5 ns</strong> per add and 18.9M L1d misses over the workload, against 40.6 ns and 2.2M for the flat array. Those numbers are what made the cache argument concrete, so the losing hand stays in the deck.</p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">Sep 2026</span><span class="name"><b>CP Forge + SeeP</b><span>My competitive-programming tracker, web and iOS</span></span><span class="lang">JS, Swift</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">live</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>A JavaScript SPA with a serverless backend on Cloudflare Workers and KV. It syncs my solves from the <strong>Codeforces API</strong>, schedules spaced-repetition reviews, and keeps state encrypted in the browser with <strong>AES-GCM</strong>. SeeP is the SwiftUI companion app, with 12 unit tests.</p>
-          <p class="links"><a href="https://cp-tracker.kushal-bt21.workers.dev">cp-tracker.kushal-bt21.workers.dev</a></p>
-        </div>
-      </details>
-
-      <details class="sub">
-        <summary class="row"><span class="when">Jun 2026</span><span class="name"><b>MiniDB</b><span>A relational database engine from scratch, standard library only</span></span><span class="lang">C++17</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">70 tests</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
+      <div class="slot" data-s="s">
+        <button class="card" type="button" style="--tilt:1deg"><span class="idx"><b>K</b><i>♠</i></span><span class="pip">♠</span><span class="ttl">MiniDB</span><span class="one">A relational database engine from scratch.</span><span class="tag">C++17</span><span class="open">open →</span><span class="idx btm"><b>K</b><i>♠</i></span></button>
+        <div class="detail" hidden data-meta="C++17 · standard library only · Jun 2026">
           <p>I designed and built the <strong>cost-based query optimizer</strong> (selectivity estimation, index-versus-scan choice, greedy join ordering) and the transaction layer: strict <strong>two-phase locking</strong> with deadlock detection and ARIES-style <strong>write-ahead-log recovery</strong>.</p>
           <p>I led the four-person team. My teammates built the SQL parser, B+ tree indexes, LRU buffer pool and LSM-tree storage; together we covered the engine with 70 tests and cross-checked the B+ tree against <code>std::map</code> over 4,000 random operations.</p>
-          <p class="links"><a href="https://github.com/kushaltalati/minidb-adbms">github.com/kushaltalati/minidb-adbms</a></p>
+          <p class="links"><a href="https://github.com/kushaltalati/minidb-adbms">Source on GitHub</a></p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">Jun 2026</span><span class="name"><b>aegis</b><span>Content moderation: 7 harm categories and a human review queue</span></span><span class="lang">TypeScript</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">live demo</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>An AI content-moderation pipeline that routes each item by model confidence: clear cases are decided automatically, uncertain ones go to a human review queue. Policy is configured per platform.</p>
-          <p class="links"><a href="https://aegis-one-livid.vercel.app">live demo</a><a href="https://github.com/kushaltalati/aegis">source</a></p>
-        </div>
-      </details>
-
-      <details class="sub">
-        <summary class="row"><span class="when">Jun 2026</span><span class="name"><b>web-automation-agent</b><span>An LLM drives a real browser: perceive, decide, act</span></span><span class="lang">Python</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">Playwright</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>Give it a task and a URL; it navigates, clicks and fills forms in a perceive-decide-act loop, built on Playwright and Groq.</p>
-          <p class="links"><a href="https://github.com/kushaltalati/web-automation-agent">source</a></p>
-        </div>
-      </details>
-
-      <details class="sub">
-        <summary class="row"><span class="when">Jun 2026</span><span class="name"><b>search-typeahead</b><span>Autocomplete served from a consistent-hashing cache</span></span><span class="lang">Node.js</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">system design</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
+      <div class="slot" data-s="s">
+        <button class="card" type="button" style="--tilt:-2deg"><span class="idx"><b>Q</b><i>♠</i></span><span class="pip">♠</span><span class="ttl">search-typeahead</span><span class="one">Autocomplete from a consistent-hashing cache.</span><span class="tag">Node.js</span><span class="open">open →</span><span class="idx btm"><b>Q</b><i>♠</i></span></button>
+        <div class="detail" hidden data-meta="Node.js · system design · Jun 2026">
           <p>Suggestions ranked by popularity and recency, served from a consistent-hashing cache with batched writes.</p>
-          <p class="links"><a href="https://github.com/kushaltalati/search-typeahead">source</a></p>
+          <p class="links"><a href="https://github.com/kushaltalati/search-typeahead">Source on GitHub</a></p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">May 2026</span><span class="name"><b>notebooklm-rag</b><span>Upload a PDF, chat with it: chunk, embed, retrieve, generate</span></span><span class="lang">TypeScript</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">live demo</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>A full retrieval pipeline on Next.js with Qdrant for vectors and Groq for generation, with answers grounded in the uploaded document. A second version runs embeddings locally over its own in-memory cosine store.</p>
-          <p class="links"><a href="https://notebooklm-rag-eta.vercel.app">live demo</a><a href="https://github.com/kushaltalati/notebooklm-rag">source</a><a href="https://github.com/kushaltalati/notebooklm-rag-groq">local-embeddings version</a></p>
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:1.5deg"><span class="idx"><b>A</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">RL environments at Scaler AI Labs</span><span class="one">Replicas of real software for agents to learn in.</span><span class="tag">JS · Python</span><span class="open">open →</span><span class="idx btm"><b>A</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="JavaScript · Python · Nov 2025 – Jul 2026">
+          <p>As an SDE intern I built fully interactive <strong>RL environments</strong> that replicate production software (MS Word, Excel, Power BI, Tableau, Adobe XD), and authored <strong>2,000+ benchmark tasks</strong> used to train and evaluate agentic AI models.</p>
+          <p>I also designed and shipped a <strong>multi-agent automation layer</strong> (Claude Code skills and plugins) that helps engineers build those environments, adopted by 100–200 people across the engineering org.</p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">Oct 2025</span><span class="name"><b>poker</b><span>Multiplayer Texas Hold'em over WebSockets</span></span><span class="lang">JavaScript</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">live demo</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
-          <p>Host or join a room and play in real time in the browser.</p>
-          <p class="links"><a href="https://poker-frontend-tau.vercel.app">live demo</a><a href="https://github.com/kushaltalati/poker">source</a></p>
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:-1deg"><span class="idx"><b>K</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">microsoft/PyRIT</span><span class="one">Six merged PRs to an AI red-teaming toolkit.</span><span class="tag">Python · open source</span><span class="open">open →</span><span class="idx btm"><b>K</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="Python · open source · Oct 2026">
+          <p>PyRIT is Microsoft's framework for red-teaming generative AI. I filed each bug as an issue with a reproduction first, then took the fix through the maintainers' review. <strong>Three bug fixes and three maintenance changes</strong>, all merged.</p>
+          <p class="links"><a href="#fills" data-close>See all six below</a><a href="https://github.com/microsoft/PyRIT/pulls?q=author:kushaltalati+is:merged">On GitHub</a></p>
         </div>
-      </details>
+      </div>
 
-      <details class="sub">
-        <summary class="row"><span class="when">May 2025</span><span class="name"><b>Saarthi</b><span>Real-time disaster-relief coordination, built at a hackathon</span></span><span class="lang">React</span><span class="verdict" data-v="Accepted">Accepted</span><span class="note">hackathon</span><span class="chev" aria-hidden="true">›</span></summary>
-        <div class="more">
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:2deg"><span class="idx"><b>Q</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">resumancer</span><span class="one">Job posting in, tailored one-page resume out.</span><span class="tag">Python · Claude skill</span><span class="open">open →</span><span class="idx btm"><b>Q</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="Python · Node · Claude Code skill · Nov 2026">
+          <p>Takes a job posting and builds a one-page LaTeX resume using only facts from a profile you have approved, compiles it, and puts it in front of a seven-reviewer hiring panel. It fills the application form in an isolated browser and <strong>stops before Submit</strong>.</p>
+          <p class="links"><a href="https://github.com/kushaltalati/resumancer">Source on GitHub</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:-2deg"><span class="idx"><b>J</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">web-automation-agent</span><span class="one">An LLM that drives a real browser.</span><span class="tag">Python · Playwright</span><span class="open">open →</span><span class="idx btm"><b>J</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="Python · Playwright · Groq · Jun 2026">
+          <p>Give it a task and a URL; it navigates, clicks and fills forms in a perceive-decide-act loop.</p>
+          <p class="links"><a href="https://github.com/kushaltalati/web-automation-agent">Source on GitHub</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:1deg"><span class="idx"><b>10</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">notebooklm-rag</span><span class="one">Upload a PDF, then chat with it.</span><span class="tag">TypeScript · live</span><span class="open">open →</span><span class="idx btm"><b>10</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="Next.js · Qdrant · Groq · May 2026">
+          <p>A full retrieval pipeline (chunk, embed, retrieve, generate) with answers grounded in the uploaded document. A second version runs embeddings locally over its own in-memory cosine store.</p>
+          <p class="links"><a href="https://notebooklm-rag-eta.vercel.app">Live demo</a><a href="https://github.com/kushaltalati/notebooklm-rag">Source</a><a href="https://github.com/kushaltalati/notebooklm-rag-groq">Local-embeddings version</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="h">
+        <button class="card red" type="button" style="--tilt:-1.5deg"><span class="idx"><b>9</b><i>♥</i></span><span class="pip">♥</span><span class="ttl">aegis</span><span class="one">Content moderation with a human in the loop.</span><span class="tag">TypeScript · live</span><span class="open">open →</span><span class="idx btm"><b>9</b><i>♥</i></span></button>
+        <div class="detail" hidden data-meta="TypeScript · Jun 2026">
+          <p>An AI moderation pipeline across 7 harm categories that routes each item by model confidence: clear cases are decided automatically, uncertain ones go to a human review queue. Policy is configured per platform.</p>
+          <p class="links"><a href="https://aegis-one-livid.vercel.app">Live demo</a><a href="https://github.com/kushaltalati/aegis">Source</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="d">
+        <button class="card joker" type="button" style="--tilt:2deg"><span class="idx"><b>★</b><i>J</i></span><span class="pip">★</span><span class="ttl">Cardia</span><span class="one">23 card games I grew up with, at one table.</span><span class="tag">the joker · play it</span><span class="idx btm"><b>★</b><i>J</i></span></button>
+        <div class="detail" hidden data-meta="TypeScript · React · work in progress" data-rank="★ Joker">
+          <p><strong>23 card games</strong> behind one engine interface, from Call Break and Dehla Pakad to Twenty-Nine and Seep, each with easy, normal and hard bots and rules in English and Hindi.</p>
+          <p>Play against the bots or pass one device around. Still a work in progress: the WebSocket room server for online play is written but not hosted yet.</p>
+          <p class="links"><a href="/cardia/">Play Cardia</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="d">
+        <button class="card red" type="button" style="--tilt:-1deg"><span class="idx"><b>A</b><i>♦</i></span><span class="pip">♦</span><span class="ttl">CP Forge + SeeP</span><span class="one">My own contest-training tracker, web and iOS.</span><span class="tag">JS · Swift · live</span><span class="open">open →</span><span class="idx btm"><b>A</b><i>♦</i></span></button>
+        <div class="detail" hidden data-meta="JavaScript · Cloudflare Workers · SwiftUI · Sep 2026">
+          <p>A JavaScript SPA with a serverless backend on Cloudflare Workers and KV. It syncs my solves from the <strong>Codeforces API</strong>, schedules spaced-repetition reviews, and keeps state encrypted in the browser with <strong>AES-GCM</strong>.</p>
+          <p>SeeP is the SwiftUI companion app, with 12 unit tests.</p>
+          <p class="links"><a href="https://cp-tracker.kushal-bt21.workers.dev">Open CP Forge</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="d">
+        <button class="card red" type="button" style="--tilt:1.5deg"><span class="idx"><b>K</b><i>♦</i></span><span class="pip">♦</span><span class="ttl">poker</span><span class="one">Multiplayer Texas Hold'em in the browser.</span><span class="tag">JavaScript · live</span><span class="open">open →</span><span class="idx btm"><b>K</b><i>♦</i></span></button>
+        <div class="detail" hidden data-meta="JavaScript · WebSockets · Oct 2025">
+          <p>Host or join a room and play in real time over WebSockets.</p>
+          <p class="links"><a href="https://poker-frontend-tau.vercel.app">Live demo</a><a href="https://github.com/kushaltalati/poker">Source</a></p>
+        </div>
+      </div>
+
+      <div class="slot" data-s="d">
+        <button class="card red" type="button" style="--tilt:-2deg"><span class="idx"><b>Q</b><i>♦</i></span><span class="pip">♦</span><span class="ttl">Saarthi</span><span class="one">Disaster-relief coordination, built in a hackathon.</span><span class="tag">React · live</span><span class="open">open →</span><span class="idx btm"><b>Q</b><i>♦</i></span></button>
+        <div class="detail" hidden data-meta="React · Firebase · Leaflet · May 2025">
           <p>Built with a small team at the BuildVerse hackathon: a live map that matches relief requests to nearby responders by location.</p>
-          <p class="links"><a href="https://build-verse-saarthi.vercel.app/">live demo</a></p>
+          <p class="links"><a href="https://build-verse-saarthi.vercel.app/">Live demo</a></p>
         </div>
-      </details>
+      </div>
+
     </div>
   </section>
 
-  <section id="oss">
-    <div class="sec-head"><h2>Open source</h2><span>microsoft/PyRIT · Oct 2026</span></div>
-    <p class="blurb">PyRIT is Microsoft's framework for red-teaming generative AI systems. I filed each bug as an issue with a reproduction first, then took the fix through the maintainers' review and the project's test gates. <strong>Six pull requests merged</strong>: three bug fixes and three maintenance changes.</p>
-    <ul class="prs">
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3127">#3127</a><span class="kind">FIX</span><span>PlagiarismScorer's tokenizer dropped decimal and thousands separators between digits</span></li>
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3129">#3129</a><span class="kind">FIX</span><span>Literal hyphens collided with the delimiter in TokenBijectionConverter</span></li>
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3162">#3162</a><span class="kind">FIX</span><span>The JailBreakV-28K loader read a column that does not exist and lost the real provenance</span></li>
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3176">#3176</a><span class="kind m">MAINT</span><span>Removed a Python 3.10 workaround from datetime parsing</span></li>
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3194">#3194</a><span class="kind m">MAINT</span><span>Adopted <code>typing.Self</code> across classmethod factories</span></li>
-      <li><a href="https://github.com/microsoft/PyRIT/pull/3201">#3201</a><span class="kind m">MAINT</span><span>Extended <code>typing.Self</code> to the Message and AtomicAttackIdentifier factories</span></li>
-    </ul>
-  </section>
-
-  <section class="duo">
-    <div id="cp">
-      <div class="sec-head"><h2>Contests</h2></div>
-      <dl class="kv">
-        <div><dt>ICPC 2026</dt><dd><strong>Chennai Regionals.</strong> Team <em>O(1) hope</em> was selected for the regional round after the October 2026 online preliminary round.</dd></div>
-        <div><dt>Shaastra</dt><dd>Reached the on-site final round of the Shaastra Programming Contest at IIT Madras.</dd></div>
-        <div><dt>Codeforces</dt><dd><a href="https://codeforces.com/profile/kushaltalati_07">kushaltalati_07</a> · Specialist, max 1418</dd></div>
-        <div><dt>CodeChef</dt><dd><a href="https://www.codechef.com/users/kushaltalati">kushaltalati</a> · 3★, max 1690</dd></div>
-        <div><dt>LeetCode</dt><dd><a href="https://leetcode.com/u/kushaltalati/">kushaltalati</a></dd></div>
-        <div><dt>Teaching</dt><dd>Peer mentor at the NLogN competitive programming club through 2025: ran problem-solving sessions and set practice contests.</dd></div>
-        <div><dt>Notebook</dt><dd>Wrote a 32-page C++17 team reference notebook for the ICPC.</dd></div>
-      </dl>
-      <div class="tags" aria-label="Strongest topics"><span>dp</span><span>graphs</span><span>number theory</span><span>combinatorics</span></div>
-    </div>
-    <div id="education">
-      <div class="sec-head"><h2>Education</h2></div>
-      <dl class="kv">
-        <div><dt>2024 – 2028</dt><dd><strong>Scaler School of Technology</strong>, Bengaluru<br>Undergraduate Program in Computer Science</dd></div>
-        <div><dt>2024 – 2027</dt><dd><strong>BITS Pilani</strong><br>B.Sc. (Hons.) in Computer Science, taken in parallel</dd></div>
-        <div><dt>Coursework</dt><dd>Algorithm Design, Data Structures, Computer Systems &amp; Performance, Relational Databases, Probability &amp; Statistics</dd></div>
-        <div><dt>Languages</dt><dd>C++17, Python, JavaScript / TypeScript, Java, SQL, Swift</dd></div>
-        <div><dt>Systems</dt><dd>Concurrency, profiling with perf and cachegrind, Linux, Docker, AWS (S3, ECR), GitHub Actions, Cloudflare Workers</dd></div>
-        <div><dt>Away from it</dt><dd>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise, teaching children at a school for specially-abled students through art.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="sec-head"><h2>Contact</h2></div>
-    <div class="io">
+  <section id="market">
+    <div class="sec"><h2>The <em>market</em></h2><p>Where I have held a position, next to a book that is matching orders in your tab right now.</p></div>
+    <div class="market">
       <div>
-        <h3>input</h3>
-        <p><span class="prompt">$</span> an internship for summer 2027</p>
-        <p><span class="prompt">$</span> a hard problem in systems or AI agents</p>
-        <p><span class="prompt">$</span> a contest you need a third for</p>
+        <div class="book" id="book" aria-label="Animated limit order book demo">
+          <div class="book-head"><span>KT / USD</span><button type="button" id="pause" aria-pressed="false">pause</button></div>
+          <div class="cols"><span>price</span><span>size</span><span>total</span></div>
+          <div id="asks" aria-hidden="true"></div>
+          <div class="spread"><span>last <b id="last">–</b></span><span>spread <b id="spr">–</b></span></div>
+          <div id="bids" aria-hidden="true"></div>
+          <div class="book-foot">
+            <div><small>orders matched</small><b id="ops">0</b></div>
+            <div><small>per order, in your tab</small><b id="nsop">–</b></div>
+          </div>
+        </div>
+        <p class="book-note">A toy matching engine in JavaScript: integer ticks in a flat array, nothing allocated per order. The timing is your browser's; the measured C++ one is the ace of spades.</p>
       </div>
       <div>
-        <h3>output</h3>
-        <p><a href="mailto:kushal.bt21@gmail.com">kushal.bt21@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/kushaltalati/">linkedin.com/in/kushaltalati</a></p>
-        <p><a href="https://github.com/kushaltalati">github.com/kushaltalati</a></p>
+        <div class="pos">
+          <div class="pos-top"><span class="side open">OPEN</span><span class="when">Oct 2026 → now</span></div>
+          <h3>Teaching Assistant, Advanced DSA</h3>
+          <p class="org">Scaler School of Technology · Bengaluru</p>
+          <ul><li>Run tutorial and doubt-solving sessions for a batch of <strong>50 students</strong>, and set their practice problems and contests.</li></ul>
+        </div>
+        <div class="pos">
+          <div class="pos-top"><span class="side closed">CLOSED</span><span class="when">Nov 2025 → Jul 2026 · 9 months</span></div>
+          <h3>Software Development Engineer Intern</h3>
+          <p class="org">Scaler AI Labs · Bengaluru</p>
+          <ul>
+            <li>Built interactive <strong>RL environments</strong> that replicate production software, and authored <strong>2,000+ benchmark tasks</strong> to train and evaluate agentic AI models.</li>
+            <li>Shipped a <strong>multi-agent automation layer</strong> adopted by 100–200 people across the engineering org.</li>
+            <li>Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services into Amazon ECR.</li>
+          </ul>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section id="fills">
+    <div class="sec"><h2>Fills in <em>open source</em></h2><p>Six pull requests to microsoft/PyRIT, each one filled. October 2026.</p></div>
+    <div class="blotter">
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3127"><span class="id">#3127</span><span class="k fix">FIX</span><span>PlagiarismScorer's tokenizer dropped decimal and thousands separators between digits</span><span class="st">MERGED</span></a>
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3129"><span class="id">#3129</span><span class="k fix">FIX</span><span>Literal hyphens collided with the delimiter in TokenBijectionConverter</span><span class="st">MERGED</span></a>
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3162"><span class="id">#3162</span><span class="k fix">FIX</span><span>The JailBreakV-28K loader read a column that does not exist and lost the real provenance</span><span class="st">MERGED</span></a>
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3176"><span class="id">#3176</span><span class="k mnt">MAINT</span><span>Removed a Python 3.10 workaround from datetime parsing</span><span class="st">MERGED</span></a>
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3194"><span class="id">#3194</span><span class="k mnt">MAINT</span><span>Adopted <code>typing.Self</code> across classmethod factories</span><span class="st">MERGED</span></a>
+      <a class="fillrow" href="https://github.com/microsoft/PyRIT/pull/3201"><span class="id">#3201</span><span class="k mnt">MAINT</span><span>Extended <code>typing.Self</code> to the Message and AtomicAttackIdentifier factories</span><span class="st">MERGED</span></a>
+    </div>
+  </section>
+
+  <section id="arena" class="arena">
+    <div class="balloons" aria-hidden="true">
+      <div class="bl" style="--c:#ff6b5e;--d:0s">dp</div>
+      <div class="bl" style="--c:#ffd24a;--d:-1.2s">graphs</div>
+      <div class="bl" style="--c:#6fd3ff;--d:-2.4s">number theory</div>
+      <div class="bl" style="--c:#8fe36b;--d:-3.6s">combi&shy;natorics</div>
+    </div>
+    <div class="sec"><h2>The <em>arena</em></h2><p>One balloon per topic I like most. The rest is the scoreboard.</p></div>
+    <div class="board">
+      <div class="brow top"><span class="n">♣</span><span class="what">ICPC 2026, Chennai Regionals</span><span class="how">Team <em>O(1) hope</em> was selected for the regional round after the October 2026 online preliminary round.</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">Shaastra, IIT Madras</span><span class="how">Reached the on-site final round of the Shaastra Programming Contest.</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">Codeforces</span><span class="how"><a href="https://codeforces.com/profile/kushaltalati_07">kushaltalati_07</a> · Specialist, max 1418</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">CodeChef</span><span class="how"><a href="https://www.codechef.com/users/kushaltalati">kushaltalati</a> · 3★, max 1690</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">LeetCode</span><span class="how"><a href="https://leetcode.com/u/kushaltalati/">kushaltalati</a> · part of the 2000+ solved</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">NLogN CP club</span><span class="how">Peer mentor through 2025: ran problem-solving sessions and set practice contests.</span></div>
+      <div class="brow"><span class="n">♣</span><span class="what">Team notebook</span><span class="how">Wrote a 32-page C++17 reference notebook for the ICPC.</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec"><h2>Off the <em>table</em></h2></div>
+    <div class="about">
+      <div class="panel">
+        <h3>School</h3>
+        <dl>
+          <dt>2024 – 2028</dt><dd><strong>Scaler School of Technology</strong>, Bengaluru. Undergraduate Program in Computer Science.</dd>
+          <dt>2024 – 2027</dt><dd><strong>BITS Pilani</strong>. B.Sc. (Hons.) in Computer Science, taken in parallel.</dd>
+          <dt>Coursework</dt><dd>Algorithm Design, Data Structures, Computer Systems &amp; Performance, Relational Databases, Probability &amp; Statistics.</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>Kit and everything else</h3>
+        <dl>
+          <dt>Languages</dt><dd>C++17, Python, JavaScript / TypeScript, Java, SQL, Swift.</dd>
+          <dt>Systems</dt><dd>Concurrency, profiling with perf and cachegrind, Linux, Docker, AWS (S3, ECR), GitHub Actions, Cloudflare Workers.</dd>
+          <dt>Away from the screen</dt><dd>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise, teaching children at a school for specially-abled students through art.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="dealme">
+    <h2>Deal me <em>in.</em></h2>
+    <p>A summer 2027 internship, a hard problem in systems or AI agents, or a contest team that needs a third.</p>
+    <div class="cta">
+      <a class="btn gold" href="mailto:kushal.bt21@gmail.com">kushal.bt21@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/kushaltalati/">LinkedIn</a>
+      <a class="btn" href="https://github.com/kushaltalati">GitHub</a>
+      <a class="btn" href="resume.pdf">Resume (PDF)</a>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap"><span>© 2026 Kushal Talati</span><span>Hand-written HTML, CSS and one small order book. <a href="resume.pdf">Resume (PDF)</a></span></div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Kushal Talati</span><span>Hand-dealt in HTML and CSS. No frameworks were shuffled.</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="sheet">
+    <button class="x" type="button" id="dlg-x" aria-label="Close">×</button>
+    <div class="rank" id="dlg-r"></div>
+    <h3 id="dlg-t"></h3>
+    <p class="meta" id="dlg-m"></p>
+    <div id="dlg-b"></div>
+  </div>
+</dialog>
 
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* theme */
-  var root = document.documentElement, tb = document.getElementById('theme');
-  function current(){ return root.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
-  function label(){ tb.textContent = current() === 'dark' ? 'light' : 'dark'; }
-  tb.addEventListener('click', function(){
-    var next = current() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
-  });
-  label();
+  /* ticker tape */
+  var quotes = [['CF.MAX','1418','up','▲ specialist'],['CC.MAX','1690','up','▲ 3★'],['SOLVED','2000+','up','▲'],['PYRIT','6 merged','up','▲ +6'],
+    ['BOOK.P99','84 ns','dn','▼ 5× vs std::map'],['ICPC.26','Chennai','up','▲ regionals'],['TASKS','2,000+','up','▲ agent evals'],['TA','50 students','up','▲ ADSA'],
+    ['CARDIA','23 games','up','▲ play it'],['MINIDB','70 tests','up','▲ passing']];
+  var tape = document.getElementById('tape'), html = quotes.map(function(q){ return '<span><b>'+q[0]+'</b>'+q[1]+' <i class="'+q[2]+'" style="font-style:normal">'+q[3]+'</i></span>'; }).join('');
+  tape.innerHTML = html + html;
 
-  /* verdicts: queue -> running -> final, once per row as it scrolls in */
-  var verdicts = [].slice.call(document.querySelectorAll('.verdict'));
+  /* cards: deal in on scroll */
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(c, i){ c.style.setProperty('--n', i % 5); });
   if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        judge(e.target);
-      });
-    }, { threshold: 0.6 });
-    verdicts.forEach(function(v, i){ v.dataset.i = i; v.textContent = 'In queue'; v.className = 'verdict pending'; io.observe(v); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.15 });
+    cards.forEach(function(c){ io.observe(c); });
+  } else cards.forEach(function(c){ c.classList.add('in'); });
+
+  /* suit filter */
+  var fbtns = [].slice.call(document.querySelectorAll('.filters button'));
+  function filter(f){
+    fbtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    [].forEach.call(document.querySelectorAll('.slot'), function(s){ s.hidden = f !== 'all' && s.dataset.s !== f; });
   }
-  function judge(el){
-    var tle = el.hasAttribute('data-tle');
-    var tests = tle ? 5 : 11 + (el.dataset.i * 7) % 23;
-    var steps = ['Running on test 1', 'Running on test ' + Math.ceil(tests / 2), 'Running on test ' + tests];
-    var k = 0;
-    var t = setInterval(function(){
-      if (k < steps.length) { el.textContent = steps[k++]; return; }
-      clearInterval(t);
-      el.textContent = el.dataset.v;
-      el.className = 'verdict' + (tle ? ' tle' : '');
-    }, 230);
-  }
+  fbtns.forEach(function(b){ b.addEventListener('click', function(){ filter(b.dataset.f); }); });
+  [].forEach.call(document.querySelectorAll('.ace[data-pick]'), function(a){ a.addEventListener('click', function(){ filter(a.dataset.pick); }); });
+
+  /* pick a card up */
+  var dlg = document.getElementById('dlg'), dr = document.getElementById('dlg-r'), dt = document.getElementById('dlg-t'), dm = document.getElementById('dlg-m'), db = document.getElementById('dlg-b');
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){
+      var d = c.parentNode.querySelector('.detail'), idx = c.querySelector('.idx');
+      dr.textContent = d.dataset.rank || (idx ? idx.textContent : '');
+      dr.className = 'rank' + (c.classList.contains('red') ? ' red' : '');
+      dt.textContent = d.dataset.title || c.querySelector('.ttl').textContent;
+      dm.textContent = d.dataset.meta || '';
+      db.innerHTML = d.innerHTML;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+  });
+  function shut(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.getElementById('dlg-x').addEventListener('click', shut);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) shut(); });
 
   /* order book: flat arrays indexed by integer tick */
   var N = 4096, LV = 7, CAP = 480, TICK = 0.05, BASE = 100 - (N / 2) * TICK;
@@ -494,20 +615,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   function fixAsk(){ while (bestAsk < N - 1 && ask[bestAsk] === 0) bestAsk++; }
   function op(){
     var r = rnd(), buy = rnd() < 0.5, q = 1 + (rnd() * 40 | 0), p, d;
-    if (r < 0.62) {                                   // passive limit order
+    if (r < 0.62) {
       d = 1 + (rnd() * rnd() * 14 | 0);
       if (buy) { p = bestAsk - d; if (p < 1) p = 1; if (bid[p] < CAP) bid[p] += q; if (p > bestBid) bestBid = p; }
       else { p = bestBid + d; if (p > N - 2) p = N - 2; if (ask[p] < CAP) ask[p] += q; if (p < bestAsk) bestAsk = p; }
-    } else if (r < 0.9) {                             // cancel near the touch
+    } else if (r < 0.9) {
       d = rnd() * 10 | 0;
       if (buy) { p = bestBid - d; if (p > 0 && bid[p]) { bid[p] -= Math.min(bid[p], q); fixBid(); } }
       else { p = bestAsk + d; if (p < N - 1 && ask[p]) { ask[p] -= Math.min(ask[p], q); fixAsk(); } }
-    } else {                                          // marketable order: match against the far side
+    } else {
       q += 20;
       if (buy) { while (q > 0 && bestAsk < N - 1) { var a = Math.min(q, ask[bestAsk]); ask[bestAsk] -= a; q -= a; last = bestAsk; if (ask[bestAsk] === 0) { fixAsk(); if (ask[bestAsk] === 0) break; } } }
       else { while (q > 0 && bestBid > 0) { var b = Math.min(q, bid[bestBid]); bid[bestBid] -= b; q -= b; last = bestBid; if (bid[bestBid] === 0) { fixBid(); if (bid[bestBid] === 0) break; } } }
     }
-    // keep the walk centred so the demo can run for hours
     if (bestAsk > N - 200 || bestBid < 200 || bestAsk - bestBid > 12) reset();
   }
   function reset(){
@@ -516,20 +636,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     for (var i = 0; i < 24; i++) { bid[bestBid - i] = 20 + (rnd() * 180 | 0); ask[bestAsk + i] = 20 + (rnd() * 180 | 0); }
   }
   reset();
-
-  var asksEl = document.getElementById('asks'), bidsEl = document.getElementById('bids');
   function mk(parent, cls){
     var rows = [];
     for (var i = 0; i < LV; i++) {
       var d = document.createElement('div'); d.className = 'lvl ' + cls;
-      d.innerHTML = '<i class="bar"></i><span></span><span></span><span></span>';
+      d.innerHTML = '<i class="fill"></i><span></span><span></span><span></span>';
       parent.appendChild(d); rows.push(d);
     }
     return rows;
   }
-  var aRows = mk(asksEl, 'a'), bRows = mk(bidsEl, 'b');
-  var elLast = document.getElementById('last'), elSpr = document.getElementById('spr'),
-      elOps = document.getElementById('ops'), elNs = document.getElementById('nsop');
+  var aRows = mk(document.getElementById('asks'), 'a'), bRows = mk(document.getElementById('bids'), 'b');
+  var elLast = document.getElementById('last'), elSpr = document.getElementById('spr'), elOps = document.getElementById('ops'), elNs = document.getElementById('nsop');
   function px(t){ return (BASE + t * TICK).toFixed(2); }
   function collect(arr, from, step){
     var out = [], p = from, cum = 0;
@@ -544,30 +661,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       s[1].textContent = px(l[0]); s[2].textContent = l[1]; s[3].textContent = l[2];
     }
   }
-  function render(ns){
+  var ema = 0;
+  function step(){
+    var n = 40000, t0 = performance.now();
+    for (var i = 0; i < n; i++) op();
+    var dt = performance.now() - t0;
+    total += n;
+    if (dt > 0) { var ns = dt * 1e6 / n; ema = ema ? ema * 0.8 + ns * 0.2 : ns; }
+    for (i = 0; i < 6; i++) op();
+    total += 6;
     var a = collect(ask, bestAsk, 1), b = collect(bid, bestBid, -1);
     var max = Math.max(a.length ? a[a.length - 1][2] : 1, b.length ? b[b.length - 1][2] : 1);
     paint(aRows, a, max, true); paint(bRows, b, max, false);
     elLast.textContent = px(last);
     elSpr.textContent = ((bestAsk - bestBid) * TICK).toFixed(2);
     elOps.textContent = total.toLocaleString('en-US');
-    if (ns) elNs.textContent = ns < 1000 ? ns.toFixed(0) + ' ns' : (ns / 1000).toFixed(2) + ' µs';
-  }
-
-  // timing: one large batch measured off-screen state, so coarse browser clocks still give a stable figure
-  var ema = 0;
-  function bench(){
-    var n = 40000, t0 = performance.now();
-    for (var i = 0; i < n; i++) op();
-    var dt = performance.now() - t0;
-    total += n;
-    if (dt > 0) { var ns = dt * 1e6 / n; ema = ema ? ema * 0.8 + ns * 0.2 : ns; }
-  }
-  function step(){
-    bench();
-    for (var i = 0; i < 6; i++) op();
-    total += 6;
-    render(ema);
+    if (ema) elNs.textContent = ema < 1000 ? ema.toFixed(0) + ' ns' : (ema / 1000).toFixed(2) + ' µs';
   }
   var timer = null, visible = true, paused = reduce, pb = document.getElementById('pause');
   function sync(){
