@@ -244,29 +244,6 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 .tog:hover{background:rgba(0,0,0,.4)}
 .tog[aria-pressed=true]{background:#fff;color:var(--red2);border-color:#fff}
 
-/* evolution */
-.evo{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);align-items:stretch;gap:8px}
-.stage{background:var(--panel);border:3px solid var(--navy);border-radius:14px;padding:20px 18px;box-shadow:5px 5px 0 var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .3s}
-.stage .spr{height:132px;display:flex;align-items:flex-end;margin-bottom:12px}
-.stage canvas{image-rendering:pixelated;transition:filter .3s}
-.stage small{font:8px var(--px);color:var(--red2)}
-.stage b{font:800 21px/1.2 var(--sans);color:var(--navy);margin:8px 0 6px;letter-spacing:-.015em}
-.stage p{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:var(--muted)}
-.stage dl{margin:auto 0 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.stage dl div{border:2px solid var(--line);border-radius:8px;padding:7px 4px;background:#fff}
-.stage dt{font:6.5px/1.5 var(--px);color:var(--faint)}
-.stage dd{margin:3px 0 0;font:800 15px var(--sans);color:var(--navy)}
-.speed{width:100%;height:12px;border:2.5px solid var(--navy);border-radius:99px;margin-top:12px;background:#fff;overflow:hidden}
-.speed i{display:block;height:100%;width:var(--w);background:var(--c);transition:width .8s}
-.stage .cap2{font:7px/1.6 var(--px);color:var(--faint);margin-top:6px}
-.stage.locked b,.stage.locked p,.stage.locked dl,.stage.locked .speed,.stage.locked .cap2{visibility:hidden}
-.stage.locked canvas{filter:brightness(0) opacity(.55)}
-.stage.locked small::after{content:" · ???"}
-.stage.flash canvas{animation:evoflash .22s steps(1) 7}
-@keyframes evoflash{50%{filter:brightness(0) invert(1)}}
-.evo .arr{align-self:center;font:16px var(--px);color:var(--red);text-align:center}
-.fine{font-size:13px;color:var(--faint);margin:14px 2px 0}
-
 /* gyms */
 .gyms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
 .gym{display:flex;flex-direction:column}
@@ -313,7 +290,6 @@ html[data-time=night] .h{color:#eef1fb}
 html[data-time=night] h2{color:#ff8c84}
 html[data-time=night] .fine{color:#9aa4c0}
 html[data-time=night] .dex-bar .count{color:#ffd76a}
-html[data-time=night] .evo .arr{color:#ffd76a}
 html[data-time=night] .grass{background:linear-gradient(#2f5a45,#244a39)}
 html[data-time=night] .grass p{color:#cfe8d0}
 html[data-time=night] .arena{background:linear-gradient(#18204a 0 46%,#2c5a44 46%)}
@@ -323,8 +299,8 @@ html[data-time=night] .map .wave{stroke:#35508c}
 html[data-time=night] .top{box-shadow:0 3px 0 rgba(0,0,0,.4)}
 body,.map,.grass,.arena{transition:background-color .5s}
 
-@media (max-width:900px){.evo{grid-template-columns:minmax(0,1fr)}.evo .arr{transform:rotate(90deg);padding:4px 0}.gyms{grid-template-columns:minmax(0,1fr)}.pin{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}.pin::after{display:none}#hiker{width:24px;height:30px;margin:-36px 0 0 -12px}.tog{padding:7px 6px 6px;font-size:7px}}
-@media (prefers-reduced-motion:reduce){.gym li,.earned{animation:none;opacity:1}#hiker{transition:none}.pin[aria-pressed=true],.stage.flash canvas{animation:none}}
+@media (max-width:900px){.gyms{grid-template-columns:minmax(0,1fr)}.pin{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}.pin::after{display:none}#hiker{width:24px;height:30px;margin:-36px 0 0 -12px}.tog{padding:7px 6px 6px;font-size:7px}}
+@media (prefers-reduced-motion:reduce){.gym li,.earned{animation:none;opacity:1}#hiker{transition:none}.pin[aria-pressed=true]{animation:none}}
 
 @media (max-width:900px){.starter{grid-template-columns:1fr}.pick{flex-direction:row;text-align:left}.tufts{grid-template-columns:repeat(8,1fr)}.tuft:nth-child(n+9){display:none}.tback{grid-template-columns:1fr}.dex-bar .count{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.tcard{transform:none}.cap,.tuft i,.tuft::before,.tuft::after,.arena canvas,button.badge svg{animation:none!important}}
@@ -461,39 +437,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
       </div>
     </div>
     <p class="complete" id="complete" hidden>DEX COMPLETE! You have caught everything I have built. The only thing left is to <a href="#contact">say hello</a>.</p>
-  </section>
-
-  <section id="evo">
-    <h2>EVOLUTION</h2>
-    <p class="h">One order book, three forms.</p>
-    <div class="evo" id="evoline">
-      <div class="stage" data-name="std::map book">
-        <div class="spr"><canvas aria-hidden="true" style="width:72px;height:72px"></canvas></div>
-        <small>STAGE 1</small><b>std::map book</b>
-        <p>A red-black tree: a tree walk and an allocation on every order. I wrote this baseline.</p>
-        <dl><div><dt>NS PER ADD</dt><dd>204.5</dd></div><div><dt>P99 ADD</dt><dd>583 ns</dd></div><div><dt>L1D MISSES</dt><dd>18.9M</dd></div></dl>
-        <div class="speed" style="--w:100%;--c:#ef6b3b"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
-      </div>
-      <span class="arr" aria-hidden="true">▶</span>
-      <div class="stage" data-name="Heap book">
-        <div class="spr"><canvas aria-hidden="true" style="width:100px;height:100px"></canvas></div>
-        <small>STAGE 2</small><b>Heap book</b>
-        <p>A hash map with a lazy-deletion heap. I wrote this one too: 1.9× faster adds than the baseline.</p>
-        <dl><div><dt>NS PER ADD</dt><dd>109.0</dd></div><div><dt>P99 ADD</dt><dd>333 ns</dd></div><div><dt>L1D MISSES</dt><dd>15.2M</dd></div></dl>
-        <div class="speed" style="--w:53.3%;--c:#f2c230"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
-      </div>
-      <span class="arr" aria-hidden="true">▶</span>
-      <div class="stage" data-name="Flat-array book">
-        <div class="spr"><canvas aria-hidden="true" style="width:128px;height:128px"></canvas></div>
-        <small>STAGE 3</small><b>Flat-array book</b>
-        <p>A flat tick array with an occupancy bitmap. My teammate's design; I profiled it and wrote the analysis of why it wins.</p>
-        <dl><div><dt>NS PER ADD</dt><dd>40.6</dd></div><div><dt>P99 ADD</dt><dd>84 ns</dd></div><div><dt>L1D MISSES</dt><dd>2.2M</dd></div></dl>
-        <div class="speed" style="--w:19.9%;--c:#2f9c4a"><i></i></div><span class="cap2">TIME PER ADD · SHORTER IS FASTER</span>
-      </div>
-    </div>
-    <div class="pad"><button type="button" class="a" id="evolve">EVOLVE ▶</button><span id="evohint">PRESS TO EVOLVE THE BOOK</span></div>
-    <p class="say" id="esay" aria-live="polite">The first form is slow, and that is the point: its numbers are what made the next two worth building.</p>
-    <p class="fine">Measured on Ubuntu in Docker on an M3 Pro, g++ 13 -O2, median of 5 runs over a deterministic 1M-operation workload. Built with one teammate.</p>
   </section>
 
   <section id="gyms">
@@ -687,7 +630,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
   var actx = null, soundOn = false, sndb = $('sndb');
   try { soundOn = localStorage.getItem('ksnd') === '1'; } catch (e) {}
   var SFX = { sel:[[880,.05,0]], ok:[[660,.07,0],[990,.1,.07]], wild:[[392,.09,0],[523,.09,.1],[392,.09,.2],[659,.18,.3]], throw_:[[520,.06,0],[420,.06,.06],[330,.1,.12]],
-    wob:[[196,.07,.55],[196,.07,1.05],[196,.07,1.55]], caught:[[523,.1,0],[659,.1,.1],[784,.1,.2],[1047,.28,.3]], evo:[[330,.1,0],[392,.1,.16],[494,.1,.32],[587,.1,.48],[659,.1,.64],[784,.1,.8],[988,.3,1.25]], step:[[240,.04,0],[280,.04,.25],[240,.04,.5],[280,.04,.75]] };
+    wob:[[196,.07,.55],[196,.07,1.05],[196,.07,1.55]], caught:[[523,.1,0],[659,.1,.1],[784,.1,.2],[1047,.28,.3]], step:[[240,.04,0],[280,.04,.25],[240,.04,.5],[280,.04,.75]] };
   function sfx(name){
     if (!soundOn) return;
     try {
@@ -863,25 +806,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
     });
     tufts.appendChild(tb);
   }
-
-  /* evolution line */
-  var stages = [].slice.call(document.querySelectorAll('.stage')), evb = $('evolve'), esay = $('esay'), ev = 0, evBusy = false;
-  var SC = ['#ef6b3b', '#e0a81c', '#2f9c4a'], NS = ['204.5', '109.0', '40.6'];
-  stages.forEach(function(sg, i){ glyph(sg.querySelector('canvas'), 'orderbook-stage-' + i, SC[i]); if (i) sg.classList.add('locked'); });
-  evb.addEventListener('click', function(){
-    if (evBusy) return;
-    if (ev >= 2) { ev = 0; stages.forEach(function(sg, i){ sg.classList.toggle('locked', i > 0); }); evb.textContent = 'EVOLVE ▶'; $('evohint').textContent = 'PRESS TO EVOLVE THE BOOK'; type(esay, 'Back to the first form.'); sfx('sel'); return; }
-    var from = stages[ev], to = stages[ev + 1], a = from.dataset.name.toUpperCase(), b = to.dataset.name.toUpperCase(), k = ev;
-    function done(){
-      to.classList.remove('locked', 'flash'); from.classList.remove('flash'); ev = k + 1; evBusy = false;
-      type(esay, 'Congratulations! ' + a + ' evolved into ' + b + '. ' + NS[k] + ' → ' + NS[k + 1] + ' ns per add.');
-      if (ev >= 2) { evb.textContent = 'RESET'; $('evohint').textContent = 'FINAL FORM · 5× FASTER THAN STAGE 1'; }
-    }
-    if (reduce) return done();
-    evBusy = true; from.classList.add('flash'); to.classList.add('flash');
-    type(esay, 'What? ' + a + ' is evolving!'); sfx('evo');
-    setTimeout(done, 1600);
-  });
 
   /* gyms */
   [].forEach.call(document.querySelectorAll('.gym details'), function(d){ d.addEventListener('toggle', function(){ d.querySelector('summary').textContent = d.open ? 'LEAVE GYM' : 'ENTER GYM'; if (d.open) sfx('ok'); }); });
