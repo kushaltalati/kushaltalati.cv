@@ -380,7 +380,8 @@ body,.map,.grass,.arena{transition:background-color .5s}
           <h1>Kushal Talati</h1>
           <p class="lede">Competitive programmer who builds systems. I count <strong>nanoseconds in C++</strong>, build the <strong>environments AI agents train in</strong>, and fix bugs in <strong>open source</strong>.</p>
           <dl class="rows">
-            <div><dt>Home town</dt><dd>Bengaluru, India</dd></div>
+            <div><dt>Home town</dt><dd>Surat, India</dd></div>
+            <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
             <div><dt>Class</dt><dd>Third-year CS undergraduate</dd></div>
             <div><dt>Dex seen</dt><dd>2000+ problems solved</dd></div>
             <div><dt>Dex built</dt><dd>14 entries, listed below</dd></div>
@@ -536,12 +537,12 @@ body,.map,.grass,.arena{transition:background-color .5s}
     <h2>REGION MAP</h2>
     <p class="h">Where the route has gone.</p>
     <div class="map" id="mapbox">
-      <svg viewBox="0 0 900 480" role="img" aria-label="Stylised map of India and Japan with five stops">
+      <svg viewBox="0 0 900 480" role="img" aria-label="Stylised map of India and Japan with six stops">
         <g class="wave" stroke="#a9dbf5" stroke-width="3" fill="none" stroke-linecap="round"><path d="M420 90h26M470 150h26M520 260h26M600 330h26M430 380h26M660 60h26M560 110h26M840 300h26M30 330h26M40 60h26M700 400h26M380 250h26"/></g>
         <polygon class="land" fill="#8fd16f" stroke="#1d2433" stroke-width="4" stroke-linejoin="round" points="120,60 170,30 230,40 250,80 310,110 330,150 290,170 300,210 285,260 300,320 280,390 245,440 225,455 205,420 185,350 165,280 120,250 70,200 95,170 80,120"/>
         <ellipse class="land" cx="282" cy="452" rx="13" ry="18" fill="#8fd16f" stroke="#1d2433" stroke-width="4"/>
         <polygon class="land" fill="#8fd16f" stroke="#1d2433" stroke-width="4" stroke-linejoin="round" points="700,232 720,192 745,172 760,132 790,92 812,102 797,142 777,182 767,217 737,237 715,252"/>
-        <g fill="none" stroke="#1d2433" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"><path d="M212 352L190 112"/><path d="M212 352L276 318L286 374"/><path d="M212 352Q470 40 752 172"/></g>
+        <g fill="none" stroke="#1d2433" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"><path d="M212 352L190 112"/><path d="M112 224L212 352"/><path d="M212 352L276 318L286 374"/><path d="M212 352Q470 40 752 172"/></g>
         <text x="150" y="212" font-family="Inter,sans-serif" font-weight="800" font-size="20" fill="#1d2433" opacity=".35">INDIA</text>
         <text x="800" y="205" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="#1d2433" opacity=".45">JAPAN</text>
         <text x="878" y="466" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#1d2433" opacity=".55">not to scale</text>
@@ -559,7 +560,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
       <div class="box"><h3>LANGUAGES</h3><div class="types" id="langs"></div></div>
       <div class="box"><h3>SYSTEMS AND TOOLS</h3><div class="types" id="tools"></div></div>
       <div class="box"><h3>STRONGEST TOPICS</h3><div class="types" id="topics"></div></div>
-      <div class="box"><h3>AWAY FROM THE SCREEN</h3><p>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise, teaching children at a school for specially-abled students through art. Peer mentor at the NLogN competitive programming club through 2025.</p></div>
+      <div class="box"><h3>AWAY FROM THE SCREEN</h3><p>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise in Surat, teaching children at a school for specially-abled students through art. Peer mentor at the NLogN competitive programming club through 2025.</p></div>
     </div>
   </section>
 
@@ -884,6 +885,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
 
   /* region map */
   var STOPS = [
+    { l:'SURAT', x:112, y:224, left:true, t:'Surat, where it started. School at DPS Tapi, and volunteering with Roots and Rise: teaching children at a school for specially-abled students through art, and leading recreational activities at an old-age home.' },
     { l:'BENGALURU', x:212, y:352, left:true, t:'Bengaluru, home base. Computer science at Scaler School of Technology, nine months as an SDE intern at Scaler AI Labs, and now a Teaching Assistant for Advanced DSA.' },
     { l:'CHENNAI', x:276, y:318, t:'Chennai. ICPC 2026 Chennai Regionals: team O(1) hope was selected for the regional round after the October 2026 online preliminary round.' },
     { l:'IIT MADRAS', x:286, y:374, t:'IIT Madras. Shaastra Programming Contest: reached the on-site final round.' },
@@ -910,7 +912,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
     c.type = 'button'; c.textContent = sp.l; c.addEventListener('click', function(){ go(i); });
     $('stops').appendChild(c); chips.push(c);
   });
-  go(0, true);
+  go(1, true);
 
   /* bag */
   function fill(id, items, color){ $(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
