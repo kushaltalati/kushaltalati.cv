@@ -142,6 +142,102 @@ footer{margin-top:70px;background:var(--navy);color:#aab2c4;font-size:13px;paddi
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{color:#fff}
 
+/* interactive layer */
+.tcard{transform:perspective(1300px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;position:relative}
+.tcard::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:15px;opacity:var(--sheen,0);transition:opacity .2s;
+  background:linear-gradient(115deg,transparent 20%,rgba(120,200,255,.20) 38%,rgba(255,235,140,.24) 50%,rgba(255,140,190,.18) 62%,transparent 80%);background-size:220% 220%;background-position:var(--sx,50%) var(--sy,50%);mix-blend-mode:multiply}
+.tcard.flipping{transition:transform .17s ease-in;transform:perspective(1300px) rotateY(90deg)}
+.flipbtn{font:8px var(--px);color:var(--navy);background:var(--gold);border:0;border-radius:5px;padding:7px 10px 6px;cursor:pointer;margin-left:auto;margin-right:16px}
+.flipbtn:hover{background:#fff}
+.tback{padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tback[hidden],.tcard-body[hidden]{display:none}
+.tback h3{grid-column:1/-1;font:10px var(--px);color:var(--red2);margin:0 0 4px}
+.tback div{border:2.5px solid var(--navy);border-radius:10px;background:#fff;padding:12px 14px}
+.tback small{display:block;font:7.5px var(--px);color:var(--faint);margin-bottom:7px}
+.tback b{font:700 16px/1.3 var(--sans);color:var(--navy)}
+
+.starter{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pick{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;background:var(--panel);border:3px solid var(--navy);border-radius:16px;padding:24px 16px 20px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:5px 5px 0 var(--navy);transition:transform .12s,box-shadow .12s}
+.pick:hover{transform:translate(-2px,-4px);box-shadow:7px 9px 0 var(--navy)}
+.pick[aria-pressed=true]{background:#fff6d6}
+.pick b{font:800 19px var(--sans);color:var(--navy)}
+.pick span{font-size:14px;color:var(--muted);line-height:1.4}
+.cap{width:70px;height:70px;border-radius:50%;border:3.5px solid var(--navy);position:relative;background:linear-gradient(var(--c) 0 45%,var(--navy) 45% 55%,#fff 55%);box-shadow:inset -7px -8px 0 rgba(0,0,0,.12);flex:none}
+.cap::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:3.5px solid var(--navy)}
+.pick:hover .cap{animation:wob .5s ease-in-out}
+.pick[aria-pressed=true] .cap{animation:hop .5s ease-out}
+@keyframes wob{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+@keyframes hop{40%{transform:translateY(-16px) rotate(20deg)}}
+.say{margin:18px 0 0;background:#fff;border:3px solid var(--navy);border-radius:11px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #9aa3b5;padding:15px 20px;font:600 16px/1.5 var(--sans);color:var(--navy);min-height:58px}
+
+button.badge{background:none;border:0;padding:6px 2px;cursor:pointer;font:inherit;border-radius:10px}
+button.badge[aria-pressed=true]{background:#fff6d6;box-shadow:inset 0 0 0 2.5px var(--navy)}
+button.badge[aria-pressed=true] svg{animation:spin .7s cubic-bezier(.3,.7,.3,1)}
+@keyframes spin{to{transform:rotateY(360deg)}}
+
+.grass{position:relative;background:linear-gradient(#bfe3a4,#9fd27f);border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--navy);padding:26px 20px 0;overflow:hidden}
+.grass p{margin:0 0 20px;font:8.5px/1.9 var(--px);color:#27502a}
+.tufts{display:grid;grid-template-columns:repeat(14,1fr);gap:0}
+.tuft{position:relative;height:58px;border:0;background:none;cursor:pointer;padding:0}
+.tuft::before,.tuft::after,.tuft i{content:"";position:absolute;bottom:0;left:50%;width:14px;height:44px;margin-left:-7px;background:#2f8a3c;border:2.5px solid #17451f;border-bottom:0;border-radius:90% 90% 0 0;transform-origin:50% 100%}
+.tuft::before{transform:rotate(-24deg);background:#3fa34c;height:38px}
+.tuft::after{transform:rotate(24deg);background:#3fa34c;height:38px}
+.tuft:hover i,.tuft:focus-visible i{animation:sway .5s ease-in-out infinite}
+.tuft:hover::before,.tuft:focus-visible::before{animation:swayl .5s ease-in-out infinite}
+.tuft:hover::after,.tuft:focus-visible::after{animation:swayr .5s ease-in-out infinite}
+.tuft.rustle i{animation:sway .14s linear infinite}
+.tuft.rustle::before{animation:swayl .14s linear infinite}.tuft.rustle::after{animation:swayr .14s linear infinite}
+@keyframes sway{50%{transform:rotate(7deg)}}
+@keyframes swayl{50%{transform:rotate(-34deg)}}
+@keyframes swayr{50%{transform:rotate(34deg)}}
+
+.dex-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.dex-bar button{font:8.5px var(--px);text-transform:uppercase;border:2.5px solid var(--navy);border-radius:7px;background:#fff;color:var(--navy);padding:8px 10px 7px;cursor:pointer}
+.dex-bar button[aria-pressed=true]{background:var(--navy);color:#fff}
+.dex-bar .count{margin-left:auto;font:8.5px var(--px);color:var(--red2)}
+.dex-list button[hidden]{display:none}
+.dex-list .got{width:14px;height:14px;border-radius:50%;border:2px solid var(--navy);background:linear-gradient(var(--gold) 0 45%,var(--navy) 45% 55%,#fff 55%);justify-self:end;visibility:hidden}
+.dex-list button.caught .got{visibility:visible}
+.dex-list button{grid-template-columns:34px 46px 1fr 16px}
+.entry{position:relative}
+.stamp{position:absolute;right:18px;top:16px;font:8.5px var(--px);color:var(--red2);border:2.5px solid var(--red2);border-radius:6px;padding:6px 8px 5px;transform:rotate(7deg)}
+.pad{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pad button{font:9px var(--px);border:3px solid var(--navy);background:var(--navy);color:#fff;border-radius:9px;padding:11px 13px 10px;cursor:pointer;box-shadow:0 4px 0 #0b0f18}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b0f18}
+.pad .a{background:var(--red);border-radius:99px;padding:13px 18px 12px}
+.pad span{font:8px/1.8 var(--px);color:#587455}
+.complete{margin:18px 0 0;background:var(--gold);border:3px solid var(--navy);border-radius:12px;padding:16px 20px;font:700 16.5px/1.5 var(--sans);color:var(--navy);box-shadow:5px 5px 0 var(--navy)}
+.complete[hidden]{display:none}
+
+#walker{position:absolute;left:-6px;top:0;width:36px;height:36px;image-rendering:pixelated;z-index:2;background:var(--paper);border-radius:8px;transition:top .12s linear;pointer-events:none}
+.stop.passed::before{background:var(--red)}
+
+dialog#wild{border:0;padding:0;background:none;width:min(560px,calc(100vw - 24px));color:var(--ink)}
+dialog#wild::backdrop{background:rgba(20,26,40,.72)}
+.arena{background:linear-gradient(#cfeaf7 0 46%,#a9d88a 46%);border:4px solid var(--navy);border-radius:16px 16px 0 0;height:230px;position:relative;overflow:hidden}
+.arena .pad2{position:absolute;left:50%;bottom:30px;width:210px;height:44px;margin-left:-105px;border-radius:50%;background:#7fb968;border:3px solid #3f7a37}
+.arena canvas{position:absolute;left:50%;bottom:52px;width:132px;height:132px;margin-left:-66px;image-rendering:pixelated;animation:idle 1s steps(2) infinite;transition:transform .3s,opacity .3s}
+dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) infinite}
+@keyframes idle{50%{transform:translateY(-5px)}}
+@keyframes appear{from{transform:translateX(160px);opacity:0}}
+.arena.thrown canvas{transform:scale(0);opacity:0;animation:none}
+.arena .cap{position:absolute;left:50%;bottom:58px;margin-left:-35px;--c:#f2c230;display:none}
+.arena.thrown .cap{display:block;animation:drop .35s ease-in,wob .5s .5s ease-in-out 3}
+@keyframes drop{from{transform:translate(-180px,-150px) rotate(-200deg)}}
+.arena.done .cap{animation:none;filter:brightness(.82)}
+.wbox{background:#fff;border:4px solid var(--navy);border-top:0;border-radius:0 0 16px 16px;padding:18px 20px 20px}
+.wbox .line{font:700 18px/1.4 var(--sans);color:var(--navy);margin:0 0 6px}
+.wbox .sub{margin:0 0 14px;color:var(--muted);font-size:15px}
+.wbox .types{margin-bottom:12px}
+.wmenu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wmenu button{font:700 14.5px var(--sans);border:2.5px solid var(--navy);border-radius:9px;background:#fff;color:var(--navy);padding:11px 8px;cursor:pointer}
+.wmenu button:hover,.wmenu button:focus-visible{background:#fff6d6}
+.wmenu button.go{background:var(--red);color:#fff}
+.wmenu button[disabled]{opacity:.45;cursor:default}
+
+@media (max-width:900px){.starter{grid-template-columns:1fr}.pick{flex-direction:row;text-align:left}.tufts{grid-template-columns:repeat(8,1fr)}.tuft:nth-child(n+9){display:none}.tback{grid-template-columns:1fr}.dex-bar .count{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.tcard{transform:none}.cap,.tuft i,.tuft::before,.tuft::after,.arena canvas,button.badge svg{animation:none!important}}
+
 @media (max-width:900px){
   .tcard-body{grid-template-columns:minmax(0,1fr)}
   .badges{grid-template-columns:repeat(4,1fr);gap:20px 10px}
@@ -187,8 +283,8 @@ footer a{color:#fff}
 <main class="wrap">
   <div class="hero" id="top">
     <div class="tcard">
-      <div class="tcard-head"><span>TRAINER CARD</span><span>ID No. 00007</span></div>
-      <div class="tcard-body">
+      <div class="tcard-head"><span>TRAINER CARD</span><button type="button" class="flipbtn" id="flip" aria-pressed="false">FLIP CARD</button><span>ID No. 00007</span></div>
+      <div class="tcard-body" id="tfront">
         <div>
           <h1>Kushal Talati</h1>
           <p class="lede">Competitive programmer who builds systems. I count <strong>nanoseconds in C++</strong>, build the <strong>environments AI agents train in</strong>, and fix bugs in <strong>open source</strong>.</p>
@@ -210,40 +306,73 @@ footer a{color:#fff}
           <p>KUSHAL<br>Lv. 3rd year</p>
         </div>
       </div>
+      <div class="tback" id="tbackp" hidden>
+        <h3>TRAINER RECORD</h3>
+        <div><small>ADVENTURE STARTED</small><b>August 2024</b></div>
+        <div><small>BADGES</small><b>8 of 8 on this page</b></div>
+        <div><small>CURRENT QUEST</small><b>ICPC 2026, Chennai Regionals</b></div>
+        <div><small>TEAM</small><b>O(1) hope</b></div>
+        <div><small>FAVOURITE TYPES</small><b>DP, graphs, number theory, combinatorics</b></div>
+        <div><small>MAIN LANGUAGE</small><b>C++17</b></div>
+      </div>
     </div>
   </div>
+
+  <section id="starter">
+    <h2>FIRST, A CHOICE</h2>
+    <p class="h">Choose your starter.</p>
+    <div class="starter">
+      <button type="button" class="pick" data-t="systems" aria-pressed="false"><span class="cap" style="--c:#5b7fa6"></span><span><b>Systems</b><br><span>Order books, a database engine, things measured in nanoseconds.</span></span></button>
+      <button type="button" class="pick" data-t="ai" aria-pressed="false"><span class="cap" style="--c:#b05cc8"></span><span><b>AI agents</b><br><span>Environments agents train in, red-teaming, browser agents.</span></span></button>
+      <button type="button" class="pick" data-t="web" aria-pressed="false"><span class="cap" style="--c:#3aa0f0"></span><span><b>Products</b><br><span>Things you can open and use: trackers, card games, live demos.</span></span></button>
+    </div>
+    <p class="say" id="ssay" aria-live="polite">Pick one and the dex below will show that type first.</p>
+  </section>
 
   <section id="badges">
     <h2>BADGE CASE</h2>
     <p class="h">Eight badges, each one earned.</p>
     <div class="badges">
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 40,22 61,24 45,38 50,59 32,48 14,59 19,38 3,24 24,22" fill="#f2c230" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="7" fill="#fff" stroke="#1d2433" stroke-width="3"/></svg><b>ICPC Regionals</b><span>Chennai 2026, team O(1) hope</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#ef6b3b" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><polygon points="32,17 45,25 45,39 32,47 19,39 19,25" fill="#ffd9c7" stroke="#1d2433" stroke-width="3"/></svg><b>Shaastra finalist</b><span>on-site final round, IIT Madras</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#19b8ad" stroke="#1d2433" stroke-width="3"/><path d="M18 40V24h7v16zm10 0V16h7v24zm10 0V28h7v12z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Codeforces Specialist</b><span>max rating 1418</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="7" width="50" height="50" rx="12" fill="#8a5a2b" stroke="#1d2433" stroke-width="3"/><g fill="#ffe9a8" stroke="#1d2433" stroke-width="2"><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(4 6) scale(.62)"/><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(20 6) scale(.62)"/><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(36 6) scale(.62)"/></g><rect x="15" y="40" width="34" height="6" rx="3" fill="#ffe9a8" stroke="#1d2433" stroke-width="2"/></svg><b>CodeChef 3★</b><span>max rating 1690</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 9v17c0 15-10 25-24 30C18 55 8 45 8 30V13z" fill="#7b5bd6" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M21 32l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Open-source contributor</b><span>Microsoft's PyRIT, Oct 2026</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 61,32 32,61 3,32" fill="#3aa0f0" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><text x="32" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">2K+</text></svg><b>2000+ solved</b><span>Codeforces, CodeChef, LeetCode</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#5fc46a" stroke="#1d2433" stroke-width="3"/><path d="M32 16L10 27l22 11 22-11zM19 35v9c8 6 18 6 26 0v-9l-13 7z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Teaching Assistant</b><span>Advanced DSA, 50 students</span></div>
-      <div class="badge"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="18" fill="#e2557a" stroke="#1d2433" stroke-width="3"/><path d="M20 38l6-12 6 9 5-6 7 9z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>2,000+ agent tasks</b><span>written at Scaler AI Labs</span></div>
+      <button type="button" class="badge" aria-pressed="false" data-say="ICPC 2026, Chennai Regionals. Team O(1) hope was selected for the regional round after the October 2026 online preliminary round."><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 40,22 61,24 45,38 50,59 32,48 14,59 19,38 3,24 24,22" fill="#f2c230" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="7" fill="#fff" stroke="#1d2433" stroke-width="3"/></svg><b>ICPC Regionals</b><span>Chennai 2026, team O(1) hope</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="Shaastra, IIT Madras. Reached the on-site final round of the Shaastra Programming Contest."><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#ef6b3b" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><polygon points="32,17 45,25 45,39 32,47 19,39 19,25" fill="#ffd9c7" stroke="#1d2433" stroke-width="3"/></svg><b>Shaastra finalist</b><span>on-site final round, IIT Madras</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="Codeforces, handle kushaltalati_07. Specialist, max rating 1418."><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#19b8ad" stroke="#1d2433" stroke-width="3"/><path d="M18 40V24h7v16zm10 0V16h7v24zm10 0V28h7v12z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Codeforces Specialist</b><span>max rating 1418</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="CodeChef, handle kushaltalati. 3 stars, max rating 1690."><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="7" width="50" height="50" rx="12" fill="#8a5a2b" stroke="#1d2433" stroke-width="3"/><g fill="#ffe9a8" stroke="#1d2433" stroke-width="2"><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(4 6) scale(.62)"/><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(20 6) scale(.62)"/><polygon points="20,18 23,26 31,26 25,31 27,39 20,34 13,39 15,31 9,26 17,26" transform="translate(36 6) scale(.62)"/></g><rect x="15" y="40" width="34" height="6" rx="3" fill="#ffe9a8" stroke="#1d2433" stroke-width="2"/></svg><b>CodeChef 3★</b><span>max rating 1690</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="Open-source contributor to Microsoft's PyRIT: three bug fixes and three maintenance changes, all merged in October 2026."><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 9v17c0 15-10 25-24 30C18 55 8 45 8 30V13z" fill="#7b5bd6" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M21 32l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Open-source contributor</b><span>Microsoft's PyRIT, Oct 2026</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="More than 2000 problems solved across Codeforces, CodeChef and LeetCode. Strongest in DP, graphs, number theory and combinatorics."><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 61,32 32,61 3,32" fill="#3aa0f0" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><text x="32" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">2K+</text></svg><b>2000+ solved</b><span>Codeforces, CodeChef, LeetCode</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="Teaching Assistant for Advanced Data Structures and Algorithms at Scaler School of Technology, with a batch of 50 students."><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#5fc46a" stroke="#1d2433" stroke-width="3"/><path d="M32 16L10 27l22 11 22-11zM19 35v9c8 6 18 6 26 0v-9l-13 7z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Teaching Assistant</b><span>Advanced DSA, 50 students</span></button>
+      <button type="button" class="badge" aria-pressed="false" data-say="Authored 2,000+ benchmark tasks at Scaler AI Labs, used to train and evaluate agentic AI models."><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="18" fill="#e2557a" stroke="#1d2433" stroke-width="3"/><path d="M20 38l6-12 6 9 5-6 7 9z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><b>2,000+ agent tasks</b><span>written at Scaler AI Labs</span></button>
+    </div>
+    <p class="say" id="bsay" aria-live="polite">Tap a badge to hear how it was earned.</p>
+  </section>
+
+  <section id="grass">
+    <h2>ROUTE 7</h2>
+    <p class="h">Something is moving in the tall grass.</p>
+    <div class="grass">
+      <p>WALK INTO THE GRASS. EVERY PROJECT YOU CATCH IS REGISTERED IN THE DEX.</p>
+      <div class="tufts" id="tufts"></div>
     </div>
   </section>
 
   <section id="dex">
     <h2>THE DEX</h2>
     <p class="h">Everything I have built, catalogued.</p>
+    <div class="dex-bar" id="bar" role="group" aria-label="Filter by type"><span class="count" id="count" aria-live="polite"></span></div>
     <div class="dex">
       <div class="dex-side"><div class="dex-list" id="list" role="tablist" aria-label="Dex entries" aria-orientation="vertical"></div></div>
       <div class="dex-view">
         <div id="view" role="tabpanel" aria-live="polite"></div>
-        <p class="dex-hint">▲▼ ARROW KEYS OR TAP TO BROWSE</p>
+        <div class="pad"><button type="button" id="up" aria-label="Previous entry">▲</button><button type="button" id="down" aria-label="Next entry">▼</button><button type="button" class="a" id="abtn">A · CATCH</button><span>ARROW KEYS WORK TOO</span></div>
       </div>
     </div>
+    <p class="complete" id="complete" hidden>DEX COMPLETE! You have caught everything I have built. The only thing left is to <a href="#contact">say hello</a>.</p>
   </section>
 
   <section id="journey">
     <h2>THE JOURNEY</h2>
     <p class="h">The route so far.</p>
-    <div class="route">
+    <div class="route" id="route">
+      <canvas id="walker" width="12" height="12" aria-hidden="true"></canvas>
       <div class="stop now">
         <p class="when">OCT 2026 → NOW</p>
         <h3>Teaching Assistant, Advanced Data Structures &amp; Algorithms</h3>
@@ -299,6 +428,16 @@ footer a{color:#fff}
   </section>
 </main>
 
+<dialog id="wild" aria-labelledby="wline">
+  <div class="arena" id="arena"><span class="pad2"></span><canvas id="wcv" width="12" height="12" aria-hidden="true"></canvas><span class="cap"></span></div>
+  <div class="wbox">
+    <p class="line" id="wline" aria-live="polite"></p>
+    <div class="types" id="wtypes"></div>
+    <p class="sub" id="wsub"></p>
+    <div class="wmenu"><button type="button" class="go" id="wcatch">Catch</button><button type="button" id="wdex">Dex entry</button><button type="button" id="wrun">Run</button></div>
+  </div>
+</dialog>
+
 <footer><div class="wrap"><span>© 2026 Kushal Talati · <a href="/">kushaltalati.cv</a></span><span>A fan-style layout with original artwork. Not affiliated with Nintendo, Game Freak or The Pokémon Company.</span></div></footer>
 
 <script>
@@ -306,6 +445,13 @@ footer a{color:#fff}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var TYPES = { systems:'#5b7fa6', ai:'#b05cc8', web:'#3aa0f0', 'open source':'#4caf5a', games:'#e0a81c', contests:'#ef6b3b', tool:'#8a8f9c', database:'#2f9c95', ios:'#333a4d' };
   function chip(t, c){ return '<span class="type" style="background:' + (c || TYPES[t] || '#667') + '">' + t + '</span>'; }
+  function $(id){ return document.getElementById(id); }
+  function type(el, text){
+    clearInterval(el._t);
+    if (reduce) { el.textContent = text; return; }
+    var i = 0; el.textContent = '';
+    el._t = setInterval(function(){ el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(el._t); }, 16);
+  }
 
   var D = [
     { n:'Low-latency limit order book', t:['systems'], lang:'C++17', when:'Oct 2026', key:'p99 add 84 ns',
@@ -370,50 +516,196 @@ footer a{color:#fff}
     }
     c.fillStyle = '#1d2433'; c.fillRect(4, 4, 1, 1); c.fillRect(7, 4, 1, 1);
   }
-  glyph(document.getElementById('me'), 'Kushal Talati', '#d83a34');
+  glyph($('me'), 'Kushal Talati', '#d83a34');
+  glyph($('walker'), 'Kushal Talati', '#d83a34');
 
-  var list = document.getElementById('list'), view = document.getElementById('view'), cur = 0, btns = [];
+  /* progress: which entries this visitor has seen and caught */
+  var st = { seen: {}, caught: {} };
+  try { var saved = JSON.parse(localStorage.getItem('kdex') || 'null'); if (saved && saved.seen && saved.caught) st = saved; } catch (e) {}
+  function save(){ try { localStorage.setItem('kdex', JSON.stringify(st)); } catch (e) {} }
+  function n(o){ var c = 0; for (var k in o) if (o[k] && D[k]) c++; return c; }
+
+  /* trainer card: tilt, sheen, flip */
+  var card = document.querySelector('.tcard'), front = $('tfront'), back = $('tbackp'), flip = $('flip');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', ((x - .5) * 7).toFixed(2) + 'deg');
+      card.style.setProperty('--rx', ((.5 - y) * 5).toFixed(2) + 'deg');
+      card.style.setProperty('--sx', (x * 100).toFixed(0) + '%'); card.style.setProperty('--sy', (y * 100).toFixed(0) + '%');
+      card.style.setProperty('--sheen', '1');
+    });
+    card.addEventListener('pointerleave', function(){ ['--rx','--ry'].forEach(function(v){ card.style.setProperty(v, '0deg'); }); card.style.setProperty('--sheen', '0'); });
+  }
+  flip.addEventListener('click', function(){
+    function swap(){ var toBack = back.hidden; back.hidden = !toBack; front.hidden = toBack; flip.setAttribute('aria-pressed', String(toBack)); card.classList.remove('flipping'); }
+    if (reduce) return swap();
+    card.classList.add('flipping'); setTimeout(swap, 170);
+  });
+
+  /* badges */
+  var bsay = $('bsay'), badges = [].slice.call(document.querySelectorAll('button.badge'));
+  badges.forEach(function(b){ b.addEventListener('click', function(){
+    badges.forEach(function(o){ o.setAttribute('aria-pressed', String(o === b)); });
+    type(bsay, b.dataset.say);
+  }); });
+
+  /* dex */
+  var list = $('list'), view = $('view'), bar = $('bar'), count = $('count'), cur = 0, btns = [], filt = 'all';
   function pad(i){ return ('00' + (i + 1)).slice(-3); }
+  function match(i){ return filt === 'all' || D[i].t.indexOf(filt) >= 0; }
+  function tally(){
+    count.textContent = 'SEEN ' + n(st.seen) + '/' + D.length + ' · CAUGHT ' + n(st.caught) + '/' + D.length;
+    btns.forEach(function(b, i){ b.classList.toggle('caught', !!st.caught[i]); });
+    $('complete').hidden = n(st.caught) < D.length;
+  }
   function show(i, focus){
-    cur = (i + D.length) % D.length;
+    cur = i;
     var e = D[cur], col = TYPES[e.t[0]];
+    st.seen[cur] = 1; save();
     btns.forEach(function(b, k){ b.setAttribute('aria-selected', String(k === cur)); b.tabIndex = k === cur ? 0 : -1; });
-    view.innerHTML = '<div class="entry"><div class="entry-top"><canvas aria-hidden="true"></canvas><div><p class="no">No. ' + pad(cur) + '</p><h3>' + e.n + '</h3><div class="types">' + e.t.map(function(t){ return chip(t); }).join('') + '</div></div></div>' +
+    view.innerHTML = '<div class="entry">' + (st.caught[cur] ? '<span class="stamp">CAUGHT</span>' : '') + '<div class="entry-top"><canvas aria-hidden="true"></canvas><div><p class="no">No. ' + pad(cur) + '</p><h3>' + e.n + '</h3><div class="types">' + e.t.map(function(t){ return chip(t); }).join('') + '</div></div></div>' +
       e.d.map(function(p){ return '<p>' + p + '</p>'; }).join('') +
       '<div class="facts"><div><small>Language</small><b>' + e.lang + '</b></div><div><small>Caught</small><b>' + e.when + '</b></div><div><small>Notable</small><b>' + e.key + '</b></div></div>' +
       '<p class="moves-h">Moves</p><div class="moves">' + e.m.map(function(m){ return '<span>' + m + '</span>'; }).join('') + '</div>' +
       (e.l.length ? '<div class="links">' + e.l.map(function(l, k){ return '<a class="btn' + (k ? '' : ' red') + '" href="' + l[1] + '">' + l[0] + '</a>'; }).join('') + '</div>' : '') + '</div>';
     glyph(view.querySelector('canvas'), e.n, col);
-    if (focus) { btns[cur].focus(); btns[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    $('abtn').textContent = st.caught[cur] ? 'A · CAUGHT' : 'A · CATCH';
+    tally();
+    if (focus) btns[cur].focus();
+    var r = btns[cur]; if (r.scrollIntoView && list.scrollHeight > list.clientHeight + 4) list.scrollTop = r.offsetTop - list.clientHeight / 2 + r.offsetHeight / 2;
+  }
+  function move(dir, focus){
+    var i = cur;
+    for (var k = 0; k < D.length; k++) { i = (i + dir + D.length) % D.length; if (match(i)) break; }
+    show(i, focus);
+  }
+  function setFilter(f){
+    filt = f;
+    [].forEach.call(bar.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    btns.forEach(function(b, i){ b.hidden = !match(i); });
+    if (!match(cur)) { for (var i = 0; i < D.length; i++) if (match(i)) { show(i); break; } }
   }
   D.forEach(function(e, i){
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab');
-    b.innerHTML = '<span class="no">' + pad(i) + '</span><canvas aria-hidden="true"></canvas><span>' + e.n + '</span>';
+    b.innerHTML = '<span class="no">' + pad(i) + '</span><canvas aria-hidden="true"></canvas><span>' + e.n + '</span><i class="got" aria-hidden="true"></i>';
     b.addEventListener('click', function(){ show(i); });
     list.appendChild(b); btns.push(b);
     glyph(b.querySelector('canvas'), e.n, TYPES[e.t[0]]);
   });
-  list.addEventListener('keydown', function(ev){
-    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); show(cur + 1, true); }
-    if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); show(cur - 1, true); }
+  ['all','systems','ai','web','games','open source'].forEach(function(f){
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.f = f; b.textContent = f === 'all' ? 'all types' : f; b.setAttribute('aria-pressed', String(f === 'all'));
+    b.addEventListener('click', function(){ setFilter(f); });
+    bar.insertBefore(b, count);
   });
+  list.addEventListener('keydown', function(ev){
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); move(1, true); }
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); move(-1, true); }
+  });
+  $('up').addEventListener('click', function(){ move(-1); });
+  $('down').addEventListener('click', function(){ move(1); });
+  $('abtn').addEventListener('click', function(){ if (!st.caught[cur]) encounter(cur, true); });
   show(0);
 
+  /* starter */
+  var ssay = $('ssay'), picks = [].slice.call(document.querySelectorAll('.pick'));
+  picks.forEach(function(p){ p.addEventListener('click', function(){
+    picks.forEach(function(o){ o.setAttribute('aria-pressed', String(o === p)); });
+    setFilter(p.dataset.t);
+    var c = 0; for (var i = 0; i < D.length; i++) if (match(i)) c++;
+    type(ssay, 'You chose ' + p.querySelector('b').textContent.toUpperCase() + '! The dex now shows its ' + c + ' entries of that type. Scroll down, or walk into the grass.');
+  }); });
+
+  /* tall grass and wild encounters */
+  var wild = $('wild'), arena = $('arena'), wline = $('wline'), wsub = $('wsub'), wtypes = $('wtypes'), wcatch = $('wcatch'), wi = 0, busy = false;
+  function plain(h){ var d = document.createElement('div'); d.innerHTML = h; var t = d.textContent; var k = t.indexOf('. '); return k > 0 ? t.slice(0, k + 1) : t; }
+  function encounter(i, auto){
+    wi = i; busy = false;
+    var e = D[i];
+    arena.className = 'arena';
+    glyph($('wcv'), e.n, TYPES[e.t[0]]);
+    wtypes.innerHTML = e.t.map(function(t){ return chip(t); }).join('');
+    wsub.textContent = plain(e.d[0]);
+    wcatch.disabled = !!st.caught[i];
+    wcatch.textContent = st.caught[i] ? 'Already caught' : 'Catch';
+    if (wild.showModal) wild.showModal(); else wild.setAttribute('open', '');
+    type(wline, 'A wild ' + e.n.toUpperCase() + ' appeared!');
+    st.seen[i] = 1; save(); tally();
+    if (auto) setTimeout(throwIt, reduce ? 0 : 500);
+  }
+  function throwIt(){
+    if (busy || st.caught[wi]) return;
+    busy = true; wcatch.disabled = true;
+    function got(){
+      arena.classList.add('done');
+      st.caught[wi] = 1; save(); tally();
+      type(wline, 'Gotcha! ' + D[wi].n.toUpperCase() + ' was registered in the dex.');
+      wcatch.textContent = 'Caught';
+      if (wi === cur) show(cur);
+      busy = false;
+    }
+    if (reduce) return got();
+    arena.classList.add('thrown');
+    type(wline, 'You threw a capsule…');
+    setTimeout(got, 2150);
+  }
+  function shut(){ if (wild.close) wild.close(); else wild.removeAttribute('open'); }
+  wcatch.addEventListener('click', throwIt);
+  $('wrun').addEventListener('click', shut);
+  $('wdex').addEventListener('click', function(){ shut(); if (!match(wi)) setFilter('all'); show(wi); $('dex').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  wild.addEventListener('click', function(e){ if (e.target === wild) shut(); });
+
+  var tufts = $('tufts');
+  for (var t = 0; t < 14; t++) {
+    var tb = document.createElement('button');
+    tb.type = 'button'; tb.className = 'tuft'; tb.setAttribute('aria-label', 'Search the tall grass'); tb.innerHTML = '<i></i>';
+    tb.addEventListener('click', function(){
+      var el = this, pool = [], i;
+      for (i = 0; i < D.length; i++) if (!st.caught[i]) pool.push(i);
+      if (!pool.length) for (i = 0; i < D.length; i++) pool.push(i);
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      if (reduce) return encounter(pick);
+      el.classList.add('rustle');
+      setTimeout(function(){ el.classList.remove('rustle'); encounter(pick); }, 520);
+    });
+    tufts.appendChild(tb);
+  }
+
+  /* journey: the trainer walks the route as you scroll */
+  var route = $('route'), walker = $('walker'), stops = [].slice.call(route.querySelectorAll('.stop')), ticking = false;
+  function walk(){
+    ticking = false;
+    var r = route.getBoundingClientRect(), p = (innerHeight * 0.55 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    var y = p * (r.height - 36);
+    walker.style.top = y + 'px';
+    stops.forEach(function(s){ s.classList.toggle('passed', s.offsetTop + 20 < y + 18); });
+  }
+  addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
+  addEventListener('resize', walk); walk();
+
   /* bag */
-  function fill(id, items, color){ document.getElementById(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
+  function fill(id, items, color){ $(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
   fill('langs', ['C++17','Python','JavaScript','TypeScript','Java','SQL','Swift'], '#5b7fa6');
   fill('tools', ['Concurrency','perf','cachegrind','Linux','Docker','AWS S3 / ECR','GitHub Actions','Cloudflare Workers'], '#2f9c95');
   fill('topics', ['DP','Graphs','Number theory','Combinatorics'], '#ef6b3b');
 
-  /* dialogue box */
-  var say = document.getElementById('say'), text = 'KUSHAL wants to work with you! What will you do?';
+  /* dialogue box, with arrow-key menu */
+  var say = $('say'), text = 'KUSHAL wants to work with you! What will you do?';
   if (reduce || !('IntersectionObserver' in window)) say.textContent = text;
   else new IntersectionObserver(function(es, o){
     if (!es[0].isIntersecting) return;
     o.disconnect();
-    var i = 0, t = setInterval(function(){ say.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(t); }, 34);
+    var i = 0, tm = setInterval(function(){ say.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(tm); }, 34);
   }, { threshold: 0.6 }).observe(say);
+  var items = [].slice.call(document.querySelectorAll('.menu a'));
+  document.querySelector('.menu').addEventListener('keydown', function(ev){
+    var k = items.indexOf(document.activeElement); if (k < 0) return;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') { ev.preventDefault(); items[(k + 1) % items.length].focus(); }
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') { ev.preventDefault(); items[(k + items.length - 1) % items.length].focus(); }
+  });
 })();
 </script>
 </body>
