@@ -196,6 +196,18 @@ html:not(.js) .rv{opacity:1;transform:none}
   .mq div,.pill i,.role b::after{animation:none}
   .cur{display:none}
 }
+
+/* dex buddy */
+.dex{margin-left:auto;display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--bone);color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;padding:3px 15px 3px 6px;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.nav nav{margin-left:0!important}
+.dex:hover{transform:translateY(2px) rotate(-2deg);background:#ffd23f}
+.dex svg{width:32px;height:32px;animation:hop 1.6s ease-in-out infinite;shape-rendering:crispEdges}
+.dex:hover svg{animation-duration:.45s}
+.dex b{display:block;font:800 15px/1 var(--sans);font-stretch:75%;text-transform:uppercase}
+.dex small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;opacity:.65}
+@keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}88%{transform:translateY(0) scaleY(.92)}}
+@media (max-width:700px){.dex{padding:3px 6px}.dex span{display:none}}
+@media (prefers-reduced-motion:reduce){.dex svg{animation:none}}
 </style>
 </head>
 <body>
@@ -206,6 +218,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 <header class="nav">
   <a class="mark" href="#top" aria-label="Kushal Talati, back to top">KT</a>
   <a class="pill mono" href="#contact"><i></i>Open to summer 2027 internships</a>
+  <a class="dex" href="/pokemon/" aria-label="Open the KushalDex, a creature-collecting edition of this portfolio"><svg id="mon" viewBox="0 0 12 12" aria-hidden="true"></svg><span><b>KushalDex</b><small>Catch my projects →</small></span></a>
   <nav class="mono" aria-label="Sections"><a href="#work">Work</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
 </header>
 
@@ -355,7 +368,7 @@ html:not(.js) .rv{opacity:1;transform:none}
             <a href="https://github.com/kushaltalati/search-typeahead">search-typeahead <span>consistent-hashing cache</span></a>
             <a href="https://poker-frontend-tau.vercel.app">poker <span>multiplayer hold'em · live</span></a>
             <a href="https://build-verse-saarthi.vercel.app/">Saarthi <span>disaster relief · hackathon</span></a>
-            <a href="/pokemon/">Pokémon edition <span>this portfolio as a dex</span></a>
+            <a href="/pokemon/">KushalDex <span>catch my projects, one by one</span></a>
           </div>
           <div class="body"><p>Everything else lives on GitHub.</p><div><a class="go mono" href="https://github.com/kushaltalati">github.com/kushaltalati ↗</a></div></div>
         </article>
@@ -392,11 +405,12 @@ html:not(.js) .rv{opacity:1;transform:none}
         <a href="https://www.codechef.com/users/kushaltalati">CodeChef</a>
         <a href="resume.pdf">Résumé</a>
         <a href="/cardia/">Cardia</a>
-        <a href="/pokemon/">Pokémon edition</a>
+        <a href="/pokemon/">KushalDex</a>
       </nav>
     </div>
   </section>
 </main>
+
 
 <script>
 (function(){
@@ -516,6 +530,11 @@ html:not(.js) .rv{opacity:1;transform:none}
   addEventListener('scroll', onScroll, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measure(); onScroll(); });
   measure(); onScroll();
+
+  /* dex buddy: an original pixel critter */
+  var MON = ['......YY....','.....YY.....','......YY....','...NNNNNN...','..NYYYYYYN..','.NYYYYYYYYN.','.NYKYYYYKYN.','.NYYYYYYYYN.','.NYOYKKYOYN.','..NYYYYYYN..','...NNNNNN...','...N....N...'], MC = { Y:'#ffd23f', N:'#0b0b0d', K:'#0b0b0d', O:'#ff5b2e' }, mh2 = '';
+  MON.forEach(function(r, y){ r.split('').forEach(function(c, x){ if (c !== '.') mh2 += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + MC[c] + '"/>'; }); });
+  $('mon').innerHTML = mh2;
 
   /* heat grid art */
   var heat = $('heat'), cells = '', seed = 7;

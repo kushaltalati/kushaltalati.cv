@@ -344,9 +344,31 @@ body,.map,.grass,.arena{transition:background-color .5s}
   .top .name{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lens,.entry,.talk p::after{animation:none}}
+
+#intro{position:fixed;inset:0;z-index:999;background:#101a33;display:grid;place-items:center;overflow:hidden;cursor:pointer;animation:iout .45s 2.05s forwards}
+#intro .ball{position:relative;z-index:2;width:180px;height:180px;animation:idrop .5s cubic-bezier(.3,1.5,.6,1) both,iwob .8s .6s ease-in-out}
+#intro .ball i{position:absolute;left:0;width:100%;box-sizing:border-box;border:7px solid #1d2433}
+#intro .top{top:0;height:50%;border-radius:90px 90px 0 0;background:#f2c230;border-bottom-width:9px!important;box-shadow:inset -14px -6px 0 rgba(0,0,0,.12);transform-origin:0 100%;animation:itop .5s 1.5s cubic-bezier(.2,.9,.3,1) forwards}
+#intro .bot{bottom:0;height:50%;border-radius:0 0 90px 90px;background:#fff;border-top-width:9px!important;box-shadow:inset -14px -12px 0 rgba(0,0,0,.1);animation:ibot .5s 1.5s cubic-bezier(.2,.9,.3,1) forwards}
+#intro .ball .btn{left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;z-index:2;animation:iblink .3s 1.15s 2,ifade .2s 1.5s forwards}
+#intro .flash{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;transform:scale(0);animation:iflash .6s 1.5s ease-out forwards}
+#intro p{position:absolute;left:0;right:0;top:calc(50% + 165px);margin:0;text-align:center;font:13px var(--px);letter-spacing:.12em;color:#ffe58a;animation:iblinkt 1s steps(2) infinite;z-index:3}
+#intro p{color:#ffe58a;text-shadow:2px 2px 0 #1d2433}
+@keyframes idrop{from{transform:translateY(-70vh)}to{transform:none}}
+@keyframes iwob{0%,100%{transform:rotate(0)}20%{transform:rotate(-16deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-9deg)}}
+@keyframes itop{to{transform:translateY(-46px) rotate(-28deg)}}
+@keyframes ibot{to{transform:translateY(30px)}}
+@keyframes iblink{50%{background:#ff5b4a}}
+@keyframes ifade{to{opacity:0}}
+@keyframes iflash{60%{opacity:1}to{transform:scale(70);opacity:1}}
+@keyframes iblinkt{50%{opacity:.35}}
+@keyframes iout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="ball"><i class="top"></i><i class="bot"></i><i class="btn"></i></div><div class="flash"></div><p>OPENING KUSHAL-DEX</p></div>
+<script>(function(){var i=document.getElementById("intro");function go(){if(i.parentNode)i.parentNode.removeChild(i);}i.addEventListener("click",go);setTimeout(go,2600);})();</script>
 <header class="top">
   <div class="wrap">
     <span class="lens" aria-hidden="true"></span>
