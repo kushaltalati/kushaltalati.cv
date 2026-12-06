@@ -283,6 +283,22 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 .stops button{font:8.5px var(--px);border:2.5px solid var(--navy);border-radius:7px;background:#fff;color:var(--navy);padding:8px 10px 7px;cursor:pointer}
 .stops button[aria-pressed=true]{background:var(--navy);color:#fff}
 
+/* hall of fame */
+.hall{background:radial-gradient(ellipse 80% 70% at 50% 0,#44548a 0,#1b2240 55%,#11162b 100%);border:3px solid var(--navy);border-radius:18px;box-shadow:8px 8px 0 var(--shadow);padding:30px 26px 26px;color:#fff}
+.hall .banner{font:11px/1.8 var(--px);color:var(--gold);text-align:center;margin:0 0 26px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.hof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:stretch}
+.ped{display:flex;flex-direction:column;align-items:center;text-align:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;opacity:.22;filter:grayscale(1);transition:opacity .5s,filter .5s,transform .2s}
+.ped.lit{opacity:1;filter:none}
+.ped.lit:hover,.ped.lit:focus-visible{transform:translateY(-6px)}
+.ped .lamp{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,236,160,.38),rgba(255,236,160,0) 70%)}
+.ped svg{width:56px;height:56px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.ped b{font:800 15.5px/1.25 var(--sans);margin:8px 6px 6px;min-height:2.5em;display:flex;align-items:center}
+.ped .base{margin-top:auto;width:100%;background:linear-gradient(#e9ecf5,#b9c0d4);border:3px solid var(--navy);border-radius:8px 8px 3px 3px;color:var(--navy);font:9px var(--px);padding:12px 4px 10px;box-shadow:0 5px 0 #0a0d18}
+.ped[aria-pressed=true] .base{background:linear-gradient(#ffe58a,var(--gold))}
+.hall .say{margin-top:22px}
+@media (max-width:900px){.hof{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.ped:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.ped{opacity:1;filter:none;transition:none}}
+
 /* night */
 html[data-time=night]{--paper:#10152a;--shadow:#04060d}
 html[data-time=night] body{background-image:radial-gradient(#fff 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.3px);background-size:190px 170px,130px 110px;background-position:20px 40px,80px 10px;background-attachment:fixed}
@@ -342,6 +358,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
       <a href="#dex">Dex</a>
       <a href="#gyms" class="opt">Gyms</a>
       <a href="#map" class="opt">Map</a>
+      <a href="#hall" class="opt">Hall of Fame</a>
       <a href="#contact">Contact</a>
       <a href="/" class="back">Main site</a>
     </nav>
@@ -507,6 +524,22 @@ body,.map,.grass,.arena{transition:background-color .5s}
       <div class="box"><h3>SYSTEMS AND TOOLS</h3><div class="types" id="tools"></div></div>
       <div class="box"><h3>STRONGEST TOPICS</h3><div class="types" id="topics"></div></div>
       <div class="box"><h3>AWAY FROM THE SCREEN</h3><p>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise in Surat, teaching children at a school for specially-abled students through art. Peer mentor at the NLogN competitive programming club through 2025.</p></div>
+    </div>
+  </section>
+
+  <section id="hall">
+    <h2>HALL OF FAME</h2>
+    <p class="h">The five I am proudest of.</p>
+    <div class="hall">
+      <p class="banner">KUSHAL WAS REGISTERED IN THE HALL OF FAME</p>
+      <div class="hof" id="hof">
+        <button type="button" class="ped" aria-pressed="false" data-say="ICPC 2026, Chennai Regionals. Team O(1) hope was selected for the regional round after the October 2026 online preliminary round."><span class="lamp"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 40,22 61,24 45,38 50,59 32,48 14,59 19,38 3,24 24,22" fill="#f2c230" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="7" fill="#fff" stroke="#1d2433" stroke-width="3"/></svg></span><b>ICPC 2026 Chennai Regionals</b><span class="base">No. 1</span></button>
+        <button type="button" class="ped" aria-pressed="false" data-say="Shaastra Programming Contest at IIT Madras. Reached the on-site final round."><span class="lamp"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,4 58,18 58,46 32,60 6,46 6,18" fill="#ef6b3b" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><polygon points="32,17 45,25 45,39 32,47 19,39 19,25" fill="#ffd9c7" stroke="#1d2433" stroke-width="3"/></svg></span><b>Shaastra final round</b><span class="base">No. 2</span></button>
+        <button type="button" class="ped" aria-pressed="false" data-say="Microsoft PyRIT, the AI red-teaming toolkit. Three bug fixes and three maintenance changes, all merged in October 2026."><span class="lamp"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l24 9v17c0 15-10 25-24 30C18 55 8 45 8 30V13z" fill="#7b5bd6" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><path d="M21 32l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Open-source contributor</b><span class="base">No. 3</span></button>
+        <button type="button" class="ped" aria-pressed="false" data-say="Low-latency limit order book in C++17, built with one teammate. I wrote the baseline and the heap book and the profiling analysis; my teammate&#39;s flat-array design reaches a p99 add of 84 ns."><span class="lamp"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#5b7fa6" stroke="#1d2433" stroke-width="3"/><path d="M36 10L18 36h12l-3 18 19-27H34z" fill="#ffe58a" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg></span><b>Low-latency order book</b><span class="base">No. 4</span></button>
+        <button type="button" class="ped" aria-pressed="false" data-say="More than 2000 problems solved across Codeforces, CodeChef and LeetCode."><span class="lamp"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,3 61,32 32,61 3,32" fill="#3aa0f0" stroke="#1d2433" stroke-width="3" stroke-linejoin="round"/><text x="32" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">2K+</text></svg></span><b>2000+ problems solved</b><span class="base">No. 5</span></button>
+      </div>
+      <p class="say" id="hsay" aria-live="polite">Tap a pedestal to read the entry.</p>
     </div>
   </section>
 
@@ -840,6 +873,19 @@ body,.map,.grass,.arena{transition:background-color .5s}
     $('stops').appendChild(c); chips.push(c);
   });
   go(1, true);
+
+  /* hall of fame: pedestals light up one by one when the section scrolls in */
+  var peds = [].slice.call(document.querySelectorAll('.ped')), hsay = $('hsay');
+  peds.forEach(function(pd){ pd.addEventListener('click', function(){
+    peds.forEach(function(o){ o.setAttribute('aria-pressed', String(o === pd)); });
+    sfx('ok'); type(hsay, pd.dataset.say);
+  }); });
+  if (reduce || !('IntersectionObserver' in window)) peds.forEach(function(pd){ pd.classList.add('lit'); });
+  else new IntersectionObserver(function(es, o){
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    peds.forEach(function(pd, i){ setTimeout(function(){ pd.classList.add('lit'); sfx(i === peds.length - 1 ? 'caught' : 'sel'); }, 250 + i * 380); });
+  }, { threshold: 0.35 }).observe($('hof'));
 
   /* bag */
   function fill(id, items, color){ $(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
