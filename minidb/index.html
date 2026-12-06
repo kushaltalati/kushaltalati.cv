@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniDB · Kushal Talati</title>
+<meta name="description" content="A relational database engine written from scratch in C++17: cost-based optimizer, two-phase locking and write-ahead-log recovery.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/notes.css">
+</head>
+<body>
+<header class="top"><a class="mark" href="/" aria-label="Kushal Talati, home">KT</a><nav class="mono" aria-label="Site"><a href="/#builds">Builds</a><a href="/#contact">Contact</a></nav></header>
+
+<div class="head">
+  <p class="mono">Case study · C++17 · June 2026</p>
+  <h1>MiniDB, a database <em>from scratch.</em></h1>
+  <ul class="meta mono"><li>Team<b>Four people; I led it</b></li><li>My part<b>The cost-based query optimizer and the transaction and recovery layer</b></li><li>Code<b><a href="https://github.com/kushaltalati/minidb-adbms">github.com/kushaltalati/minidb-adbms ↗</a></b></li></ul>
+</div>
+<main>
+<section class="sec"><h2><span>01</span>What it is</h2><div class="body"><p class="lead">A small relational database in C++17 using only the standard library. <em>SQL text goes in, rows come out, and committed data survives a crash.</em></p>
+<p>A query passes through every layer a real engine has. The two I designed and built are highlighted.</p>
+<ul class="flow mono"><li>SQL parser</li><li class="me">Cost-based optimizer</li><li>Volcano executor</li><li>B+ tree indexes</li><li>Heap files</li><li>LRU buffer pool</li><li class="me">Lock manager</li><li class="me">Write-ahead log + recovery</li><li>LSM-tree engine</li></ul>
+<p>My teammates built the SQL parser, the B+ tree, the buffer pool and the LSM-tree storage engine. I led the team of four and owned the optimizer and everything to do with transactions.</p></div></section>
+<section class="sec"><h2><span>02</span>The optimizer</h2><div class="body"><p>The optimizer's job is to choose how to run a query, and it does that by comparing costs, not by following a fixed rule.</p>
+<h3>Estimating selectivity</h3>
+<p>Each predicate gets an estimate of the fraction of rows it keeps: about <code>1/N</code> for equality on a unique column, 0.1 for equality on a non-unique column, 0.33 for a range and 0.9 for not-equal.</p>
+<h3>Index or scan</h3>
+<p>A full scan costs roughly <code>N</code>. An index scan costs roughly <code>selectivity × N × 4</code>, where the 4 is a penalty for the random access each matching row needs. The index is used only when it is actually cheaper, so an equality lookup takes the index while a broad range or a tiny table falls back to a sequential scan. <code>EXPLAIN</code> prints both costs so the decision can be inspected.</p>
+<h3>Join order</h3>
+<p>Joins are ordered greedily: start from the smallest relation, then keep attaching a connected relation. When the inner join column has an index, the plan uses an index nested-loop join; otherwise a plain nested-loop join.</p></div></section>
+<section class="sec"><h2><span>03</span>Transactions and recovery</h2><div class="body"><h3>Strict two-phase locking</h3>
+<p>Transactions take shared and exclusive locks on rows and hold every lock until commit or abort. That gives serializable schedules with no cascading aborts.</p>
+<h3>Deadlock detection</h3>
+<p>Whenever a lock request would block, the lock manager checks a wait-for graph for a cycle. If there is one, the requesting transaction is aborted and rolled back through its undo list. The test for this runs two threads into a deliberate deadlock and asserts that exactly one of them is chosen as the victim.</p>
+<h3>Write-ahead log and ARIES-style recovery</h3>
+<p>The log is append-only, and commit and abort records are forced to disk. The buffer pool obeys the write-ahead rule: the log is flushed up to a page's log sequence number before that page is written. After a crash, recovery runs three passes:</p>
+<ul>
+<li><strong>Analysis</strong> finds which transactions committed.</li>
+<li><strong>Redo</strong> replays the log. A page is only changed if its sequence number is older than the record's, so replaying twice is harmless.</li>
+<li><strong>Undo</strong> rolls back everything that never committed.</li>
+</ul>
+<p>The result is the property that matters: committed work survives, and uncommitted work leaves no trace.</p></div></section>
+<section class="sec"><h2><span>04</span>How we checked it</h2><div class="body"><div class="stats"><div><b>70</b><span>tests across the engine, written by the four of us</span></div><div><b>4,000</b><span>random operations cross-checking the B+ tree against <code>std::map</code></span></div><div><b>1</b><span>victim, exactly, in the two-thread deadlock test</span></div></div>
+<p>The recovery tests insert and commit, kill the process, reopen the same data directory and check that committed rows are present and uncommitted ones are gone.</p></div></section>
+<section class="sec"><h2><span>05</span>Trade-offs, and what I would change</h2><div class="body"><ul>
+<li><strong>Fixed selectivity guesses, no histograms.</strong> The cost comparison is real, but the estimates are heuristics, so a genuinely selective range can never beat the 0.33 default and always scans. Per-column histograms are the first thing I would add.</li>
+<li><strong>Strict two-phase locking, not multi-version concurrency.</strong> It is the simplest serializable scheme, and the price is that readers and writers block each other. Multi-version concurrency control would fix that.</li>
+<li><strong>Indexes live in memory and are rebuilt at startup.</strong> That keeps recovery simple, because only the heap has to be recovered, but startup has to scan the data and memory grows with it. A disk-resident B+ tree is the fix.</li>
+<li><strong>An update is a delete plus an insert.</strong> The heap is append-only, so space freed in earlier pages is not reclaimed.</li>
+</ul>
+<p><a class="btn mono" href="https://github.com/kushaltalati/minidb-adbms">Read the code ↗</a><a class="btn mono" href="/#builds">Other builds</a></p></div></section>
+</main>
+<footer class="foot mono"><span>© 2026 Kushal Talati</span><a href="/">← Back to kushaltalati.cv</a></footer>
+<script>if(location.hostname==='kushaltalati.cv')try{fetch('https://kt-views.kushal-bt21.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){})}catch(e){}</script>
+</body>
+</html>

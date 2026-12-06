@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-latency limit order book · Kushal Talati</title>
+<meta name="description" content="Three limit order book designs behind one API, measured against each other on a one-million-operation workload.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/notes.css">
+</head>
+<body>
+<header class="top"><a class="mark" href="/" aria-label="Kushal Talati, home">KT</a><nav class="mono" aria-label="Site"><a href="/#builds">Builds</a><a href="/#contact">Contact</a></nav></header>
+
+<div class="head">
+  <p class="mono">Case study · C++17 · October 2026</p>
+  <h1>Three order books, <em>one winner.</em></h1>
+  <ul class="meta mono"><li>Team<b>Two people</b></li><li>My part<b>The <code>std::map</code> baseline, the heap book, the profiling and the analysis</b></li><li>Code<b><a href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">Pull request #110 ↗</a></b></li></ul>
+</div>
+<main>
+<section class="sec"><h2><span>01</span>The problem</h2><div class="body"><p class="lead">A limit order book has three hot operations: add an order, cancel an order, and read the best bid and offer. <em>How much does the data structure matter?</em></p>
+<p>My teammate and I built three implementations behind one shared API and ran all of them on the same deterministic workload: 1,000,000 operations from a fixed seed, made of 700,471 adds, 199,303 cancels and 100,226 best-price reads, plus a ten-level depth snapshot every 100 operations.</p>
+<p>The three books were checked against each other on that workload, so a speed-up could not come from a book quietly giving a different answer. Orders rest until cancelled; there is no matching engine in this project.</p></div></section>
+<section class="sec"><h2><span>02</span>The three designs</h2><div class="body"><div class="tw"><table class="wrap"><thead><tr><th></th><th>A · map</th><th>B · heap</th><th>C · flat array</th></tr></thead><tbody>
+<tr><td>Price levels</td><td><code>std::map</code> per side</td><td>hash map of quantities + heap of candidate best prices</td><td>fixed array indexed by price tick</td></tr>
+<tr><td>Orders</td><td>hash map by id</td><td>hash map by id</td><td>vector indexed by id</td></tr>
+<tr><td>Best price</td><td><code>begin()</code> of the tree</td><td>heap top, after dropping stale entries</td><td>cached index + occupancy bitmap</td></tr>
+<tr><td>Written by</td><td>me</td><td>me</td><td>my teammate</td></tr>
+</tbody></table></div>
+<h3>A, the baseline</h3>
+<p>The obvious version: a red-black tree of price levels and a hash map of orders. Every add and cancel walks the tree, about twelve steps deep for 5,000 levels, and allocates or frees small nodes.</p>
+<h3>B, the heap with lazy deletion</h3>
+<p>I replaced the tree with a hash map of level quantities and a heap that only tracks which prices might be the best. A cancel subtracts from the level and never touches the heap. Stale prices are thrown away later, when the best price is next read. The invariant that makes this safe: a price is in the heap exactly when it is a key in the level map, so a dead level is never pushed twice, and every push is paid for by at most one pop.</p>
+<h3>C, the flat array</h3>
+<p>My teammate's design. Prices in the band map straight to an array index, orders live in one pre-sized vector, and a 79-word bitmap finds the next non-empty level with a single count-trailing-zeros instruction. Nothing is allocated on the hot path.</p></div></section>
+<section class="sec"><h2><span>03</span>Results</h2><div class="body"><p>Median of five runs on a fresh book after one warm-up, built with <code>g++ -O2</code>, on Linux in a container on an Apple M3 Pro laptop.</p>
+<div class="tw"><table><thead><tr><th>Metric</th><th>A · map</th><th>B · heap</th><th>C · flat array</th></tr></thead><tbody>
+<tr><td>Add (ns per op)</td><td>204.5</td><td>109.0</td><td class="win">40.6</td></tr>
+<tr><td>Cancel (ns per op)</td><td>562.7</td><td>370.4</td><td class="win">113.5</td></tr>
+<tr><td>Best bid/offer (ns per op)</td><td>42.7</td><td>43.8</td><td>46.1</td></tr>
+<tr><td>p99 add (ns)</td><td>583</td><td>333</td><td class="win">84</td></tr>
+<tr><td>p99 cancel (ns)</td><td>1,666</td><td>1,417</td><td class="win">542</td></tr>
+<tr><td>Total time (ms)</td><td>288.6</td><td>196.6</td><td class="win">83.9</td></tr>
+<tr><td>Instructions</td><td>1.38 billion</td><td>1.47 billion</td><td class="win">0.53 billion</td></tr>
+<tr><td>Branch mispredictions</td><td>18.1 million</td><td>5.3 million</td><td class="win">2.6 million</td></tr>
+<tr><td>L1 data-cache load misses</td><td>18.9 million</td><td>15.2 million</td><td class="win">2.2 million</td></tr>
+<tr><td>Page faults</td><td>8,156</td><td>7,925</td><td class="win">2,227</td></tr>
+</tbody></table></div>
+<div class="stats"><div><b>1.9×</b><span>faster adds from my heap book than my map baseline</span></div><div><b>5×</b><span>faster adds from the flat array than the baseline</span></div><div><b>84 ns</b><span>p99 add for the flat array</span></div></div>
+<p class="note">The same ranking held when we reran natively on macOS. The clock ticks every 41.67 ns on this machine and one clock read costs about 21 ns, which is included in every figure, so the three best-price numbers are a tie, not a ranking.</p></div></section>
+<section class="sec"><h2><span>04</span>Why the array wins</h2><div class="body"><p>I profiled all three and wrote the analysis. The short version is that the baseline spends its time on things that are not the order book.</p>
+<ul>
+<li><strong>Pointer chasing.</strong> In A, 10.0 million of the L1 misses are inside the tree walk, where every node is its own cache line. B shortens the chain to bucket, then node. C's level array and bitmap are small and contiguous and stay in cache for the whole run.</li>
+<li><strong>The allocator.</strong> About a third of the instructions A and B execute are inside <code>malloc</code> and <code>free</code>. C executes none there, which is also why it takes 3.5× fewer page faults.</li>
+<li><strong>Unpredictable branches.</strong> 13.0 million of A's 18.1 million mispredictions are tree comparisons on effectively random prices. The heap book drops the tree and falls to 5.3 million.</li>
+<li><strong>What C still pays for.</strong> Its cancel is about 3× slower than its add because a cancel loads a random old order from a 12 MB vector, which is a cache miss; adds write the next slot and the prefetcher hides it.</li>
+</ul>
+<h3>Measuring it honestly</h3>
+<p>The container's virtual machine exposes no performance counters: cycles, instructions, branch and cache events all came back unsupported, and only task-clock and page faults worked. So I ran the same binary under Valgrind's cachegrind with the cache geometry set to match the laptop's performance cores. That gives exact, repeatable counts, but from a simulator, and its simple branch predictor makes the miss rates closer to an upper bound. The per-operation clock calls were also 68% of C's profile at first, so the profiled runs skip them.</p></div></section>
+<section class="sec"><h2><span>05</span>What I would ship, and change</h2><div class="body"><p>C is the one to ship: fastest, and the most predictable, with a bounded worst case and no allocator, page fault or rebalancing spike on the hot path. But it buys that with two assumptions that would have to go first: order ids are dense, and the price stays inside a fixed band.</p>
+<p>I would not ship my own heap book. Its best-price read depends on how many stale entries have piled up, and its depth snapshot is roughly ten times slower than the others because it copies the heap. It only buys cheaper adds and cancels over the baseline.</p>
+<ul>
+<li>An open-addressing id table for C, so sparse real-world order ids work.</li>
+<li>An object pool for the nodes in A and B, which would make the comparison against C fairer.</li>
+<li>A per-level queue of orders, so price-time priority can be answered; today each level only keeps a sum.</li>
+<li>A rerun on bare-metal Linux with real hardware counters, to check the simulator's numbers.</li>
+</ul>
+<p><a class="btn mono" href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">Read the code ↗</a><a class="btn mono" href="/#builds">Other builds</a></p></div></section>
+</main>
+<footer class="foot mono"><span>© 2026 Kushal Talati</span><a href="/">← Back to kushaltalati.cv</a></footer>
+<script>if(location.hostname==='kushaltalati.cv')try{fetch('https://kt-views.kushal-bt21.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){})}catch(e){}</script>
+</body>
+</html>
