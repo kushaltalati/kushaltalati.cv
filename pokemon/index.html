@@ -256,10 +256,8 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 .gstat.live{background:#2f9c4a}
 .gym h3{font:800 21px/1.2 var(--sans);margin:0 0 3px;color:var(--navy);letter-spacing:-.015em}
 .gym .org{color:var(--muted);margin:0 0 14px;font-size:15px}
-.gym summary{list-style:none;display:inline-block;cursor:pointer;font:9px var(--px);color:#fff;background:var(--red);border:3px solid var(--navy);border-radius:9px;padding:11px 14px 10px;box-shadow:0 4px 0 #0b0f18}
-.gym summary::-webkit-details-marker{display:none}
-.gym details[open] summary{background:var(--navy)}
-.gym ol{margin:16px 0 0;padding:0;list-style:none}
+.gym ol{margin:4px 0 0;padding:0;list-style:none}
+.gym li,.gym .earned{opacity:1!important;animation:none!important}
 .gym li{position:relative;padding:9px 0 9px 34px;border-top:2px dashed var(--line);color:#394154;opacity:0;animation:clear .35s ease-out forwards;animation-delay:calc(var(--k)*.28s)}
 .gym li::before{content:"✓";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:#2f9c4a;color:#fff;font:700 13px/22px var(--sans);text-align:center}
 @keyframes clear{from{opacity:0;transform:translateX(-10px)}to{opacity:1}}
@@ -466,15 +464,12 @@ body,.map,.grass,.arena{transition:background-color .5s}
           <span class="gstat">CLEARED · NOV 2025 → JUL 2026</span>
           <h3>Software Development Engineer Intern</h3>
           <p class="org">Bengaluru · 9 months · speciality: AI agent environments</p>
-          <details>
-            <summary>ENTER GYM</summary>
             <ol>
               <li style="--k:0">Built fully interactive RL environments that replicate production software (MS Word, Excel, Power BI, Tableau, Adobe XD), and authored 2,000+ benchmark tasks used to train and evaluate agentic AI models.</li>
               <li style="--k:1">Designed and shipped a multi-agent automation layer that helps engineers build those environments, adopted by 100–200 people across the engineering org.</li>
               <li style="--k:2">Shipped CI/CD on GitHub Actions with compliance gates and conditional Amazon S3 publishing; Dockerized services into Amazon ECR.</li>
             </ol>
             <div class="earned" style="--k:3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="18" fill="#e2557a" stroke="#1d2433" stroke-width="3"/><path d="M20 38l6-12 6 9 5-6 7 9z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span><small>BADGE EARNED</small>2,000+ agent tasks</span></div>
-          </details>
         </div>
       </article>
       <article class="gym">
@@ -483,14 +478,11 @@ body,.map,.grass,.arena{transition:background-color .5s}
           <span class="gstat live">IN SESSION · OCT 2026 → NOW</span>
           <h3>Teaching Assistant, Advanced Data Structures &amp; Algorithms</h3>
           <p class="org">Scaler School of Technology · Bengaluru · on the staff side of this one</p>
-          <details>
-            <summary>ENTER GYM</summary>
             <ol>
               <li style="--k:0">Run tutorial and doubt-solving sessions for a batch of 50 students.</li>
               <li style="--k:1">Set their practice problems and contests.</li>
             </ol>
             <div class="earned" style="--k:2"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#5fc46a" stroke="#1d2433" stroke-width="3"/><path d="M32 16L10 27l22 11 22-11zM19 35v9c8 6 18 6 26 0v-9l-13 7z" fill="#fff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/></svg><span><small>BADGE EARNED</small>Teaching Assistant</span></div>
-          </details>
         </div>
       </article>
     </div>
@@ -839,9 +831,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
     });
     tufts.appendChild(tb);
   }
-
-  /* gyms */
-  [].forEach.call(document.querySelectorAll('.gym details'), function(d){ d.addEventListener('toggle', function(){ d.querySelector('summary').textContent = d.open ? 'LEAVE GYM' : 'ENTER GYM'; if (d.open) sfx('ok'); }); });
 
   /* region map */
   var STOPS = [
