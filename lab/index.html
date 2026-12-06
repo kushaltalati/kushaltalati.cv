@@ -219,13 +219,11 @@ html:not(.js) .rv{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.dex svg{animation:none}}
 
 /* ---- contest edition ---- */
-.clock{border:1.5px solid currentColor;border-radius:99px;padding:9px 13px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.clock::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
 .board{position:fixed;left:50%;bottom:14px;transform:translate(-50%,150%);z-index:95;display:flex;align-items:stretch;gap:0;background:var(--ink);color:var(--bone);border:1.5px solid var(--bone);border-radius:12px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .board.show{transform:translate(-50%,0)}
-.board a{display:block;text-decoration:none;text-align:center;padding:7px 0 6px;width:62px;border-right:1px solid var(--hair);transition:background .35s,color .35s}
+.board a{display:block;text-decoration:none;text-align:center;padding:7px 0 6px;width:68px;border-right:1px solid var(--hair);transition:background .35s,color .35s}
 .board a b{display:block;font:800 17px/1 var(--sans);font-stretch:75%}
-.board a i{display:block;font:500 9.5px/1 var(--mono);font-style:normal;margin-top:4px;opacity:.6;font-variant-numeric:tabular-nums}
+.board a i{display:block;font:500 8.5px/1 var(--mono);font-style:normal;margin-top:4px;opacity:.6;letter-spacing:.06em;text-transform:uppercase}
 .board a.now{background:rgba(236,231,220,.12)}
 .board a.ok{background:#2fbf71;color:var(--ink)}.board a.ok i{opacity:.85}
 .board .tot{display:grid;place-items:center;padding:0 14px;font:800 17px/1 var(--sans);font-stretch:75%;white-space:nowrap}
@@ -246,7 +244,46 @@ html:not(.js) .rv{opacity:1;transform:none}
 @media (min-width:901px){.bar{display:none}}
 .mail{border-bottom-color:transparent!important}
 .contact{padding-bottom:96px}
-@media (max-width:700px){.clock{margin-left:auto;padding:8px 10px;white-space:nowrap}.clock::before{display:none}.nav nav a:first-child{display:none}.dex{margin-left:0!important}.board a{width:46px}.board .tot{padding:0 9px;font-size:15px}}
+@media (max-width:700px){.nav nav a:first-child{display:none}.dex{margin-left:0!important}.board a{width:50px}.board a i{font-size:7px;letter-spacing:0}.board .tot{padding:0 9px;font-size:15px}}
+/* ---- extras: terminal, critter, sound, night shift, order-book replay ---- */
+.tools{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;gap:6px;transform:translateY(200%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tools.show{transform:none}
+.tools button{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bone);border:1.5px solid var(--bone);border-radius:99px;padding:9px 12px;cursor:pointer}
+.tools button:hover,.tools button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.tools kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:6px}
+.term{position:fixed;inset:0;z-index:300;background:#0b0b0d;color:#ece7dc;font:500 14px/1.6 var(--mono);display:flex;flex-direction:column;padding:0 clamp(14px,4vw,48px) 20px;cursor:auto}
+.term[hidden]{display:none}
+.tbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(236,231,220,.18);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.tbar button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;color:inherit;border:1.5px solid currentColor;border-radius:99px;padding:7px 12px;cursor:pointer}
+.tout{flex:1;overflow:auto;padding:16px 0 8px;white-space:pre-wrap;word-break:break-word}
+.tout .c{color:#ff5b2e}.tout .d{opacity:.6}.tout a{color:#ffd23f}
+.tin{display:flex;gap:10px;align-items:center;border-top:1px solid rgba(236,231,220,.18);padding-top:12px}
+.tin span{color:#ff5b2e;white-space:nowrap}
+.tin input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;caret-color:#ff5b2e}
+.pet{position:fixed;left:0;bottom:0;z-index:93;width:34px;height:34px;display:block;transition:transform .45s linear;will-change:transform}
+.pet svg{display:block;width:100%;height:100%;image-rendering:pixelated;transform-origin:50% 100%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.pet.l svg{transform:scaleX(-1)}
+.pet.walk svg{animation:pwalk .32s steps(2) infinite}
+.pet.l.walk svg{animation-name:pwalkl}
+.pet.sleep svg{transform:scaleY(.82)}.pet.l.sleep svg{transform:scale(-1,.82)}
+.pet i{position:absolute;left:26px;top:-8px;font:800 11px/1 var(--mono);font-style:normal;color:var(--accent);opacity:0}
+.pet.sleep i{animation:zz 2.4s ease-in-out infinite}
+@keyframes pwalk{0%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pwalkl{0%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-5px)}}
+@keyframes zz{0%{opacity:0;transform:none}40%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+.race{margin:34px 0 0;max-width:520px}
+.race p{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.race button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;color:inherit;border:1px solid currentColor;border-radius:99px;padding:5px 10px;cursor:pointer}
+.lane{display:grid;grid-template-columns:176px 1fr 74px;gap:10px;align-items:center;font:500 10.5px/1 var(--mono);letter-spacing:.04em;margin-top:10px}
+.lane .ln{height:18px;background:rgba(236,231,220,.1);overflow:hidden}
+.lane .ln b{display:block;height:100%;width:0;background:var(--bone)}
+.lane.win .ln b{background:var(--accent)}
+.lane.tick .ln b{filter:brightness(1.35)}
+.lane em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
+html.night{--bone:#cbc4b5;--accent:#dc5029}
+html.night body{background:#070708}
+@media (max-width:700px){.tools{right:8px;bottom:74px}.tools kbd{display:none}.pet{width:26px;height:26px}.lane{grid-template-columns:104px 1fr 62px}}
+@media (prefers-reduced-motion:reduce){.pet{display:none}}
 @media (prefers-reduced-motion:reduce){.balloon{display:none}#thread path,#thread circle{transition:none}}
 </style>
 </head>
@@ -258,7 +295,6 @@ html:not(.js) .rv{opacity:1;transform:none}
 <header class="nav">
   <a class="mark" href="#top" aria-label="Kushal Talati, back to top">KT</a>
   <a class="pill mono" href="#contact"><i></i>Open to summer 2027 internships</a>
-  <span class="clock mono" id="clock" title="Contest clock: five hours from when you arrived" aria-hidden="true">5:00:00</span>
   <a class="dex" href="/pokemon/" aria-label="Open the KushalDex, a creature-collecting edition of this portfolio"><svg id="mon" viewBox="0 0 12 12" aria-hidden="true"></svg><span><b>KushalDex</b><small>Catch my projects →</small></span></a>
   <nav class="mono" aria-label="Sections"><a href="#work">Work</a><a href="#builds">Builds</a><a href="#contact">Contact</a></nav>
 </header>
@@ -345,8 +381,12 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">01</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g fill="#ff5b2e"><rect x="150" y="6" width="120" height="14"/><rect x="150" y="26" width="86" height="14"/><rect x="150" y="46" width="48" height="14"/></g><g fill="#ece7dc"><rect x="96" y="90" width="54" height="14"/><rect x="52" y="110" width="98" height="14"/><rect x="14" y="130" width="136" height="14"/></g><path d="M0 75h300" stroke="#ece7dc" stroke-opacity=".3" stroke-dasharray="4 6"/></svg>
           <span class="tag mono">C++17 · perf · cachegrind · Oct 2026</span>
+          <div class="race" id="race"><p class="mono"><span>One add each, slowed a millionfold</span><button type="button" id="rerun">Replay</button></p>
+            <div class="lane" data-ms="204.5"><span>std::map · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="109.0"><span>heap · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane win" data-ms="40.6"><span>flat array · teammate's</span><div class="ln"><b></b></div><em>0 adds</em></div>
+          </div>
           <h3>Low-latency limit order book</h3>
           <div class="body">
             <p>Built with one teammate: three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote the <code>std::map</code> baseline and the heap book (1.9× faster adds), profiled all three, and wrote the analysis</strong> of why my teammate's flat-array design wins 5×.</p>
@@ -594,17 +634,20 @@ html:not(.js) .rv{opacity:1;transform:none}
 <script>if(location.hostname==='kushaltalati.cv')try{fetch('https://kt-views.kushal-bt21.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){})}catch(e){}</script>
 <svg id="thread" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b2e"/></linearGradient></defs><path id="tp"/><path id="tp2"/><circle id="tc" r="5"/></svg>
 <div class="board" id="board" aria-label="Sections read">
-  <a href="#about" data-s="about"><b>A</b><i>--:--</i></a><a href="#work" data-s="work"><b>B</b><i>--:--</i></a><a href="#builds" data-s="builds"><b>C</b><i>--:--</i></a><a href="#numbers" data-s="numbers"><b>D</b><i>--:--</i></a><a href="#contact" data-s="contact"><b>E</b><i>--:--</i></a><span class="tot" id="tot">0 / 5</span>
+  <a href="#about" data-s="about"><b>A</b><i>About</i></a><a href="#work" data-s="work"><b>B</b><i>Work</i></a><a href="#builds" data-s="builds"><b>C</b><i>Builds</i></a><a href="#numbers" data-s="numbers"><b>D</b><i>Numbers</i></a><a href="#contact" data-s="contact"><b>E</b><i>Contact</i></a><span class="tot" id="tot">0 / 5</span>
+</div>
+<div class="tools mono" id="tools"><button type="button" id="tbtn" aria-label="Open the terminal"><kbd>/</kbd>Terminal</button><button type="button" id="sbtn" aria-pressed="false">Sound off</button></div>
+<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+  <div class="tbar"><span>kushal@cv : ~</span><button type="button" id="tx">Esc · close</button></div>
+  <div class="tout" id="tout" aria-live="polite"></div>
+  <label class="tin"><span>~ $</span><input id="tcmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"></label>
 </div>
 <div class="verdict" id="verdict" role="status"><b>Accepted</b><span class="mono" id="vtxt"></span></div>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(id){ return document.getElementById(id); };
-  var t0 = Date.now(), clock = $('clock'), board = $('board'), cells = [].slice.call(board.querySelectorAll('a')), solved = {}, nsolved = 0;
-  function mmss(ms){ var s = Math.floor(ms / 1000), m = Math.floor(s / 60); s %= 60; return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
-  setInterval(function(){ var left = Math.max(0, 18000 - Math.floor((Date.now() - t0) / 1000)), h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60; clock.textContent = h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }, 1000);
-
+  var board = $('board'), cells = [].slice.call(board.querySelectorAll('a')), solved = {}, nsolved = 0;
   /* balloons are fixed to the screen: once released they rise on their own, whatever the scroll does */
   var COL = ['#ff5b2e', '#ffd23f', '#2fbf71', '#5aa9ff', '#ece7dc'];
   function balloon(i, x, y, delay){
@@ -618,8 +661,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   }
   function solve(cell, i, edgeY){
     var id = cell.dataset.s; if (solved[id]) return; solved[id] = 1; nsolved++;
-    var t = Date.now() - t0;
-    cell.classList.add('ok'); cell.querySelector('i').textContent = mmss(t);
+    cell.classList.add('ok'); tone(NOTES[i], 2.4, 'triangle', 0.09);
     $('tot').textContent = nsolved + ' / 5';
     /* released at the line where the section ends */
     var y = Math.min(innerHeight - 30, edgeY - 21);
@@ -627,8 +669,9 @@ html:not(.js) .rv{opacity:1;transform:none}
     balloon(i, innerWidth * (0.44 + Math.random() * 0.12), y, 160);
     balloon(i, innerWidth * (0.70 + Math.random() * 0.14), y, 320);
     if (nsolved === 5) {
-      $('vtxt').textContent = '5 / 5 solved · ' + mmss(t) + ' · thanks for reading';
+      $('vtxt').textContent = '5 / 5 sections read · thanks for scrolling';
       var v = $('verdict'); v.classList.add('show'); setTimeout(function(){ v.classList.remove('show'); }, 3600);
+      setTimeout(function(){ NOTES.forEach(function(f){ tone(f, 4, 'triangle', 0.06); }); }, 900);
       for (var k = 0; k < 14; k++) balloon(k, Math.random() * (innerWidth - 40), innerHeight + 10, 300 + k * 140);
     }
   }
@@ -637,7 +680,7 @@ html:not(.js) .rv{opacity:1;transform:none}
      On wide screens it turns and runs sideways with the builds gallery. */
   var svg = $('thread'), pre = $('tp'), post = $('tp2'), tip = $('tc'), grad = $('tg');
   var tsvg = $('tthread'), tpath = $('ttp'), ttip = $('ttc'), track = $('track'), builds = $('builds');
-  var wide = matchMedia('(min-width:901px)'), L1 = 0, L2 = 0, LT = 0, vert = 0, H = 0, g = 10, trackW = 0, yPost = 0;
+  var wide = matchMedia('(min-width:901px)'), L1 = 0, L2 = 0, LT = 0, labelH = 0, H = 0, g = 10, trackW = 0, yPost = 0;
   function oy(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function build(){
     var de = document.documentElement, W = de.clientWidth; H = de.scrollHeight;
@@ -652,17 +695,16 @@ html:not(.js) .rv{opacity:1;transform:none}
     var tail = ' L' + g + ',' + (my - R) + ' Q' + g + ',' + my + ' ' + (g + R) + ',' + my + ' L' + m.right + ',' + my;
     if (wide.matches) {
       /* 1: down to the top of the gallery */
-      d += ' L' + g + ',' + oy(track);
+      var tTop = oy(builds) + track.offsetTop; d += ' L' + g + ',' + tTop;
       /* 2: inside the gallery, down the first panel's edge then sideways along the bottom */
-      var th = track.offsetHeight, yl = th - 12; trackW = track.scrollWidth;
+      var th = track.offsetHeight, yl = 1; trackW = track.scrollWidth; labelH = track.offsetTop;
       tsvg.style.display = 'block'; tsvg.setAttribute('viewBox', '0 0 ' + trackW + ' ' + th); tsvg.style.width = trackW + 'px'; tsvg.style.height = th + 'px';
-      var td = 'M' + g + ',0 L' + g + ',' + (yl - R) + ' Q' + g + ',' + yl + ' ' + (g + R) + ',' + yl;
-      [].forEach.call(track.querySelectorAll('.panel'), function(pn, k){ if (!k) return; var x = pn.offsetLeft; td += ' L' + (x - 7) + ',' + yl + ' l0,-11 l14,0 l0,11'; });
+      var td = 'M' + g + ',' + yl;
+      [].forEach.call(track.querySelectorAll('.panel'), function(pn, k){ if (!k) return; var x = pn.offsetLeft; td += ' L' + (x - 7) + ',' + yl + ' l0,11 l14,0 l0,-11'; });
       td += ' L' + (trackW - g) + ',' + yl;
       tpath.setAttribute('d', td); LT = tpath.getTotalLength(); tpath.style.strokeDasharray = LT;
-      vert = (yl - R) + R * 1.3;
       /* 3: out of the gallery on the right, across, then down to the email */
-      var bB = builds.offsetTop + builds.offsetHeight, yC = $('contact').offsetTop + Math.min(44, pad); yPost = bB - 14;
+      var bB = builds.offsetTop + builds.offsetHeight, yC = $('contact').offsetTop + Math.min(44, pad); yPost = bB - th + yl;
       var d2 = 'M' + xr + ',' + yPost + ' L' + xr + ',' + (yC - R) + ' Q' + xr + ',' + yC + ' ' + (xr - R) + ',' + yC + ' L' + (g + R) + ',' + yC + ' Q' + g + ',' + yC + ' ' + g + ',' + (yC + R) + tail;
       post.setAttribute('d', d2); L2 = post.getTotalLength(); post.style.strokeDasharray = L2; post.style.display = '';
     } else {
@@ -675,28 +717,31 @@ html:not(.js) .rv{opacity:1;transform:none}
   }
   function lenAt(p, total, v, axis){ var lo = 0, hi = total; for (var i = 0; i < 16; i++) { var mid = (lo + hi) / 2; if (p.getPointAtLength(mid)[axis] < v) lo = mid; else hi = mid; } return lo; }
   function update(){
-    var vh = innerHeight, atEnd = scrollY + vh >= H - 6, target = scrollY + vh * 0.6, active = 'pre';
+    var vh = innerHeight, atEnd = scrollY + vh >= H - 6, lead = vh * 0.6, target = scrollY + lead, active = 'pre';
+    var br = builds.getBoundingClientRect();
+    if (L2 && br.top < lead) {
+      /* coming into the gallery, slide the tip up so it meets the top edge exactly as the gallery pins */
+      var u = Math.max(0, br.top / lead); target = scrollY + labelH + (lead - labelH) * u;
+    }
     var a = reduce ? L1 : (scrollY < 4 ? 0 : (atEnd && !L2 ? L1 : lenAt(pre, L1, target, 'y')));
     pre.style.strokeDashoffset = L1 - a;
     if (L2) {
-      var br = builds.getBoundingClientRect(), tr = track.getBoundingClientRect(), dist = Math.max(1, trackW - innerWidth);
-      var p = Math.max(0, Math.min(1, -br.top / dist));
-      /* the downward part finishes as the gallery pins; after that the line follows the sideways scroll */
-      var lead = vh * 0.6 - (tr.top - br.top), q = Math.max(0, Math.min(1, (lead - br.top) / Math.max(1, lead)));
-      var t = reduce ? LT : (p > 0 ? Math.max(vert, lenAt(tpath, LT, g + p * (trackW - 2 * g), 'x')) : q * vert);
-      if (p >= 1) t = LT;
+      var dist = Math.max(1, trackW - innerWidth), p = Math.max(0, Math.min(1, -br.top / dist));
+      var t = reduce || p >= 1 ? LT : (p > 0 ? lenAt(tpath, LT, g + p * (trackW - 2 * g), 'x') : 0);
       tpath.style.strokeDashoffset = LT - t;
       var tp = tpath.getPointAtLength(t); ttip.setAttribute('cx', tp.x); ttip.setAttribute('cy', tp.y);
-      var b = reduce || atEnd ? L2 : (target <= yPost || p < 1 ? 0 : lenAt(post, L2, target, 'y'));
+      /* leaving the gallery, let the tip drift back down to its usual height */
+      var topNow = br.bottom - track.offsetHeight, v = Math.max(0, Math.min(1, (vh - br.bottom) / lead));
+      var b = reduce || atEnd ? L2 : (p < 1 ? 0 : lenAt(post, L2, scrollY + topNow + (lead - topNow) * v + 1, 'y'));
       post.style.strokeDashoffset = L2 - b;
-      if (b > 0) { active = 'post'; a = b; } else if (t > 0) active = 'track';
+      if (p >= 1 && b >= 0 && br.bottom < vh) { active = 'post'; a = b; } else if (p > 0) active = 'track';
       ttip.style.opacity = active === 'track' ? 1 : 0;
     }
     var path = active === 'post' ? post : pre, pt = path.getPointAtLength(a);
-    tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y); tip.style.opacity = active !== 'track' && a > 0 ? 1 : 0;
+    tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y); tip.style.opacity = active !== 'track' && (a > 0 || active === 'post') ? 1 : 0;
     var n = $('numbers'); tip.style.fill = pt.y >= n.offsetTop && pt.y <= n.offsetTop + n.offsetHeight ? '#0b0b0d' : '#ff5b2e';
 
-    board.classList.toggle('show', scrollY > vh * 0.45);
+    board.classList.toggle('show', scrollY > vh * 0.45); $('tools').classList.toggle('show', scrollY > vh * 0.45); petMove();
     cells.forEach(function(c, i){
       var r = $(c.dataset.s).getBoundingClientRect(), last = c.dataset.s === 'contact';
       /* a section is done the moment its end line comes into view */
@@ -704,6 +749,142 @@ html:not(.js) .rv{opacity:1;transform:none}
       c.classList.toggle('now', !solved[c.dataset.s] && r.top < vh * 0.6 && r.bottom > vh * 0.6);
     });
   }
+
+  /* sound: off until asked for. Hovers click, each section lands a note, the five make one chord. */
+  var AC = null, soundOn = false, NOTES = [110, 164.81, 220, 277.18, 329.63], lastH = null;
+  function tone(f, dur, type, vol){
+    if (!soundOn || !AC) return;
+    var t = AC.currentTime, o = AC.createOscillator(), gn = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function setSound(on){
+    if (on && !AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return 'no audio here'; AC = new C(); }
+    soundOn = on; if (on) AC.resume();
+    $('sbtn').textContent = on ? 'Sound on' : 'Sound off'; $('sbtn').setAttribute('aria-pressed', on);
+    if (on) tone(NOTES[2], 0.5, 'triangle', 0.08);
+    return 'sound ' + (on ? 'on' : 'off');
+  }
+  $('sbtn').addEventListener('click', function(){ setSound(!soundOn); });
+  document.addEventListener('mouseover', function(e){
+    var a = e.target.closest ? e.target.closest('a,button') : null;
+    if (a && a !== lastH) tone(1300 + Math.random() * 400, 0.045, 'square', 0.02);
+    lastH = a;
+  });
+
+  /* night shift: after midnight in India the page dims */
+  var istH = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }) % 24;
+  if (istH < 5 || /[?&]night/.test(location.search)) {
+    document.documentElement.classList.add('night');
+    var pill = document.querySelector('.pill'); if (pill) pill.lastChild.textContent = 'Probably upsolving';
+  }
+
+  /* the critter walks the bottom edge with the scroll and dozes off when you stop */
+  var pet = null, petX = -1, petT = 0;
+  if (!reduce) {
+    pet = document.createElement('a'); pet.className = 'pet'; pet.href = '/pokemon/'; pet.title = 'Open the KushalDex';
+    pet.setAttribute('aria-hidden', 'true'); pet.tabIndex = -1;
+    pet.innerHTML = '<svg viewBox="0 0 12 12">' + $('mon').innerHTML + '</svg><i>z</i>';
+    document.body.appendChild(pet);
+  }
+  function petMove(){
+    if (!pet) return;
+    var room = board.getBoundingClientRect().left - 54, x = 10 + (room > 90 ? room - 10 : innerWidth - 54) * Math.max(0, Math.min(1, scrollY / Math.max(1, H - innerHeight)));
+    if (petX >= 0 && Math.abs(x - petX) > 0.5) {
+      pet.classList.toggle('l', x < petX); pet.classList.add('walk'); pet.classList.remove('sleep');
+      clearTimeout(petT); petT = setTimeout(function(){ pet.classList.remove('walk'); petT = setTimeout(function(){ pet.classList.add('sleep'); }, 3500); }, 480);
+    }
+    petX = x; pet.style.transform = 'translateX(' + x + 'px)';
+  }
+
+  /* order book: one add per design, a million times slower than the real thing */
+  var race = $('race'), raceRAF = 0, raceRan = false;
+  function runRace(){
+    cancelAnimationFrame(raceRAF);
+    var lanes = [].slice.call(race.querySelectorAll('.lane')), DUR = 4000, top = DUR / 40.6, t0 = performance.now(), last = [];
+    (function frame(now){
+      var el = Math.min(DUR, now - t0);
+      lanes.forEach(function(l, i){
+        var n = Math.floor(el / +l.dataset.ms);
+        if (n !== last[i]) { last[i] = n; l.querySelector('b').style.width = (n / top * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; l.classList.toggle('tick'); if (i === 2 && n % 4 === 0) tone(880, 0.02, 'square', 0.012); }
+      });
+      if (el < DUR) raceRAF = requestAnimationFrame(frame);
+    })(t0);
+  }
+  if (race) {
+    $('rerun').addEventListener('click', runRace);
+    if (reduce) [].forEach.call(race.querySelectorAll('.lane'), function(l){ var n = Math.floor(4000 / +l.dataset.ms); l.querySelector('b').style.width = (n / (4000 / 40.6) * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; });
+    else if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !raceRan) { raceRan = true; runRace(); } }); }, { threshold: 0.9 }).observe(race);
+  }
+
+  /* terminal: press / anywhere */
+  var term = $('term'), tout = $('tout'), tcmd = $('tcmd'), hist = [], hi = 0, lastFocus = null;
+  var SLUGS = ['orderbook', 'minidb', 'pyrit', 'cpforge', 'cardia', 'resumancer'], B = {};
+  [].slice.call(document.querySelectorAll('#track .panel')).filter(function(pn){ return pn.querySelector('.no') && pn.querySelector('h3'); }).forEach(function(pn, i){
+    if (!SLUGS[i]) return; var q = function(sel){ var e = pn.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }, go = pn.querySelector('a.go');
+    B[SLUGS[i]] = { title: q('h3'), tag: q('.tag'), body: q('.body p'), stat: q('.stat'), href: go ? go.href : '' };
+  });
+  var LINKS = { resume: '/resume.pdf', dex: '/pokemon/' };
+  [].forEach.call(document.querySelectorAll('.foot a'), function(a){ var k = a.textContent.replace(/[^a-z]/gi, '').toLowerCase(); if (k && a.href && k !== 'rsum' && k !== 'kushaldex') LINKS[k] = a.href; });
+  Object.keys(B).forEach(function(k){ if (B[k].href) LINKS[k] = B[k].href; });
+  var mailEl = document.querySelector('.mail'), MAIL = mailEl ? mailEl.getAttribute('href') : '';
+  function out(text, cls, href){ var d = document.createElement('div'); if (cls) d.className = cls; if (href) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; d.appendChild(a); } else d.textContent = text; tout.appendChild(d); tout.scrollTop = tout.scrollHeight; }
+  var CMD = {
+    help: function(){ out('ls [builds|work]   list what is here\ncat <name>          read it: about, work, contact, or any build\nopen <name>         open a build, resume, dex, github, linkedin, codeforces\nmail kushal         write to me\nsound on|off        key clicks and a chord\nclear · exit        tab completes, up arrow recalls'); },
+    ls: function(a){
+      if (a === 'builds') out(Object.keys(B).join('   '));
+      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var h = r.querySelector('h3, b, strong'); out((h ? h.textContent : r.textContent).replace(/\s+/g, ' ').trim()); });
+      else if (a) out('ls: ' + a + ': no such directory', 'd');
+      else out('about   work/   builds/   contact   resume.pdf');
+    },
+    cat: function(a){
+      if (!a) return out('cat what? try: cat about', 'd');
+      if (a === 'about') out($('state').textContent.replace(/\s+/g, ' ').trim());
+      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var t = function(sel){ var e = r.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }; out(t('h3').toUpperCase() + '  ' + t('.yr'), 'c'); if (t('.org')) out(t('.org'), 'd'); [].forEach.call(r.querySelectorAll('li'), function(li){ out('  · ' + li.textContent.replace(/\s+/g, ' ').trim()); }); });
+      else if (a === 'contact') { out(MAIL.replace('mailto:', '')); Object.keys(LINKS).filter(function(k){ return !B[k]; }).forEach(function(k){ out(k, '', LINKS[k]); }); }
+      else if (B[a]) { var b = B[a]; out(b.title.toUpperCase(), 'c'); out(b.tag, 'd'); out(b.body); if (b.stat) out(b.stat, 'c'); if (b.href) out(b.href, '', b.href); }
+      else if (a === 'resume.pdf' || a === 'resume') out('binary file. try: open resume', 'd');
+      else out('cat: ' + a + ': no such file', 'd');
+    },
+    open: function(a){ a = (a || '').replace('.pdf', ''); if (LINKS[a]) { out('opening ' + a + ' …', 'd'); window.open(LINKS[a], '_blank', 'noopener'); } else out('open: ' + (a || '?') + ': not found. try: ' + Object.keys(LINKS).join(', '), 'd'); },
+    mail: function(){ if (MAIL) { out('opening your mail app …', 'd'); location.href = MAIL; } },
+    sound: function(a){ out(setSound(a !== 'off'), 'd'); },
+    whoami: function(){ out('a visitor. the better question is: cat about'); },
+    pwd: function(){ out('/home/kushal/cv'); },
+    sudo: function(a, all){ out(/hire/.test(all) ? 'permission granted. next step: mail kushal' : 'nice try.', 'c'); },
+    clear: function(){ tout.textContent = ''; },
+    exit: function(){ closeTerm(); }
+  };
+  function argsFor(c){ return c === 'ls' ? ['builds', 'work'] : c === 'cat' ? ['about', 'work', 'contact'].concat(Object.keys(B)) : c === 'open' ? Object.keys(LINKS) : c === 'sound' ? ['on', 'off'] : c === 'mail' ? ['kushal'] : []; }
+  function run(line){
+    out('~ $ ' + line, 'c'); var parts = line.trim().split(/\s+/), c = parts[0].toLowerCase();
+    if (!c) return; hist.push(line); hi = hist.length;
+    if (CMD[c]) CMD[c]((parts[1] || '').toLowerCase().replace(/^builds\/|^work\//, ''), line); else out(c + ': command not found. try: help', 'd');
+  }
+  function openTerm(){
+    if (!term.hidden) return; lastFocus = document.activeElement; term.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (!tout.childNodes.length) { out('kushaltalati.cv, the terminal edition.', 'c'); out('type help, or try: ls builds', 'd'); }
+    tcmd.value = ''; setTimeout(function(){ tcmd.focus(); }, 0);
+  }
+  function closeTerm(){ term.hidden = true; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('tbtn').addEventListener('click', openTerm); $('tx').addEventListener('click', closeTerm);
+  term.addEventListener('click', function(e){ if (e.target === tout || e.target === term) tcmd.focus(); });
+  addEventListener('keydown', function(e){
+    if (term.hidden) { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openTerm(); } return; }
+    if (e.key === 'Escape') return closeTerm();
+    if (e.key === 'Enter') { var v = tcmd.value; tcmd.value = ''; run(v); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) tcmd.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); tcmd.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
+    else if (e.key === 'Tab') {
+      e.preventDefault(); if (document.activeElement !== tcmd) return tcmd.focus();
+      var ps = tcmd.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, cur = (first ? ps[0] : ps[1]).toLowerCase();
+      var m = (first ? Object.keys(CMD) : argsFor(ps[0].toLowerCase())).filter(function(k){ return k.indexOf(cur) === 0; });
+      if (m.length === 1) tcmd.value = (first ? '' : ps[0] + ' ') + m[0] + (first && argsFor(m[0]).length ? ' ' : '');
+      else if (m.length > 1) out(m.join('   '), 'd');
+    }
+  });
+
   function both(){ build(); update(); }
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', both);
