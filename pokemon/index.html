@@ -182,6 +182,7 @@ button.badge[aria-pressed=true] svg{animation:spin .7s cubic-bezier(.3,.7,.3,1)}
 @keyframes spin{to{transform:rotateY(360deg)}}
 
 .grass{position:relative;background:linear-gradient(#bfe3a4,#9fd27f);border:3px solid var(--navy);border-radius:16px;box-shadow:6px 6px 0 var(--shadow);padding:26px 20px 0;overflow:hidden}
+.dex-bar{margin-top:22px}
 .grass p{margin:0 0 20px;font:8.5px/1.9 var(--px);color:#27502a}
 .tufts{display:grid;grid-template-columns:repeat(14,1fr);gap:0}
 .tuft{position:relative;height:58px;border:0;background:none;cursor:pointer;padding:0}
@@ -395,25 +396,14 @@ body,.map,.grass,.arena{transition:background-color .5s}
       <div class="tback" id="tbackp" hidden>
         <h3>TRAINER RECORD</h3>
         <div><small>ADVENTURE STARTED</small><b>August 2024</b></div>
-        <div><small>BADGES</small><b>8 of 8 on this page</b></div>
+        <div><small>TOOLS</small><b>perf, cachegrind, Docker, AWS, GitHub Actions</b></div>
         <div><small>CURRENT QUEST</small><b>ICPC 2026, Chennai Regionals</b></div>
         <div><small>TEAM</small><b>O(1) hope</b></div>
         <div><small>FAVOURITE TYPES</small><b>DP, graphs, number theory, combinatorics</b></div>
-        <div><small>MAIN LANGUAGE</small><b>C++17</b></div>
+        <div><small>LANGUAGES</small><b>C++17, Python, TypeScript, Java, SQL, Swift</b></div>
       </div>
     </div>
   </div>
-
-  <section id="starter">
-    <h2>FIRST, A CHOICE</h2>
-    <p class="h">Choose your starter.</p>
-    <div class="starter">
-      <button type="button" class="pick" data-t="systems" aria-pressed="false"><span class="cap" style="--c:#5b7fa6"></span><span><b>Systems</b><br><span>Order books, a database engine, things measured in nanoseconds.</span></span></button>
-      <button type="button" class="pick" data-t="ai" aria-pressed="false"><span class="cap" style="--c:#b05cc8"></span><span><b>AI agents</b><br><span>Environments agents train in, red-teaming, browser agents.</span></span></button>
-      <button type="button" class="pick" data-t="web" aria-pressed="false"><span class="cap" style="--c:#3aa0f0"></span><span><b>Products</b><br><span>Things you can open and use: trackers, card games, live demos.</span></span></button>
-    </div>
-    <p class="say" id="ssay" aria-live="polite">Pick one and the dex below will show that type first.</p>
-  </section>
 
   <section id="badges">
     <h2>BADGE CASE</h2>
@@ -431,18 +421,13 @@ body,.map,.grass,.arena{transition:background-color .5s}
     <p class="say" id="bsay" aria-live="polite">Tap a badge to hear how it was earned.</p>
   </section>
 
-  <section id="grass">
-    <h2>ROUTE 7</h2>
-    <p class="h">Something is moving in the tall grass.</p>
-    <div class="grass">
-      <p>WALK INTO THE GRASS. EVERY PROJECT YOU CATCH IS REGISTERED IN THE DEX.</p>
-      <div class="tufts" id="tufts"></div>
-    </div>
-  </section>
-
   <section id="dex">
     <h2>THE DEX</h2>
     <p class="h">Everything I have built, catalogued.</p>
+    <div class="grass">
+      <p>SOMETHING IS MOVING IN THE TALL GRASS. WALK IN, AND EVERY PROJECT YOU CATCH IS REGISTERED BELOW.</p>
+      <div class="tufts" id="tufts"></div>
+    </div>
     <div class="dex-bar" id="bar" role="group" aria-label="Filter by type"><span class="count" id="count" aria-live="polite"></span></div>
     <div class="dex">
       <div class="dex-side"><div class="dex-list" id="list" role="tablist" aria-label="Dex entries" aria-orientation="vertical"></div></div>
@@ -506,17 +491,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
     </div>
     <div class="stops" id="stops" role="group" aria-label="Map stops"></div>
     <p class="say" id="msay" aria-live="polite">Pick a stop to send the trainer there.</p>
-  </section>
-
-  <section id="kit">
-    <h2>THE BAG</h2>
-    <p class="h">What I carry.</p>
-    <div class="kit">
-      <div class="box"><h3>LANGUAGES</h3><div class="types" id="langs"></div></div>
-      <div class="box"><h3>SYSTEMS AND TOOLS</h3><div class="types" id="tools"></div></div>
-      <div class="box"><h3>STRONGEST TOPICS</h3><div class="types" id="topics"></div></div>
-      <div class="box"><h3>AWAY FROM THE SCREEN</h3><p>HPAIR Asia Conference 2025 in Tokyo. Volunteer with Roots and Rise in Surat, teaching children at a school for specially-abled students through art. Peer mentor at the NLogN competitive programming club through 2025.</p></div>
-    </div>
   </section>
 
   <section id="hall">
@@ -768,15 +742,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
   $('abtn').addEventListener('click', function(){ if (!st.caught[cur]) encounter(cur, true); });
   show(0);
 
-  /* starter */
-  var ssay = $('ssay'), picks = [].slice.call(document.querySelectorAll('.pick'));
-  picks.forEach(function(p){ p.addEventListener('click', function(){
-    picks.forEach(function(o){ o.setAttribute('aria-pressed', String(o === p)); });
-    sfx('ok'); setFilter(p.dataset.t);
-    var c = 0; for (var i = 0; i < D.length; i++) if (match(i)) c++;
-    type(ssay, 'You chose ' + p.querySelector('b').textContent.toUpperCase() + '! The dex now shows its ' + c + ' entries of that type. Scroll down, or walk into the grass.');
-  }); });
-
   /* tall grass and wild encounters */
   var wild = $('wild'), arena = $('arena'), wline = $('wline'), wsub = $('wsub'), wtypes = $('wtypes'), wcatch = $('wcatch'), wi = 0, busy = false;
   function plain(h){ var d = document.createElement('div'); d.innerHTML = h; var t = d.textContent; var k = t.indexOf('. '); return k > 0 ? t.slice(0, k + 1) : t; }
@@ -875,12 +840,6 @@ body,.map,.grass,.arena{transition:background-color .5s}
     o.disconnect();
     peds.forEach(function(pd, i){ setTimeout(function(){ pd.classList.add('lit'); sfx(i === peds.length - 1 ? 'caught' : 'sel'); }, 250 + i * 380); });
   }, { threshold: 0.35 }).observe($('hof'));
-
-  /* bag */
-  function fill(id, items, color){ $(id).innerHTML = items.map(function(t){ return chip(t, color); }).join(''); }
-  fill('langs', ['C++17','Python','JavaScript','TypeScript','Java','SQL','Swift'], '#5b7fa6');
-  fill('tools', ['Concurrency','perf','cachegrind','Linux','Docker','AWS S3 / ECR','GitHub Actions','Cloudflare Workers'], '#2f9c95');
-  fill('topics', ['DP','Graphs','Number theory','Combinatorics'], '#ef6b3b');
 
   /* dialogue box, with arrow-key menu */
   var say = $('say'), text = 'KUSHAL wants to work with you! What will you do?';
