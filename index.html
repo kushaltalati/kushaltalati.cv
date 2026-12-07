@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://kushaltalati.cv/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0d">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -216,6 +216,81 @@ html:not(.js) .rv{opacity:1;transform:none}
 @keyframes hop{0%,60%,100%{transform:none}75%{transform:translateY(-7px)}88%{transform:translateY(0) scaleY(.92)}}
 @media (max-width:700px){.dex{padding:3px 6px}.dex span{display:none}}
 @media (prefers-reduced-motion:reduce){.dex svg{animation:none}}
+
+/* ---- contest edition ---- */
+.board{position:fixed;left:50%;bottom:14px;transform:translate(-50%,150%);z-index:95;display:flex;align-items:stretch;gap:0;background:var(--ink);color:var(--bone);border:1.5px solid var(--bone);border-radius:12px;overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.board.show{transform:translate(-50%,0)}
+.board a{display:block;text-decoration:none;text-align:center;padding:7px 0 6px;width:68px;border-right:1px solid var(--hair);transition:background .35s,color .35s}
+.board a b{display:block;font:800 17px/1 var(--sans);font-stretch:75%}
+.board a i{display:block;font:500 8.5px/1 var(--mono);font-style:normal;margin-top:4px;opacity:.6;letter-spacing:.06em;text-transform:uppercase}
+.board a.now{background:rgba(236,231,220,.12)}
+.board a.ok{background:#2fbf71;color:var(--ink)}.board a.ok i{opacity:.85}
+.board .tot{display:grid;place-items:center;padding:0 14px;font:800 17px/1 var(--sans);font-stretch:75%;white-space:nowrap}
+.verdict{position:fixed;left:50%;top:50%;z-index:96;transform:translate(-50%,-50%) scale(.8);opacity:0;pointer-events:none;background:#2fbf71;color:var(--ink);border-radius:16px;padding:22px 30px;text-align:center;transition:opacity .35s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+.verdict.show{opacity:1;transform:translate(-50%,-50%)}
+.verdict b{display:block;font:800 clamp(40px,7vw,84px)/.9 var(--sans);font-stretch:75%;text-transform:uppercase}
+.verdict span{display:block;margin-top:10px}
+.balloon{position:fixed;bottom:-90px;animation-fill-mode:both!important;z-index:94;width:34px;height:42px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:rise 5.5s ease-in forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:currentColor;opacity:.5}
+@keyframes rise{to{transform:translate(var(--dx),var(--up,-125vh)) rotate(var(--r))}}
+#thread{position:absolute;left:0;top:0;width:100%;z-index:50;pointer-events:none;overflow:visible}
+#thread path{fill:none;stroke:url(#tg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .35s linear}
+#thread circle{fill:var(--accent);transition:cx .35s linear,cy .35s linear}
+.track{position:relative}
+#tthread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;display:none}
+#tthread path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tthread circle{fill:var(--accent)}
+#tthread .br{stroke-width:1.6}
+.panel svg.art{z-index:1}
+.thint{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}.thint:hover{color:var(--accent)}.thint kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px}
+@media (max-width:700px){.thint kbd{display:none}}
+#gcount{opacity:0;transition:opacity .35s;color:var(--accent)}
+#gcount.show{opacity:1}
+@media (max-width:900px){#gcount{display:none}}
+@media (min-width:901px){.bar{display:none}.panel{gap:14px;padding-bottom:54px}.panel h3{font-size:clamp(34px,min(5.4vw,10.5vh),88px)}.panel .stat{font-size:clamp(28px,min(3.6vw,6.5vh),54px)}.panel svg.art{width:min(32%,290px,34vh)}.more a{padding:min(11px,1.05vh) 0;font-size:clamp(17px,min(2.2vw,3.3vh),30px)}}
+.mail{border-bottom-color:transparent!important}
+.contact{padding-bottom:96px}
+@media (max-width:700px){.nav nav a:first-child{display:none}.dex{margin-left:0!important}.board a{width:50px}.board a i{font-size:7px;letter-spacing:0}.board .tot{padding:0 9px;font-size:15px}}
+/* ---- extras: terminal, critter, sound, night shift, order-book replay ---- */
+.tools{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;gap:6px;transform:translateY(200%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tools.show{transform:none}
+.tools button{font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bone);border:1.5px solid var(--bone);border-radius:99px;padding:9px 12px;cursor:pointer}
+.tools button:hover,.tools button[aria-pressed="true"]{background:var(--bone);color:var(--ink)}
+.tools kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:1px 5px;margin-right:6px}
+.term{position:fixed;inset:0;z-index:300;background:#0b0b0d;color:#ece7dc;font:500 14px/1.6 var(--mono);display:flex;flex-direction:column;padding:0 clamp(14px,4vw,48px) 20px;cursor:auto}
+.term[hidden]{display:none}
+.tbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(236,231,220,.18);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.tbar button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;color:inherit;border:1.5px solid currentColor;border-radius:99px;padding:7px 12px;cursor:pointer}
+.tout{flex:1;overflow:auto;padding:16px 0 8px;white-space:pre-wrap;word-break:break-word}
+.tout .c{color:#ff5b2e}.tout .d{opacity:.6}.tout a{color:#ffd23f}
+.tin{display:flex;gap:10px;align-items:center;border-top:1px solid rgba(236,231,220,.18);padding-top:12px}
+.tin span{color:#ff5b2e;white-space:nowrap}
+.tin input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;caret-color:#ff5b2e}
+.pet{position:fixed;left:0;bottom:0;z-index:93;width:34px;height:34px;display:block;transition:transform .45s linear;will-change:transform}
+.pet svg{display:block;width:100%;height:100%;image-rendering:pixelated;transform-origin:50% 100%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.pet.l svg{transform:scaleX(-1)}
+.pet.walk svg{animation:pwalk .32s steps(2) infinite}
+.pet.l.walk svg{animation-name:pwalkl}
+.pet.sleep svg{transform:scaleY(.82)}.pet.l.sleep svg{transform:scale(-1,.82)}
+.pet i{position:absolute;left:26px;top:-8px;font:800 11px/1 var(--mono);font-style:normal;color:var(--accent);opacity:0}
+.pet.sleep i{animation:zz 2.4s ease-in-out infinite}
+@keyframes pwalk{0%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pwalkl{0%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-5px)}}
+@keyframes zz{0%{opacity:0;transform:none}40%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+.race{margin:34px 0 0;max-width:520px}
+.race p{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.race button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;color:inherit;border:1px solid currentColor;border-radius:99px;padding:5px 10px;cursor:pointer}
+.lane{display:grid;grid-template-columns:176px 1fr 74px;gap:10px;align-items:center;font:500 10.5px/1 var(--mono);letter-spacing:.04em;margin-top:10px}
+.lane .ln{height:18px;background:rgba(236,231,220,.1);overflow:hidden}
+.lane .ln b{display:block;height:100%;width:0;background:var(--bone)}
+.lane.win .ln b{background:var(--accent)}
+.lane.tick .ln b{filter:brightness(1.35)}
+.lane em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
+html.night{--bone:#cbc4b5;--accent:#dc5029}
+html.night body{background:#070708}
+@media (max-width:700px){.tools{right:8px;bottom:74px}.tools kbd{display:none}.pet{width:26px;height:26px}.lane{grid-template-columns:104px 1fr 62px}}
+@media (prefers-reduced-motion:reduce){.pet{display:none}}
+@media (prefers-reduced-motion:reduce){.balloon{display:none}#thread path,#thread circle{transition:none}}
 </style>
 </head>
 <body>
@@ -233,14 +308,14 @@ html:not(.js) .rv{opacity:1;transform:none}
 <main id="main">
   <section class="hero" id="top">
     <canvas id="field" aria-hidden="true"></canvas>
-    <p class="eyebrow mono"><span>Portfolio · 2026</span><span>Bengaluru, India</span></p>
+    <p class="eyebrow mono"><span>Portfolio · 2026</span><a class="thint" href="#terminal" data-term>Terminal edition: press <kbd>/</kbd></a><span>Bengaluru, India</span></p>
     <h1><span class="ln"><span>Kushal</span></span><span class="ln"><span>Talati<em>.</em></span></span></h1>
     <div class="hero-foot">
       <p class="role mono">Currently<b id="role">competitive programmer</b></p>
       <p class="lede">I solve problems against a clock, write C++ where nanoseconds are counted, and build the environments AI agents learn in.</p>
       <div class="btns">
         <a class="btn mono" href="#builds">See the work <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
-        <a class="btn line mono" href="resume.pdf">Résumé</a>
+        <a class="btn line mono" href="/resume.pdf">Résumé</a>
       </div>
     </div>
   </section>
@@ -248,11 +323,11 @@ html:not(.js) .rv{opacity:1;transform:none}
   <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
   <section class="bone" id="about">
-    <h2 class="lab mono"><span>01 — About</span><span>Who is typing</span></h2>
+    <h2 class="lab mono"><span>A — About</span><span>Who is typing</span></h2>
     <div class="about">
       <p class="state" id="state">I'm a third-year computer science student from Surat, now in Bengaluru. I've solved <em>2000+</em> problems against a clock and I'm headed to the <em>ICPC</em> Chennai Regionals. I write C++ where <em>nanoseconds</em> are counted, spent nine months building the worlds <em>AI agents</em> train in, and I fix bugs in open source.</p>
       <div class="side">
-      <figure class="shot rv"><img src="about.jpg" width="900" height="900" loading="lazy" alt="Kushal seen from behind, working on a laptop at an airport gate with aircraft outside the window"><figcaption class="mono">Any desk will do</figcaption></figure>
+      <figure class="shot rv"><img src="/about.jpg" width="900" height="900" loading="lazy" alt="Kushal seen from behind, working on a laptop at an airport gate with aircraft outside the window"><figcaption class="mono">Any desk will do</figcaption></figure>
       <dl class="facts rv">
         <div><dt class="mono">Based in</dt><dd>Bengaluru, India</dd></div>
         <div><dt class="mono">Studying</dt><dd>Computer Science at Scaler School of Technology (to 2028) and BITS Pilani, B.Sc. (Hons.) (to 2027)</dd></div>
@@ -265,7 +340,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   </section>
 
   <section id="work">
-    <h2 class="lab mono"><span>02 — Experience</span><span>Hover a row</span></h2>
+    <h2 class="lab mono"><span>B — Experience</span><span>Hover a row</span></h2>
     <div class="row rv">
       <span class="yr mono">Oct 2026 — Now</span>
       <div><h3>Teaching Assistant</h3><p class="org mono">Advanced Data Structures &amp; Algorithms · Scaler School of Technology</p></div>
@@ -300,8 +375,9 @@ html:not(.js) .rv{opacity:1;transform:none}
 
   <section class="builds" id="builds">
     <div class="pin">
-      <h2 class="lab mono"><span>03 — Selected builds</span><span>Keep scrolling →</span></h2>
+      <h2 class="lab mono"><span>C — Selected builds</span><span id="gcount">0 / 5 read</span><span>Keep scrolling →</span></h2>
       <div class="track" id="track">
+        <svg id="tthread" aria-hidden="true"><path id="ttp"/><circle id="ttc" r="5"/></svg>
 
         <article class="panel intro">
           <span class="tag mono">Six of them</span>
@@ -311,8 +387,12 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">01</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g fill="#ff5b2e"><rect x="150" y="6" width="120" height="14"/><rect x="150" y="26" width="86" height="14"/><rect x="150" y="46" width="48" height="14"/></g><g fill="#ece7dc"><rect x="96" y="90" width="54" height="14"/><rect x="52" y="110" width="98" height="14"/><rect x="14" y="130" width="136" height="14"/></g><path d="M0 75h300" stroke="#ece7dc" stroke-opacity=".3" stroke-dasharray="4 6"/></svg>
           <span class="tag mono">C++17 · perf · cachegrind · Oct 2026</span>
+          <div class="race" id="race"><p class="mono"><span>One add each, slowed a millionfold</span><button type="button" id="rerun">Replay</button></p>
+            <div class="lane" data-ms="204.5"><span>std::map · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="109.0"><span>heap · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane win" data-ms="40.6"><span>flat array · teammate's</span><div class="ln"><b></b></div><em>0 adds</em></div>
+          </div>
           <h3>Low-latency limit order book</h3>
           <div class="body">
             <p>Built with one teammate: three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote the <code>std::map</code> baseline and the heap book (1.9× faster adds), profiled all three, and wrote the analysis</strong> of why my teammate's flat-array design wins 5×.</p>
@@ -322,7 +402,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">02</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#ece7dc" stroke-width="2" fill="none"><path d="M150 30L70 80M150 30l80 50M70 100l-36 30M70 100l36 30M230 100l-36 30M230 100l36 30"/></g><rect x="120" y="10" width="60" height="22" fill="#ff5b2e"/><g fill="#ece7dc"><rect x="44" y="78" width="52" height="22"/><rect x="204" y="78" width="52" height="22"/><rect x="14" y="128" width="40" height="16"/><rect x="86" y="128" width="40" height="16"/><rect x="174" y="128" width="40" height="16"/><rect x="246" y="128" width="40" height="16"/></g></svg>
+          <svg class="art" data-t="tree" viewBox="0 0 300 150" aria-hidden="true"><rect x="120" y="10" width="60" height="22" fill="#ff5b2e"/><g fill="#ece7dc"><rect x="44" y="78" width="52" height="22"/><rect x="204" y="78" width="52" height="22"/><rect x="14" y="128" width="40" height="16"/><rect x="86" y="128" width="40" height="16"/><rect x="174" y="128" width="40" height="16"/><rect x="246" y="128" width="40" height="16"/></g></svg>
           <span class="tag mono">C++17 · standard library only · Jun 2026</span>
           <h3>MiniDB, a database engine from scratch</h3>
           <div class="body">
@@ -333,7 +413,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">03</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><rect x="0" y="14" width="300" height="26" fill="#ff5b2e" fill-opacity=".22"/><rect x="0" y="48" width="300" height="26" fill="#ece7dc" fill-opacity=".14"/><g fill="#ff5b2e"><rect x="10" y="24" width="10" height="4"/><rect x="34" y="23" width="150" height="6"/></g><g fill="#ece7dc"><rect x="10" y="58" width="10" height="4"/><rect x="13" y="55" width="4" height="10"/><rect x="34" y="57" width="210" height="6"/><rect x="34" y="96" width="170" height="6" fill-opacity=".4"/><rect x="34" y="126" width="90" height="6" fill-opacity=".4"/></g></svg>
+          <svg class="art" data-t="diff" viewBox="0 0 300 150" aria-hidden="true"><rect x="0" y="14" width="300" height="26" fill="#ff5b2e" fill-opacity=".22"/><rect x="0" y="48" width="300" height="26" fill="#ece7dc" fill-opacity=".14"/><g fill="#ff5b2e"><rect x="10" y="24" width="10" height="4"/><rect x="34" y="23" width="150" height="6"/></g><g fill="#ece7dc"><rect x="10" y="58" width="10" height="4"/><rect x="13" y="55" width="4" height="10"/><rect x="34" y="57" width="210" height="6"/><rect x="34" y="96" width="170" height="6" fill-opacity=".4"/><rect x="34" y="126" width="90" height="6" fill-opacity=".4"/></g></svg>
           <span class="tag mono">Python · open source · Oct 2026</span>
           <h3>Contributor to Microsoft's PyRIT</h3>
           <div class="body">
@@ -344,7 +424,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">04</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true" id="heat"></svg>
+          <svg class="art" data-t="grid" viewBox="0 0 300 150" aria-hidden="true" id="heat"></svg>
           <span class="tag mono">JavaScript · Cloudflare Workers · SwiftUI · Sep 2026</span>
           <h3>CP Forge + SeeP</h3>
           <div class="body">
@@ -355,7 +435,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">05</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#0b0b0d" stroke-width="2"><rect x="60" y="22" width="78" height="110" rx="8" fill="#ece7dc" transform="rotate(-14 99 77)"/><rect x="112" y="16" width="78" height="110" rx="8" fill="#ece7dc"/><rect x="164" y="22" width="78" height="110" rx="8" fill="#ff5b2e" transform="rotate(14 203 77)"/></g><text x="151" y="86" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="46" fill="#0b0b0d">A</text></svg>
+          <svg class="art" data-t="cards" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#0b0b0d" stroke-width="2"><rect x="60" y="22" width="78" height="110" rx="8" fill="#ece7dc" transform="rotate(-14 99 77)"/><rect x="112" y="16" width="78" height="110" rx="8" fill="#ece7dc"/><rect x="164" y="22" width="78" height="110" rx="8" fill="#ff5b2e" transform="rotate(14 203 77)"/></g><text x="151" y="86" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="46" fill="#0b0b0d">A</text></svg>
           <span class="tag mono">TypeScript · React · work in progress</span>
           <h3>Cardia, 23 card games at one table</h3>
           <div class="body">
@@ -366,7 +446,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 
         <article class="panel">
           <span class="no">06</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><rect x="96" y="6" width="108" height="140" fill="#ece7dc"/><g fill="#0b0b0d"><rect x="110" y="20" width="56" height="8"/><rect x="110" y="40" width="80" height="3"/><rect x="110" y="50" width="80" height="3"/><rect x="110" y="60" width="62" height="3"/><rect x="110" y="80" width="80" height="3"/><rect x="110" y="90" width="72" height="3"/><rect x="110" y="110" width="80" height="3"/><rect x="110" y="120" width="50" height="3"/></g><rect x="110" y="71" width="34" height="4" fill="#ff5b2e"/><rect x="110" y="101" width="34" height="4" fill="#ff5b2e"/></svg>
+          <svg class="art" data-t="doc" viewBox="0 0 300 150" aria-hidden="true"><rect x="96" y="6" width="108" height="140" fill="#ece7dc"/><g fill="#0b0b0d"><rect x="110" y="20" width="56" height="8"/><rect x="110" y="40" width="80" height="3"/><rect x="110" y="50" width="80" height="3"/><rect x="110" y="60" width="62" height="3"/><rect x="110" y="80" width="80" height="3"/><rect x="110" y="90" width="72" height="3"/><rect x="110" y="110" width="80" height="3"/><rect x="110" y="120" width="50" height="3"/></g><rect x="110" y="71" width="34" height="4" fill="#ff5b2e"/><rect x="110" y="101" width="34" height="4" fill="#ff5b2e"/></svg>
           <span class="tag mono">Python · Node · Claude Code skill · Oct 2026</span>
           <h3>resumancer</h3>
           <div class="body">
@@ -385,6 +465,7 @@ html:not(.js) .rv{opacity:1;transform:none}
             <a href="https://poker-frontend-tau.vercel.app">poker <span>multiplayer hold'em · live</span></a>
             <a href="https://build-verse-saarthi.vercel.app/">Saarthi <span>disaster relief · hackathon</span></a>
             <a href="/pokemon/">KushalDex <span>catch my projects, one by one</span></a>
+            <a href="#terminal" data-term>Terminal edition <span>this site as a shell · press /</span></a>
           </div>
           <div class="body"><p>Everything else lives on GitHub.</p><div><a class="go mono" href="https://github.com/kushaltalati">github.com/kushaltalati ↗</a></div></div>
         </article>
@@ -395,7 +476,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   </section>
 
   <section class="acc" id="numbers">
-    <h2 class="lab mono"><span>04 — In numbers</span><span>All measured or counted</span></h2>
+    <h2 class="lab mono"><span>D — In numbers</span><span>All measured or counted</span></h2>
     <div class="nums">
       <div class="num rv"><b data-n="2000" data-s="+">2000+</b><p>problems solved across Codeforces, CodeChef and LeetCode</p></div>
       <div class="num rv"><b data-n="84" data-s=" ns">84 ns</b><p>p99 order add in the book I built with a teammate</p></div>
@@ -407,7 +488,7 @@ html:not(.js) .rv{opacity:1;transform:none}
   </section>
 
   <section class="contact" id="contact">
-    <h2 class="lab mono"><span>05 — Contact</span><span>Bengaluru · IST</span></h2>
+    <h2 class="lab mono"><span>E — Contact</span><span>Bengaluru · IST</span></h2>
     <div>
       <p class="huge rv">Let's build <em>something.</em></p>
       <a class="mail rv" href="mailto:kushal.bt21@gmail.com">kushal.bt21@gmail.com</a>
@@ -418,8 +499,9 @@ html:not(.js) .rv{opacity:1;transform:none}
         <a href="https://github.com/kushaltalati">GitHub</a>
         <a href="https://www.linkedin.com/in/kushaltalati/">LinkedIn</a>
         <a href="https://codeforces.com/profile/kushaltalati_07">Codeforces</a>
-        <a href="resume.pdf">Résumé</a>
+        <a href="/resume.pdf">Résumé</a>
         <a href="/pokemon/">KushalDex</a>
+        <a href="#terminal" data-term>Terminal</a>
       </nav>
     </div>
   </section>
@@ -558,5 +640,324 @@ html:not(.js) .rv{opacity:1;transform:none}
 })();
 </script>
 <script>if(location.hostname==='kushaltalati.cv')try{fetch('https://kt-views.kushal-bt21.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(function(){})}catch(e){}</script>
+<svg id="thread" aria-hidden="true"><defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5b2e"/></linearGradient></defs><path id="tp"/><path id="tp2"/><circle id="tc" r="5"/></svg>
+<div class="board" id="board" aria-label="Sections read">
+  <a href="#about" data-s="about"><b>A</b><i>About</i></a><a href="#work" data-s="work"><b>B</b><i>Work</i></a><a href="#builds" data-s="builds"><b>C</b><i>Builds</i></a><a href="#numbers" data-s="numbers"><b>D</b><i>Numbers</i></a><a href="#contact" data-s="contact"><b>E</b><i>Contact</i></a><span class="tot" id="tot">0 / 5</span>
+</div>
+<div class="tools mono" id="tools"><button type="button" id="tbtn" aria-label="Open the terminal"><kbd>/</kbd>Terminal</button><button type="button" id="sbtn" aria-pressed="false">Sound off</button></div>
+<div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+  <div class="tbar"><span>kushal@cv : ~</span><button type="button" id="tx">Esc · close</button></div>
+  <div class="tout" id="tout" aria-live="polite"></div>
+  <label class="tin"><span>~ $</span><input id="tcmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"></label>
+</div>
+<div class="verdict" id="verdict" role="status"><b>Accepted</b><span class="mono" id="vtxt"></span></div>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(id){ return document.getElementById(id); };
+  var board = $('board'), cells = [].slice.call(board.querySelectorAll('a')), solved = {}, nsolved = 0;
+  /* balloons are fixed to the screen: once released they rise on their own, whatever the scroll does */
+  var COL = ['#ff5b2e', '#ffd23f', '#2fbf71', '#5aa9ff', '#ece7dc'];
+  function balloon(i, x, y, delay){
+    if (reduce) return;
+    var b = document.createElement('i'); b.className = 'balloon';
+    b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.bottom = 'auto';
+    b.style.background = b.style.color = COL[i % COL.length];
+    b.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); b.style.setProperty('--r', (Math.random() * 30 - 15) + 'deg');
+    b.style.setProperty('--up', -(y + 160) + 'px'); b.style.animationDelay = (delay || 0) + 'ms';
+    document.body.appendChild(b); setTimeout(function(){ b.remove(); }, 7000 + (delay || 0));
+  }
+  function solve(cell, i, edgeY){
+    var id = cell.dataset.s; if (solved[id]) return; solved[id] = 1; nsolved++;
+    cell.classList.add('ok'); tone(NOTES[i], 2.4, 'triangle', 0.09);
+    $('tot').textContent = nsolved + ' / 5'; $('gcount').textContent = nsolved + ' / 5 read';
+    /* released at the line where the section ends */
+    var y = Math.min(innerHeight - 30, edgeY - 21);
+    balloon(i, innerWidth * (0.18 + Math.random() * 0.14), y, 0);
+    balloon(i, innerWidth * (0.44 + Math.random() * 0.12), y, 160);
+    balloon(i, innerWidth * (0.70 + Math.random() * 0.14), y, 320);
+    if (nsolved === 5) {
+      $('vtxt').textContent = '5 / 5 sections read · thanks for scrolling';
+      var v = $('verdict'); v.classList.add('show'); setTimeout(function(){ v.classList.remove('show'); }, 3600);
+      setTimeout(function(){ NOTES.forEach(function(f){ tone(f, 4, 'triangle', 0.06); }); }, 900);
+      for (var k = 0; k < 14; k++) balloon(k, Math.random() * (innerWidth - 40), innerHeight + 10, 300 + k * 140);
+    }
+  }
+
+  /* the thread: one line from the dot after the name to the email.
+     On wide screens it turns and runs sideways with the builds gallery. */
+  var svg = $('thread'), pre = $('tp'), post = $('tp2'), tip = $('tc'), grad = $('tg');
+  var tsvg = $('tthread'), tpath = $('ttp'), ttip = $('ttc'), track = $('track'), builds = $('builds');
+  var wide = matchMedia('(min-width:901px)'), branches = [], L1 = 0, L2 = 0, LT = 0, labelH = 0, H = 0, g = 10, trackW = 0, yPost = 0;
+  /* each drawing has a skeleton the line draws, in the drawing's own 300 x 150 space */
+  var TR = {
+    tree: [34,130, 70,100, 106,130, 70,100, 70,80, 150,30, 230,80, 230,100, 194,130, 230,100, 266,130],
+    diff: [0,14, 300,14, 300,40, 0,40, 0,74, 300,74, 300,48, 0,48],
+    grid: [-5,-3, 305,-3, 305,153, -5,153, -5,-3],
+    cards: [43,30, 116,11, 186,11, 259,30, 231,145, 172,131, 130,131, 71,145, 43,30],
+    doc: [91,151, 91,1, 209,1, 209,151, 91,151]
+  };
+  function clearBranches(){ branches.forEach(function(b){ b.e.remove(); b.art.style.opacity = ''; }); branches = []; }
+  function oy(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function build(){
+    var de = document.documentElement, W = de.clientWidth; H = de.scrollHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.style.height = H + 'px';
+    var hero = $('top'), pad = parseFloat(getComputedStyle(hero).paddingLeft), sy = scrollY; g = Math.max(7, pad * 0.42);
+    var em = document.querySelector('h1 em').getBoundingClientRect(), dx = em.left + em.width * 0.5, dy = em.bottom + sy - em.height * 0.16;
+    var yA = $('about').offsetTop + Math.min(44, pad), R = Math.min(26, g * 2), xr = W - g;
+    var d = 'M' + dx + ',' + (dy + 6) + ' C' + dx + ',' + (dy + 70) + ' ' + xr + ',' + (dy + 10) + ' ' + xr + ',' + (dy + 110);
+    d += ' L' + xr + ',' + (yA - R) + ' Q' + xr + ',' + yA + ' ' + (xr - R) + ',' + yA + ' L' + (g + R) + ',' + yA + ' Q' + g + ',' + yA + ' ' + g + ',' + (yA + R);
+    [].forEach.call(document.querySelectorAll('#work .row'), function(row){ var y = oy(row) + 30; d += ' L' + g + ',' + y + ' l' + (pad * 0.34) + ',0 l0,9 l-' + (pad * 0.34) + ',0'; });
+    var me = document.querySelector('.mail'), m = me.getBoundingClientRect(), my = oy(me) + me.offsetHeight - 3;
+    var tail = ' L' + g + ',' + (my - R) + ' Q' + g + ',' + my + ' ' + (g + R) + ',' + my + ' L' + m.right + ',' + my;
+    if (wide.matches) {
+      /* 1: down to the top of the gallery */
+      var tTop = oy(builds) + track.offsetTop; d += ' L' + g + ',' + tTop;
+      /* 2: inside the gallery, down the first panel's edge then sideways along the bottom */
+      var th = track.offsetHeight, yl = 1; trackW = track.scrollWidth; labelH = track.offsetTop;
+      tsvg.style.display = 'block'; tsvg.setAttribute('viewBox', '0 0 ' + trackW + ' ' + th); tsvg.style.width = trackW + 'px'; tsvg.style.height = th + 'px';
+      var td = 'M' + g + ',' + yl;
+      [].forEach.call(track.querySelectorAll('.panel'), function(pn, k){ if (!k) return; var x = pn.offsetLeft; td += ' L' + (x - 7) + ',' + yl + ' l0,11 l14,0 l0,-11'; });
+      td += ' L' + (trackW - g) + ',' + yl;
+      tpath.setAttribute('d', td); LT = tpath.getTotalLength(); tpath.style.strokeDasharray = LT;
+      /* branches: at a panel's border the line drops down and draws that panel's picture */
+      clearBranches(); var tr0 = track.getBoundingClientRect();
+      [].forEach.call(track.querySelectorAll('.panel'), function(pn){
+        var art = pn.querySelector('svg.art'), pts = art && TR[art.dataset.t]; if (!pts) return;
+        var ar = art.getBoundingClientRect(), sc = ar.width / 300, ax = ar.left - tr0.left, ay = ar.top - tr0.top, x0 = pn.offsetLeft;
+        var bd = 'M' + x0 + ',' + yl + ' L' + x0 + ',' + (ay + pts[1] * sc);
+        for (var i = 0; i < pts.length; i += 2) bd += ' L' + (ax + pts[i] * sc) + ',' + (ay + pts[i + 1] * sc);
+        var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('class', 'br'); e.setAttribute('d', bd); tsvg.insertBefore(e, tpath);
+        var len = e.getTotalLength(); e.style.strokeDasharray = len; e.style.strokeDashoffset = len;
+        branches.push({ e: e, len: len, x0: x0, span: (ax - x0) + ar.width * 1.5, art: art });
+      });
+      /* 3: out of the gallery on the right, across, then down to the email */
+      var bB = builds.offsetTop + builds.offsetHeight, yC = $('contact').offsetTop + Math.min(44, pad); yPost = bB - th + yl;
+      var d2 = 'M' + xr + ',' + yPost + ' L' + xr + ',' + (yC - R) + ' Q' + xr + ',' + yC + ' ' + (xr - R) + ',' + yC + ' L' + (g + R) + ',' + yC + ' Q' + g + ',' + yC + ' ' + g + ',' + (yC + R) + tail;
+      post.setAttribute('d', d2); L2 = post.getTotalLength(); post.style.strokeDasharray = L2; post.style.display = '';
+    } else {
+      d += tail; clearBranches(); tsvg.style.display = 'none'; post.style.display = 'none'; L2 = 0; LT = 0;
+    }
+    pre.setAttribute('d', d); L1 = pre.getTotalLength(); pre.style.strokeDasharray = L1;
+    var n = $('numbers'), a = n.offsetTop / H, b = (n.offsetTop + n.offsetHeight) / H;
+    grad.setAttribute('y2', H);
+    grad.innerHTML = '<stop offset="0" stop-color="#ff5b2e"/><stop offset="' + a + '" stop-color="#ff5b2e"/><stop offset="' + a + '" stop-color="#0b0b0d"/><stop offset="' + b + '" stop-color="#0b0b0d"/><stop offset="' + b + '" stop-color="#ff5b2e"/><stop offset="1" stop-color="#ff5b2e"/>';
+  }
+  function lenAt(p, total, v, axis){ var lo = 0, hi = total; for (var i = 0; i < 16; i++) { var mid = (lo + hi) / 2; if (p.getPointAtLength(mid)[axis] < v) lo = mid; else hi = mid; } return lo; }
+  function update(){
+    var vh = innerHeight, atEnd = scrollY + vh >= H - 6, lead = vh * 0.6, target = scrollY + lead, active = 'pre';
+    var br = builds.getBoundingClientRect();
+    if (L2 && br.top < lead) {
+      /* coming into the gallery, slide the tip up so it meets the top edge exactly as the gallery pins */
+      var u = Math.max(0, br.top / lead); target = scrollY + labelH + (lead - labelH) * u;
+    }
+    var a = reduce ? L1 : (scrollY < 4 ? 0 : (atEnd && !L2 ? L1 : lenAt(pre, L1, target, 'y')));
+    pre.style.strokeDashoffset = L1 - a;
+    if (L2) {
+      var dist = Math.max(1, trackW - innerWidth), p = Math.max(0, Math.min(1, -br.top / dist));
+      /* the tip runs ahead of the scroll so a panel is drawn while it is still in the middle of the screen */
+      var X = g + p * dist + (innerWidth - 2 * g) * Math.pow(p, 0.35);
+      var t = reduce || p >= 1 ? LT : (p > 0 ? lenAt(tpath, LT, X, 'x') : 0);
+      branches.forEach(function(b){
+        var q = reduce || p >= 1 ? 1 : Math.max(0, Math.min(1, (X - b.x0) / b.span));
+        b.e.style.strokeDashoffset = b.len * (1 - q); b.art.style.opacity = Math.max(0, Math.min(1, (q - 0.45) / 0.45));
+      });
+      tpath.style.strokeDashoffset = LT - t;
+      var tp = tpath.getPointAtLength(t); ttip.setAttribute('cx', tp.x); ttip.setAttribute('cy', tp.y);
+      /* leaving the gallery, let the tip drift back down to its usual height */
+      var topNow = br.bottom - track.offsetHeight, v = Math.max(0, Math.min(1, (vh - br.bottom) / lead));
+      var b = reduce || atEnd ? L2 : (p < 1 ? 0 : lenAt(post, L2, scrollY + topNow + (lead - topNow) * v + 1, 'y'));
+      post.style.strokeDashoffset = L2 - b;
+      if (p >= 1 && b >= 0 && br.bottom < vh) { active = 'post'; a = b; } else if (p > 0) active = 'track';
+      ttip.style.opacity = active === 'track' ? 1 : 0;
+    }
+    var path = active === 'post' ? post : pre, pt = path.getPointAtLength(a);
+    tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y); tip.style.opacity = active !== 'track' && (a > 0 || active === 'post') ? 1 : 0;
+    var n = $('numbers'); tip.style.fill = pt.y >= n.offsetTop && pt.y <= n.offsetTop + n.offsetHeight ? '#0b0b0d' : '#ff5b2e';
+
+    /* inside the gallery the scoreboard steps aside and the count moves up into the header row */
+    var inG = !!L2 && br.top < vh * 0.35 && br.bottom > vh * 0.65, on = scrollY > vh * 0.45 && !inG;
+    board.classList.toggle('show', on); $('tools').classList.toggle('show', on); $('gcount').classList.toggle('show', inG); petMove();
+    cells.forEach(function(c, i){
+      var r = $(c.dataset.s).getBoundingClientRect(), last = c.dataset.s === 'contact';
+      /* a section is done the moment its end line comes into view */
+      if (last ? atEnd : r.bottom <= vh - 8) solve(c, i, last ? vh : r.bottom);
+      c.classList.toggle('now', !solved[c.dataset.s] && r.top < vh * 0.6 && r.bottom > vh * 0.6);
+    });
+  }
+
+  /* sound: off until asked for. Hovers click, each section lands a note, the five make one chord. */
+  var AC = null, soundOn = false, NOTES = [110, 164.81, 220, 277.18, 329.63], lastH = null;
+  function tone(f, dur, type, vol){
+    if (!soundOn || !AC) return;
+    var t = AC.currentTime, o = AC.createOscillator(), gn = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(vol, t + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function setSound(on){
+    if (on && !AC) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return 'no audio here'; AC = new C(); }
+    soundOn = on; if (on) AC.resume();
+    $('sbtn').textContent = on ? 'Sound on' : 'Sound off'; $('sbtn').setAttribute('aria-pressed', on);
+    if (on) tone(NOTES[2], 0.5, 'triangle', 0.08);
+    return 'sound ' + (on ? 'on' : 'off');
+  }
+  $('sbtn').addEventListener('click', function(){ setSound(!soundOn); });
+  document.addEventListener('mouseover', function(e){
+    var a = e.target.closest ? e.target.closest('a,button') : null;
+    if (a && a !== lastH) tone(1300 + Math.random() * 400, 0.045, 'square', 0.02);
+    lastH = a;
+  });
+
+  /* night shift: after midnight in India the page dims */
+  var istH = +new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }) % 24;
+  if (istH < 5 || /[?&]night/.test(location.search)) {
+    document.documentElement.classList.add('night');
+    var pill = document.querySelector('.pill'); if (pill) pill.lastChild.textContent = 'Probably upsolving';
+  }
+
+  /* the critter walks the bottom edge with the scroll and dozes off when you stop */
+  var pet = null, petX = -1, petT = 0;
+  if (!reduce) {
+    pet = document.createElement('a'); pet.className = 'pet'; pet.href = '/pokemon/'; pet.title = 'Open the KushalDex';
+    pet.setAttribute('aria-hidden', 'true'); pet.tabIndex = -1;
+    pet.innerHTML = '<svg viewBox="0 0 12 12">' + $('mon').innerHTML + '</svg><i>z</i>';
+    document.body.appendChild(pet);
+  }
+  function petMove(){
+    if (!pet) return;
+    var room = board.getBoundingClientRect().left - 54, x = 10 + (room > 90 ? room - 10 : innerWidth - 54) * Math.max(0, Math.min(1, scrollY / Math.max(1, H - innerHeight)));
+    if (petX >= 0 && Math.abs(x - petX) > 0.5) {
+      pet.classList.toggle('l', x < petX); pet.classList.add('walk'); pet.classList.remove('sleep');
+      clearTimeout(petT); petT = setTimeout(function(){ pet.classList.remove('walk'); petT = setTimeout(function(){ pet.classList.add('sleep'); }, 3500); }, 480);
+    }
+    petX = x; pet.style.transform = 'translateX(' + x + 'px)';
+  }
+
+  /* order book: one add per design, a million times slower than the real thing */
+  var race = $('race'), raceRAF = 0, raceRan = false;
+  function runRace(){
+    cancelAnimationFrame(raceRAF);
+    var lanes = [].slice.call(race.querySelectorAll('.lane')), DUR = 4000, top = DUR / 40.6, t0 = performance.now(), last = [];
+    (function frame(now){
+      var el = Math.min(DUR, now - t0);
+      lanes.forEach(function(l, i){
+        var n = Math.floor(el / +l.dataset.ms);
+        if (n !== last[i]) { last[i] = n; l.querySelector('b').style.width = (n / top * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; l.classList.toggle('tick'); if (i === 2 && n % 4 === 0) tone(880, 0.02, 'square', 0.012); }
+      });
+      if (el < DUR) raceRAF = requestAnimationFrame(frame);
+    })(t0);
+  }
+  if (race) {
+    $('rerun').addEventListener('click', runRace);
+    if (reduce) [].forEach.call(race.querySelectorAll('.lane'), function(l){ var n = Math.floor(4000 / +l.dataset.ms); l.querySelector('b').style.width = (n / (4000 / 40.6) * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; });
+    else if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !raceRan) { raceRan = true; runRace(); } }); }, { threshold: 0.9 }).observe(race);
+  }
+
+  /* terminal: press / anywhere */
+  var term = $('term'), tout = $('tout'), tcmd = $('tcmd'), hist = [], hi = 0, lastFocus = null;
+  var SLUGS = ['orderbook', 'minidb', 'pyrit', 'cpforge', 'cardia', 'resumancer'], B = {};
+  [].slice.call(document.querySelectorAll('#track .panel')).filter(function(pn){ return pn.querySelector('.no') && pn.querySelector('h3'); }).forEach(function(pn, i){
+    if (!SLUGS[i]) return; var q = function(sel){ var e = pn.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }, go = pn.querySelector('a.go');
+    B[SLUGS[i]] = { title: q('h3'), tag: q('.tag'), body: q('.body p'), stat: q('.stat'), href: go ? go.href : '' };
+  });
+  var LINKS = { resume: '/resume.pdf', dex: '/pokemon/', classic: '/classic/' }, SECS = ['top', 'about', 'work', 'builds', 'numbers', 'contact'], game = null;
+  function txt(e){ return e.textContent.replace(/\s+/g, ' ').trim(); }
+  [].forEach.call(document.querySelectorAll('.foot a'), function(a){ var k = a.textContent.replace(/[^a-z]/gi, '').toLowerCase(); if (k && a.href && k !== 'rsum' && k !== 'kushaldex' && !a.hasAttribute('data-term')) LINKS[k] = a.href; });
+  Object.keys(B).forEach(function(k){ if (B[k].href) LINKS[k] = B[k].href; });
+  var mailEl = document.querySelector('.mail'), MAIL = mailEl ? mailEl.getAttribute('href') : '';
+  function out(text, cls, href){ var d = document.createElement('div'); if (cls) d.className = cls; if (href) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; d.appendChild(a); } else d.textContent = text; tout.appendChild(d); tout.scrollTop = tout.scrollHeight; }
+  var CMD = {
+    help: function(){ out('ls [builds|work|rest]  list what is here\ncat <name>             read it: about, work, contact, numbers, or any build\nopen <name>            open a build, resume, dex, classic, github, linkedin, codeforces\ncd <section>           jump to about, work, builds, numbers, contact\nneofetch · tree        the short version of me, and of this site\nrace                   replay the order-book benchmark, a million times slower\nguess                  binary-search a number against me\nmail kushal            write to me\ntheme night|day        dim the page, or not\nsound on|off           key clicks and a chord\ndate · history · echo · clear · exit\n\ntab completes, up arrow recalls. share this shell: kushaltalati.cv/#terminal'); },
+    neofetch: function(){
+      var pill = document.querySelector('.pill'), L = ['kushal@cv', '---------', 'role     competitive programmer, systems-minded engineer', 'base     Bengaluru, from Surat', 'status   ' + (pill ? txt(pill).toLowerCase() : ''), 'builds   ' + Object.keys(B).length + ' selected, more on github', 'solved   2000+ problems', 'next     ICPC Chennai Regionals', 'shell    kushaltalati.cv/#terminal'];
+      var A = ['█  █ █████', '█ █    █  ', '██     █  ', '█ █    █  ', '█  █   █  ', '', '', '', ''];
+      L.forEach(function(l, i){ var d = document.createElement('div'), a = document.createElement('span'); a.className = 'c'; a.textContent = (A[i] + '              ').slice(0, 14); d.appendChild(a); d.appendChild(document.createTextNode(l)); tout.appendChild(d); }); tout.scrollTop = tout.scrollHeight;
+    },
+    tree: function(){ var k = Object.keys(B), R = [].map.call(document.querySelectorAll('#work .row h3'), txt); out('.\n├── about\n├── work/\n' + R.map(function(r, i){ return '│   ' + (i === R.length - 1 ? '└── ' : '├── ') + r.toLowerCase(); }).join('\n') + '\n├── builds/\n' + k.map(function(b, i){ return '│   ' + (i === k.length - 1 ? '└── ' : '├── ') + b; }).join('\n') + '\n├── numbers\n├── contact\n└── resume.pdf'); },
+    cd: function(a){ a = a.replace(/\/$/, '') || 'top'; if (a === '~' || a === '..') a = 'top'; if (SECS.indexOf(a) < 0) return out('cd: ' + a + ': no such section. try: ' + SECS.join(', '), 'd'); closeTerm(); $(a).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
+    race: function(){
+      var D = [['std::map   ', 204.5], ['heap       ', 109.0], ['flat array ', 40.6]], rows, t0 = performance.now(), DUR = reduce ? 0 : 3000;
+      out('one add each, slowed a millionfold. std::map and heap are mine, the flat array is my teammate\'s.', 'd');
+      rows = D.map(function(){ var d = document.createElement('div'); tout.appendChild(d); return d; });
+      (function f(now){ var el = Math.min(3000, DUR ? now - t0 : 3000); D.forEach(function(x, i){ var n = Math.floor(el / x[1]); rows[i].textContent = x[0] + ('█'.repeat(Math.round(n / 2)) + ' ' + n + ' adds'); if (i === 2) rows[i].className = 'c'; }); tout.scrollTop = tout.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0);
+    },
+    guess: function(){ game = { n: 1 + Math.floor(Math.random() * 100), k: 0 }; out('I picked a number from 1 to 100. Binary search finds it in 7 tries or fewer. Type a number, or q to quit.', 'c'); },
+    theme: function(a){ var n = a ? a === 'night' : !document.documentElement.classList.contains('night'); document.documentElement.classList.toggle('night', n); out('theme ' + (n ? 'night' : 'day'), 'd'); },
+    date: function(){ out(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST' + (istH < 5 ? ' · probably upsolving' : '')); },
+    history: function(){ hist.forEach(function(h, i){ out((i + 1) + '  ' + h); }); },
+    echo: function(a, all){ out(all.replace(/^\s*echo\s?/i, '')); },
+    man: function(){ CMD.help(); },
+    vim: function(){ out('you would never get out. try: cat about', 'd'); },
+    rm: function(){ out('nice try. everything here is read-only.', 'c'); },
+    ping: function(){ out('pong. for a real reply: mail kushal'); },
+    classic: function(){ CMD.open('classic'); },
+    ls: function(a){
+      if (a === 'builds') out(Object.keys(B).join('   '));
+      else if (a === 'rest') [].forEach.call(document.querySelectorAll('.more a:not([data-term])'), function(r){ out(txt(r), '', r.href); });
+      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var h = r.querySelector('h3, b, strong'); out((h ? h.textContent : r.textContent).replace(/\s+/g, ' ').trim()); });
+      else if (a) out('ls: ' + a + ': no such directory', 'd');
+      else out('about   work/   builds/   rest/   numbers   contact   resume.pdf');
+    },
+    cat: function(a){
+      if (!a) return out('cat what? try: cat about', 'd');
+      if (a === 'about') out($('state').textContent.replace(/\s+/g, ' ').trim());
+      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var t = function(sel){ var e = r.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }; out(t('h3').toUpperCase() + '  ' + t('.yr'), 'c'); if (t('.org')) out(t('.org'), 'd'); [].forEach.call(r.querySelectorAll('li'), function(li){ out('  · ' + li.textContent.replace(/\s+/g, ' ').trim()); }); });
+      else if (a === 'numbers') [].forEach.call(document.querySelectorAll('#numbers .num'), function(n){ out((txt(n.querySelector('b')) + '          ').slice(0, 10) + txt(n.querySelector('p'))); });
+      else if (a === 'contact') { out(MAIL.replace('mailto:', '')); Object.keys(LINKS).filter(function(k){ return !B[k]; }).forEach(function(k){ out(k, '', LINKS[k]); }); }
+      else if (B[a]) { var b = B[a]; out(b.title.toUpperCase(), 'c'); out(b.tag, 'd'); out(b.body); if (b.stat) out(b.stat, 'c'); if (b.href) out(b.href, '', b.href); }
+      else if (a === 'resume.pdf' || a === 'resume') out('binary file. try: open resume', 'd');
+      else out('cat: ' + a + ': no such file', 'd');
+    },
+    open: function(a){ a = (a || '').replace('.pdf', ''); if (LINKS[a]) { out('opening ' + a + ' …', 'd'); window.open(LINKS[a], '_blank', 'noopener'); } else out('open: ' + (a || '?') + ': not found. try: ' + Object.keys(LINKS).join(', '), 'd'); },
+    mail: function(){ if (MAIL) { out('opening your mail app …', 'd'); location.href = MAIL; } },
+    sound: function(a){ out(setSound(a !== 'off'), 'd'); },
+    whoami: function(){ out('a visitor. the better question is: cat about'); },
+    pwd: function(){ out('/home/kushal/cv'); },
+    sudo: function(a, all){ out(/hire/.test(all) ? 'permission granted. next step: mail kushal' : 'nice try.', 'c'); },
+    clear: function(){ tout.textContent = ''; },
+    exit: function(){ closeTerm(); }
+  };
+  function argsFor(c){ return c === 'ls' ? ['builds', 'work', 'rest'] : c === 'cd' ? SECS : c === 'theme' ? ['night', 'day'] : c === 'cat' ? ['about', 'work', 'contact', 'numbers'].concat(Object.keys(B)) : c === 'open' ? Object.keys(LINKS) : c === 'sound' ? ['on', 'off'] : c === 'mail' ? ['kushal'] : []; }
+  function run(line){
+    out('~ $ ' + line, 'c');
+    if (game) { var v = line.trim(); if (/^q/i.test(v)) { game = null; return out('ok, back to the shell.', 'd'); } var n = parseInt(v, 10); if (isNaN(n)) return out('a number from 1 to 100, or q', 'd'); game.k++; if (n === game.n) { out('accepted in ' + game.k + (game.k === 1 ? ' try' : ' tries') + (game.k <= 7 ? '. that is O(log n).' : '. binary search would have done it in 7.'), 'c'); game = null; } else out(n < game.n ? 'higher' : 'lower'); return; }
+    var parts = line.trim().split(/\s+/).filter(function(x, i){ return !i || x.charAt(0) !== '-'; }), c = parts[0].toLowerCase();
+    if (!c) return; hist.push(line); hi = hist.length;
+    if (CMD[c]) CMD[c]((parts[1] || '').toLowerCase().replace(/^builds\/|^work\//, ''), line); else out(c + ': command not found. try: help', 'd');
+  }
+  function openTerm(){
+    if (!term.hidden) return; lastFocus = document.activeElement; term.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (!tout.childNodes.length) { out('kushaltalati.cv, the terminal edition.', 'c'); out('type help, or try: neofetch, ls builds, race', 'd'); }
+    tcmd.value = ''; setTimeout(function(){ tcmd.focus(); }, 0);
+  }
+  function closeTerm(){ term.hidden = true; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('tbtn').addEventListener('click', openTerm); $('tx').addEventListener('click', closeTerm);
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('[data-term]'); if (a) { e.preventDefault(); openTerm(); } });
+  if (location.hash === '#terminal' || /[?&]terminal/.test(location.search)) setTimeout(openTerm, 400);
+  term.addEventListener('click', function(e){ if (e.target === tout || e.target === term) tcmd.focus(); });
+  addEventListener('keydown', function(e){
+    if (term.hidden) { if (e.key === '/' && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); openTerm(); } return; }
+    if (e.key === 'Escape') return closeTerm();
+    if (e.key === 'Enter') { var v = tcmd.value; tcmd.value = ''; run(v); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) tcmd.value = hist[--hi]; }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); tcmd.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
+    else if (e.key === 'Tab') {
+      e.preventDefault(); if (document.activeElement !== tcmd) return tcmd.focus();
+      var ps = tcmd.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, cur = (first ? ps[0] : ps[1]).toLowerCase();
+      var m = (first ? Object.keys(CMD) : argsFor(ps[0].toLowerCase())).filter(function(k){ return k.indexOf(cur) === 0; });
+      if (m.length === 1) tcmd.value = (first ? '' : ps[0] + ' ') + m[0] + (first && argsFor(m[0]).length ? ' ' : '');
+      else if (m.length > 1) out(m.join('   '), 'd');
+    }
+  });
+
+  function both(){ build(); update(); }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', both);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(both, 60); });
+  addEventListener('load', function(){ setTimeout(both, 200); });
+  setTimeout(both, 1500); both();
+})();
+</script>
 </body>
 </html>
