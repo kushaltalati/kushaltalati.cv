@@ -243,7 +243,8 @@ html:not(.js) .rv{opacity:1;transform:none}
 #tthread .br{stroke-width:1.6}
 .panel svg.art{z-index:1}
 .thint{color:inherit;text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}.thint:hover{color:var(--accent)}.thint kbd{font:inherit;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:4px}
-@media (max-width:700px){.thint kbd{display:none}}
+.thint .t{display:none}
+@media (max-width:700px){.thint .k{display:none}.thint .t{display:inline}}
 #gcount{opacity:0;transition:opacity .35s;color:var(--accent)}
 #gcount.show{opacity:1}
 @media (max-width:900px){#gcount{display:none}}
@@ -288,7 +289,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 .lane em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;opacity:.75}
 html.night{--bone:#cbc4b5;--accent:#dc5029}
 html.night body{background:#070708}
-@media (max-width:700px){.tools{right:8px;bottom:74px}.tools kbd{display:none}.pet{width:26px;height:26px}.lane{grid-template-columns:104px 1fr 62px}}
+@media (max-width:700px){.tools{display:none}.pet{width:26px;height:26px}.lane{grid-template-columns:104px 1fr 62px}}
 @media (prefers-reduced-motion:reduce){.pet{display:none}}
 @media (prefers-reduced-motion:reduce){.balloon{display:none}#thread path,#thread circle{transition:none}}
 </style>
@@ -308,7 +309,7 @@ html.night body{background:#070708}
 <main id="main">
   <section class="hero" id="top">
     <canvas id="field" aria-hidden="true"></canvas>
-    <p class="eyebrow mono"><span>Portfolio · 2026</span><a class="thint" href="#terminal" data-term>Terminal edition: press <kbd>/</kbd></a><span>Bengaluru, India</span></p>
+    <p class="eyebrow mono"><span>Portfolio · 2026</span><a class="thint" href="#terminal" data-term>Terminal edition<span class="k">: press <kbd>/</kbd></span><span class="t"> →</span></a><span>Bengaluru, India</span></p>
     <h1><span class="ln"><span>Kushal</span></span><span class="ln"><span>Talati<em>.</em></span></span></h1>
     <div class="hero-foot">
       <p class="role mono">Currently<b id="role">competitive programmer</b></p>

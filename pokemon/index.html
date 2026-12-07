@@ -84,10 +84,10 @@ section{padding:70px 0 0}
 .dex{display:grid;grid-template-columns:330px minmax(0,1fr);border:3px solid var(--navy);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--shadow);background:var(--panel);min-height:560px}
 .dex-side{position:relative;background:var(--red)}
 .dex-list{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:7px;overflow-y:auto}
-.dex-list button{display:grid;grid-template-columns:34px 46px 1fr;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font:600 14.5px var(--sans);padding:7px 10px;cursor:pointer}
-.dex-list button:hover{background:rgba(255,255,255,.26)}
+.dex-list button{display:grid;grid-template-columns:34px 46px 1fr;align-items:center;gap:8px;width:100%;text-align:left;border:0;border-radius:9px;background:rgba(0,0,0,.24);color:#fff;font:600 14.5px var(--sans);padding:7px 10px;cursor:pointer}
+.dex-list button:hover{background:rgba(0,0,0,.36)}
 .dex-list button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2.5px var(--navy)}
-.dex-list .no{font:8px var(--px);opacity:.8}
+.dex-list .no{font:8px var(--px)}
 .dex-list canvas{width:40px;height:40px;image-rendering:pixelated;background:rgba(255,255,255,.9);border-radius:6px}
 .dex-view{padding:30px 34px 34px;background:var(--screen);background-image:linear-gradient(var(--screen2) 1px,transparent 1px),linear-gradient(90deg,var(--screen2) 1px,transparent 1px);background-size:14px 14px}
 .entry{background:rgba(255,255,255,.93);border:3px solid var(--navy);border-radius:14px;padding:26px 28px 28px;animation:pop .22s ease-out}
@@ -103,7 +103,7 @@ section{padding:70px 0 0}
 .entry code{font:500 .9em ui-monospace,Menlo,monospace;background:#eef0f4;border-radius:4px;padding:1px 5px}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
 .facts div{border:2px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff}
-.facts small{display:block;font:7.5px var(--px);color:var(--faint);margin-bottom:6px;text-transform:uppercase}
+.facts small{display:block;font:7.5px var(--px);color:#5f6779;margin-bottom:6px;text-transform:uppercase}
 .facts b{font:700 14.5px var(--sans);color:var(--navy)}
 .moves-h{font:8.5px var(--px);color:var(--faint);margin:18px 0 9px;text-transform:uppercase}
 .moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -256,7 +256,7 @@ dialog[open] .arena canvas{animation:appear .5s ease-out,idle 1s .5s steps(2) in
 .roof{background:repeating-linear-gradient(90deg,var(--c) 0 22px,color-mix(in srgb,var(--c) 82%,#000) 22px 44px);border-bottom:3px solid var(--navy);padding:16px 20px 13px;font:10.5px/1.6 var(--px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .gym-body{padding:20px 22px 22px}
 .gstat{display:inline-block;font:8px var(--px);padding:6px 9px 5px;border-radius:6px;background:var(--navy);color:#fff;margin-bottom:12px}
-.gstat.live{background:#2f9c4a}
+.gstat.live{background:#237a39}
 .gym h3{font:800 21px/1.2 var(--sans);margin:0 0 3px;color:var(--navy);letter-spacing:-.015em}
 .gym .org{color:var(--muted);margin:0 0 14px;font-size:15px}
 .gym ol{margin:4px 0 0;padding:0;list-style:none}
@@ -316,7 +316,7 @@ html[data-time=night] .map .wave{stroke:#35508c}
 html[data-time=night] .top{box-shadow:0 3px 0 rgba(0,0,0,.4)}
 body,.map,.grass,.arena{transition:background-color .5s}
 
-@media (max-width:900px){.gyms{grid-template-columns:minmax(0,1fr)}.pin{width:16px;height:16px;margin:-8px 0 0 -8px;border-width:3px}.pin::after{display:none}#hiker{width:24px;height:30px;margin:-36px 0 0 -12px}.tog{padding:7px 6px 6px;font-size:7px}}
+@media (max-width:900px){.gyms{grid-template-columns:minmax(0,1fr)}.pin{width:24px;height:24px;margin:-12px 0 0 -12px;border-width:4px}.pin::after{display:none}#hiker{width:24px;height:30px;margin:-36px 0 0 -12px}.tog{padding:7px 6px 6px;font-size:7px}}
 @media (prefers-reduced-motion:reduce){.gym li,.earned{animation:none;opacity:1}#hiker{transition:none}.pin[aria-pressed=true]{animation:none}}
 
 @media (max-width:900px){.starter{grid-template-columns:1fr}.pick{flex-direction:row;text-align:left}.tufts{grid-template-columns:repeat(8,1fr)}.tuft:nth-child(n+9){display:none}.tback{grid-template-columns:1fr}.dex-bar .count{margin-left:0;width:100%}}
@@ -388,7 +388,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
       <a href="/" class="back">Main site</a>
     </nav>
     <button type="button" class="tog" id="timeb" aria-pressed="false" aria-label="Switch between day and night">DAY</button>
-    <button type="button" class="tog" id="sndb" aria-pressed="false" aria-label="Sound effects">SOUND OFF</button>
+    <button type="button" class="tog" id="sndb" aria-pressed="false">SOUND OFF</button>
   </div>
 </header>
 
@@ -537,7 +537,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
 
   <section id="contact">
     <div class="talk">
-      <p id="say" aria-label="Kushal wants to work with you. What will you do?"></p>
+      <p id="say"></p>
       <div class="menu">
         <a href="mailto:kushal.bt21@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/kushaltalati/">LinkedIn</a>
@@ -563,7 +563,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TYPES = { systems:'#5b7fa6', ai:'#b05cc8', web:'#3aa0f0', 'open source':'#4caf5a', games:'#e0a81c', contests:'#ef6b3b', tool:'#8a8f9c', database:'#2f9c95', ios:'#333a4d' };
+  var TYPES = { systems:'#4c6d93', ai:'#9a48b3', web:'#1b6fb8', 'open source':'#2e7d3a', games:'#8f6700', contests:'#c0461a', tool:'#636876', database:'#1f7a74', ios:'#333a4d' };
   function chip(t, c){ return '<span class="type" style="background:' + (c || TYPES[t] || '#667') + '">' + t + '</span>'; }
   function $(id){ return document.getElementById(id); }
   function type(el, text){
@@ -828,7 +828,7 @@ body,.map,.grass,.arena{transition:background-color .5s}
     { l:'SURAT', x:112, y:224, left:true, t:'Surat, where it started. School at DPS Tapi, and volunteering with Roots and Rise: teaching children at a school for specially-abled students through art, and leading recreational activities at an old-age home.' },
     { l:'BENGALURU', x:212, y:352, left:true, t:'Bengaluru, home base. Computer science at Scaler School of Technology, nine months as an SDE intern at Scaler AI Labs, and now a Teaching Assistant for Advanced DSA.' },
     { l:'CHENNAI', x:276, y:318, t:'Chennai. ICPC 2026 Chennai Regionals: team O(1) hope was selected for the regional round after the October 2026 online preliminary round.' },
-    { l:'IIT MADRAS', x:286, y:374, t:'IIT Madras. Shaastra Programming Contest: reached the on-site final round.' },
+    { l:'IIT MADRAS', x:286, y:380, t:'IIT Madras. Shaastra Programming Contest: reached the on-site final round.' },
     { l:'PILANI', x:190, y:112, t:'BITS Pilani. B.Sc. (Hons.) in Computer Science, a work-integrated program taken in parallel with Scaler School of Technology.' },
     { l:'TOKYO', x:752, y:172, left:true, t:'Tokyo. HPAIR Asia Conference 2025.' }
   ];
