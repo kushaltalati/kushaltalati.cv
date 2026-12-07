@@ -238,10 +238,15 @@ html:not(.js) .rv{opacity:1;transform:none}
 #thread path{fill:none;stroke:url(#tg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset .35s linear}
 #thread circle{fill:var(--accent);transition:cx .35s linear,cy .35s linear}
 .track{position:relative}
-#tthread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;display:none}
+#tthread{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible;display:none}
 #tthread path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tthread circle{fill:var(--accent)}
-@media (min-width:901px){.bar{display:none}.panel{padding-bottom:84px;gap:14px}.panel h3{font-size:clamp(34px,min(5.4vw,10.5vh),88px)}.panel .stat{font-size:clamp(28px,min(3.6vw,6.5vh),54px)}.panel svg.art{width:min(32%,290px,34vh)}.more a{padding:min(13px,1.25vh) 0;font-size:clamp(18px,min(2.3vw,3.7vh),32px)}}
+#tthread .br{stroke-width:1.6}
+.panel svg.art{z-index:1}
+#gcount{opacity:0;transition:opacity .35s;color:var(--accent)}
+#gcount.show{opacity:1}
+@media (max-width:900px){#gcount{display:none}}
+@media (min-width:901px){.bar{display:none}.panel{gap:14px;padding-bottom:54px}.panel h3{font-size:clamp(34px,min(5.4vw,10.5vh),88px)}.panel .stat{font-size:clamp(28px,min(3.6vw,6.5vh),54px)}.panel svg.art{width:min(32%,290px,34vh)}.more a{padding:min(13px,1.25vh) 0;font-size:clamp(18px,min(2.3vw,3.7vh),32px)}}
 .mail{border-bottom-color:transparent!important}
 .contact{padding-bottom:96px}
 @media (max-width:700px){.nav nav a:first-child{display:none}.dex{margin-left:0!important}.board a{width:50px}.board a i{font-size:7px;letter-spacing:0}.board .tot{padding:0 9px;font-size:15px}}
@@ -369,7 +374,7 @@ html.night body{background:#070708}
 
   <section class="builds" id="builds">
     <div class="pin">
-      <h2 class="lab mono"><span>C — Selected builds</span><span>Keep scrolling →</span></h2>
+      <h2 class="lab mono"><span>C — Selected builds</span><span id="gcount">0 / 5 read</span><span>Keep scrolling →</span></h2>
       <div class="track" id="track">
         <svg id="tthread" aria-hidden="true"><path id="ttp"/><circle id="ttc" r="5"/></svg>
 
@@ -396,7 +401,7 @@ html.night body{background:#070708}
 
         <article class="panel">
           <span class="no">02</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#ece7dc" stroke-width="2" fill="none"><path d="M150 30L70 80M150 30l80 50M70 100l-36 30M70 100l36 30M230 100l-36 30M230 100l36 30"/></g><rect x="120" y="10" width="60" height="22" fill="#ff5b2e"/><g fill="#ece7dc"><rect x="44" y="78" width="52" height="22"/><rect x="204" y="78" width="52" height="22"/><rect x="14" y="128" width="40" height="16"/><rect x="86" y="128" width="40" height="16"/><rect x="174" y="128" width="40" height="16"/><rect x="246" y="128" width="40" height="16"/></g></svg>
+          <svg class="art" data-t="tree" viewBox="0 0 300 150" aria-hidden="true"><rect x="120" y="10" width="60" height="22" fill="#ff5b2e"/><g fill="#ece7dc"><rect x="44" y="78" width="52" height="22"/><rect x="204" y="78" width="52" height="22"/><rect x="14" y="128" width="40" height="16"/><rect x="86" y="128" width="40" height="16"/><rect x="174" y="128" width="40" height="16"/><rect x="246" y="128" width="40" height="16"/></g></svg>
           <span class="tag mono">C++17 · standard library only · Jun 2026</span>
           <h3>MiniDB, a database engine from scratch</h3>
           <div class="body">
@@ -407,7 +412,7 @@ html.night body{background:#070708}
 
         <article class="panel">
           <span class="no">03</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><rect x="0" y="14" width="300" height="26" fill="#ff5b2e" fill-opacity=".22"/><rect x="0" y="48" width="300" height="26" fill="#ece7dc" fill-opacity=".14"/><g fill="#ff5b2e"><rect x="10" y="24" width="10" height="4"/><rect x="34" y="23" width="150" height="6"/></g><g fill="#ece7dc"><rect x="10" y="58" width="10" height="4"/><rect x="13" y="55" width="4" height="10"/><rect x="34" y="57" width="210" height="6"/><rect x="34" y="96" width="170" height="6" fill-opacity=".4"/><rect x="34" y="126" width="90" height="6" fill-opacity=".4"/></g></svg>
+          <svg class="art" data-t="diff" viewBox="0 0 300 150" aria-hidden="true"><rect x="0" y="14" width="300" height="26" fill="#ff5b2e" fill-opacity=".22"/><rect x="0" y="48" width="300" height="26" fill="#ece7dc" fill-opacity=".14"/><g fill="#ff5b2e"><rect x="10" y="24" width="10" height="4"/><rect x="34" y="23" width="150" height="6"/></g><g fill="#ece7dc"><rect x="10" y="58" width="10" height="4"/><rect x="13" y="55" width="4" height="10"/><rect x="34" y="57" width="210" height="6"/><rect x="34" y="96" width="170" height="6" fill-opacity=".4"/><rect x="34" y="126" width="90" height="6" fill-opacity=".4"/></g></svg>
           <span class="tag mono">Python · open source · Oct 2026</span>
           <h3>Contributor to Microsoft's PyRIT</h3>
           <div class="body">
@@ -418,7 +423,7 @@ html.night body{background:#070708}
 
         <article class="panel">
           <span class="no">04</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true" id="heat"></svg>
+          <svg class="art" data-t="grid" viewBox="0 0 300 150" aria-hidden="true" id="heat"></svg>
           <span class="tag mono">JavaScript · Cloudflare Workers · SwiftUI · Sep 2026</span>
           <h3>CP Forge + SeeP</h3>
           <div class="body">
@@ -429,7 +434,7 @@ html.night body{background:#070708}
 
         <article class="panel">
           <span class="no">05</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#0b0b0d" stroke-width="2"><rect x="60" y="22" width="78" height="110" rx="8" fill="#ece7dc" transform="rotate(-14 99 77)"/><rect x="112" y="16" width="78" height="110" rx="8" fill="#ece7dc"/><rect x="164" y="22" width="78" height="110" rx="8" fill="#ff5b2e" transform="rotate(14 203 77)"/></g><text x="151" y="86" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="46" fill="#0b0b0d">A</text></svg>
+          <svg class="art" data-t="cards" viewBox="0 0 300 150" aria-hidden="true"><g stroke="#0b0b0d" stroke-width="2"><rect x="60" y="22" width="78" height="110" rx="8" fill="#ece7dc" transform="rotate(-14 99 77)"/><rect x="112" y="16" width="78" height="110" rx="8" fill="#ece7dc"/><rect x="164" y="22" width="78" height="110" rx="8" fill="#ff5b2e" transform="rotate(14 203 77)"/></g><text x="151" y="86" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="46" fill="#0b0b0d">A</text></svg>
           <span class="tag mono">TypeScript · React · work in progress</span>
           <h3>Cardia, 23 card games at one table</h3>
           <div class="body">
@@ -440,7 +445,7 @@ html.night body{background:#070708}
 
         <article class="panel">
           <span class="no">06</span>
-          <svg class="art" viewBox="0 0 300 150" aria-hidden="true"><rect x="96" y="6" width="108" height="140" fill="#ece7dc"/><g fill="#0b0b0d"><rect x="110" y="20" width="56" height="8"/><rect x="110" y="40" width="80" height="3"/><rect x="110" y="50" width="80" height="3"/><rect x="110" y="60" width="62" height="3"/><rect x="110" y="80" width="80" height="3"/><rect x="110" y="90" width="72" height="3"/><rect x="110" y="110" width="80" height="3"/><rect x="110" y="120" width="50" height="3"/></g><rect x="110" y="71" width="34" height="4" fill="#ff5b2e"/><rect x="110" y="101" width="34" height="4" fill="#ff5b2e"/></svg>
+          <svg class="art" data-t="doc" viewBox="0 0 300 150" aria-hidden="true"><rect x="96" y="6" width="108" height="140" fill="#ece7dc"/><g fill="#0b0b0d"><rect x="110" y="20" width="56" height="8"/><rect x="110" y="40" width="80" height="3"/><rect x="110" y="50" width="80" height="3"/><rect x="110" y="60" width="62" height="3"/><rect x="110" y="80" width="80" height="3"/><rect x="110" y="90" width="72" height="3"/><rect x="110" y="110" width="80" height="3"/><rect x="110" y="120" width="50" height="3"/></g><rect x="110" y="71" width="34" height="4" fill="#ff5b2e"/><rect x="110" y="101" width="34" height="4" fill="#ff5b2e"/></svg>
           <span class="tag mono">Python · Node · Claude Code skill · Oct 2026</span>
           <h3>resumancer</h3>
           <div class="body">
@@ -662,7 +667,7 @@ html.night body{background:#070708}
   function solve(cell, i, edgeY){
     var id = cell.dataset.s; if (solved[id]) return; solved[id] = 1; nsolved++;
     cell.classList.add('ok'); tone(NOTES[i], 2.4, 'triangle', 0.09);
-    $('tot').textContent = nsolved + ' / 5';
+    $('tot').textContent = nsolved + ' / 5'; $('gcount').textContent = nsolved + ' / 5 read';
     /* released at the line where the section ends */
     var y = Math.min(innerHeight - 30, edgeY - 21);
     balloon(i, innerWidth * (0.18 + Math.random() * 0.14), y, 0);
@@ -680,7 +685,16 @@ html.night body{background:#070708}
      On wide screens it turns and runs sideways with the builds gallery. */
   var svg = $('thread'), pre = $('tp'), post = $('tp2'), tip = $('tc'), grad = $('tg');
   var tsvg = $('tthread'), tpath = $('ttp'), ttip = $('ttc'), track = $('track'), builds = $('builds');
-  var wide = matchMedia('(min-width:901px)'), L1 = 0, L2 = 0, LT = 0, labelH = 0, H = 0, g = 10, trackW = 0, yPost = 0;
+  var wide = matchMedia('(min-width:901px)'), branches = [], L1 = 0, L2 = 0, LT = 0, labelH = 0, H = 0, g = 10, trackW = 0, yPost = 0;
+  /* each drawing has a skeleton the line draws, in the drawing's own 300 x 150 space */
+  var TR = {
+    tree: [34,130, 70,100, 106,130, 70,100, 70,80, 150,30, 230,80, 230,100, 194,130, 230,100, 266,130],
+    diff: [0,14, 300,14, 300,40, 0,40, 0,74, 300,74, 300,48, 0,48],
+    grid: [-5,-3, 305,-3, 305,153, -5,153, -5,-3],
+    cards: [43,30, 116,11, 186,11, 259,30, 231,145, 172,131, 130,131, 71,145, 43,30],
+    doc: [91,151, 91,1, 209,1, 209,151, 91,151]
+  };
+  function clearBranches(){ branches.forEach(function(b){ b.e.remove(); b.art.style.opacity = ''; }); branches = []; }
   function oy(el){ var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function build(){
     var de = document.documentElement, W = de.clientWidth; H = de.scrollHeight;
@@ -703,12 +717,23 @@ html.night body{background:#070708}
       [].forEach.call(track.querySelectorAll('.panel'), function(pn, k){ if (!k) return; var x = pn.offsetLeft; td += ' L' + (x - 7) + ',' + yl + ' l0,11 l14,0 l0,-11'; });
       td += ' L' + (trackW - g) + ',' + yl;
       tpath.setAttribute('d', td); LT = tpath.getTotalLength(); tpath.style.strokeDasharray = LT;
+      /* branches: at a panel's border the line drops down and draws that panel's picture */
+      clearBranches(); var tr0 = track.getBoundingClientRect();
+      [].forEach.call(track.querySelectorAll('.panel'), function(pn){
+        var art = pn.querySelector('svg.art'), pts = art && TR[art.dataset.t]; if (!pts) return;
+        var ar = art.getBoundingClientRect(), sc = ar.width / 300, ax = ar.left - tr0.left, ay = ar.top - tr0.top, x0 = pn.offsetLeft;
+        var bd = 'M' + x0 + ',' + yl + ' L' + x0 + ',' + (ay + pts[1] * sc);
+        for (var i = 0; i < pts.length; i += 2) bd += ' L' + (ax + pts[i] * sc) + ',' + (ay + pts[i + 1] * sc);
+        var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('class', 'br'); e.setAttribute('d', bd); tsvg.insertBefore(e, tpath);
+        var len = e.getTotalLength(); e.style.strokeDasharray = len; e.style.strokeDashoffset = len;
+        branches.push({ e: e, len: len, x0: x0, span: (ax - x0) + ar.width * 1.5, art: art });
+      });
       /* 3: out of the gallery on the right, across, then down to the email */
       var bB = builds.offsetTop + builds.offsetHeight, yC = $('contact').offsetTop + Math.min(44, pad); yPost = bB - th + yl;
       var d2 = 'M' + xr + ',' + yPost + ' L' + xr + ',' + (yC - R) + ' Q' + xr + ',' + yC + ' ' + (xr - R) + ',' + yC + ' L' + (g + R) + ',' + yC + ' Q' + g + ',' + yC + ' ' + g + ',' + (yC + R) + tail;
       post.setAttribute('d', d2); L2 = post.getTotalLength(); post.style.strokeDasharray = L2; post.style.display = '';
     } else {
-      d += tail; tsvg.style.display = 'none'; post.style.display = 'none'; L2 = 0; LT = 0;
+      d += tail; clearBranches(); tsvg.style.display = 'none'; post.style.display = 'none'; L2 = 0; LT = 0;
     }
     pre.setAttribute('d', d); L1 = pre.getTotalLength(); pre.style.strokeDasharray = L1;
     var n = $('numbers'), a = n.offsetTop / H, b = (n.offsetTop + n.offsetHeight) / H;
@@ -727,7 +752,13 @@ html.night body{background:#070708}
     pre.style.strokeDashoffset = L1 - a;
     if (L2) {
       var dist = Math.max(1, trackW - innerWidth), p = Math.max(0, Math.min(1, -br.top / dist));
-      var t = reduce || p >= 1 ? LT : (p > 0 ? lenAt(tpath, LT, g + p * (trackW - 2 * g), 'x') : 0);
+      /* the tip runs ahead of the scroll so a panel is drawn while it is still in the middle of the screen */
+      var X = g + p * dist + (innerWidth - 2 * g) * Math.pow(p, 0.35);
+      var t = reduce || p >= 1 ? LT : (p > 0 ? lenAt(tpath, LT, X, 'x') : 0);
+      branches.forEach(function(b){
+        var q = reduce || p >= 1 ? 1 : Math.max(0, Math.min(1, (X - b.x0) / b.span));
+        b.e.style.strokeDashoffset = b.len * (1 - q); b.art.style.opacity = Math.max(0, Math.min(1, (q - 0.45) / 0.45));
+      });
       tpath.style.strokeDashoffset = LT - t;
       var tp = tpath.getPointAtLength(t); ttip.setAttribute('cx', tp.x); ttip.setAttribute('cy', tp.y);
       /* leaving the gallery, let the tip drift back down to its usual height */
@@ -741,7 +772,9 @@ html.night body{background:#070708}
     tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y); tip.style.opacity = active !== 'track' && (a > 0 || active === 'post') ? 1 : 0;
     var n = $('numbers'); tip.style.fill = pt.y >= n.offsetTop && pt.y <= n.offsetTop + n.offsetHeight ? '#0b0b0d' : '#ff5b2e';
 
-    board.classList.toggle('show', scrollY > vh * 0.45); $('tools').classList.toggle('show', scrollY > vh * 0.45); petMove();
+    /* inside the gallery the scoreboard steps aside and the count moves up into the header row */
+    var inG = !!L2 && br.top < vh * 0.35 && br.bottom > vh * 0.65, on = scrollY > vh * 0.45 && !inG;
+    board.classList.toggle('show', on); $('tools').classList.toggle('show', on); $('gcount').classList.toggle('show', inG); petMove();
     cells.forEach(function(c, i){
       var r = $(c.dataset.s).getBoundingClientRect(), last = c.dataset.s === 'contact';
       /* a section is done the moment its end line comes into view */
