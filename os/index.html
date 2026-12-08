@@ -147,6 +147,7 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
 <main class="desk" id="desk" aria-label="Desktop"></main>
 <nav class="dock" id="dock" aria-label="Dock"></nav>
 
+<script src="/termfs.js"></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width:700px)');
@@ -257,17 +258,19 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
     lb.appendChild(h('span', '', '~ $')); lb.appendChild(inp); t.appendChild(o); t.appendChild(lb); b.appendChild(t);
     function out(s, c, href){ var d = h('div', c || ''); if (href) d.appendChild(link(s, href, ' ')); else d.textContent = s; o.appendChild(d); o.scrollTop = o.scrollHeight; }
     var names = Object.keys(APPS);
+    function slug(x, into){ var k = x.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36) || 'item', n = k, i = 2; while (into[n]) n = k + '-' + i++; return n; }
+    var SEED = {
+      about: function(w){ w(D.about); }, work: {}, builds: {}, apps: {},
+      numbers: function(w){ D.nums.forEach(function(x){ w((x[0] + '          ').slice(0, 10) + x[1]); }); },
+      contact: function(w){ w(D.mail.replace('mailto:', '')); D.links.forEach(function(l){ w(l[0].toLowerCase(), '', l[1]); }); },
+      'resume.pdf': function(w){ w('binary file. try: open resume', 'd'); }
+    };
+    D.work.forEach(function(r){ SEED.work[slug(r.t, SEED.work)] = function(w){ w(r.t.toUpperCase() + '  ' + r.yr, 'c'); w(r.org, 'd'); r.li.forEach(function(l){ w('  · ' + l); }); }; });
+    D.builds.forEach(function(bd){ SEED.builds[bd.id] = function(w){ w(bd.t.toUpperCase(), 'c'); w(bd.tag, 'd'); w(bd.body); if (bd.stat) w(bd.stat, 'c'); if (bd.href) w(bd.href, '', bd.href); }; });
+    names.forEach(function(n){ SEED.apps[n] = function(w){ w('an app. to run it: open ' + n, 'd'); }; });
+    var FS = window.TermFS ? TermFS(SEED) : null, ps1 = lb.firstChild;
     var C = {
-      help: function(){ out('ls [builds|work|apps]   cat <name>   open <app>   neofetch   race   guess   date   clear   exit\napps: ' + names.join(', ')); },
-      ls: function(a){ if (a === 'builds') out(D.builds.map(function(x){ return x.id; }).join('   ')); else if (a === 'work') D.work.forEach(function(r){ out(r.t.toLowerCase()); }); else if (a === 'apps') out(names.join('   ')); else out('about   work/   builds/   numbers   contact   resume.pdf   apps/'); },
-      cat: function(a){
-        var bd = D.builds.filter(function(x){ return x.id === a; })[0];
-        if (a === 'about') out(D.about); else if (a === 'numbers') D.nums.forEach(function(x){ out((x[0] + '          ').slice(0, 10) + x[1]); });
-        else if (a === 'work') D.work.forEach(function(r){ out(r.t.toUpperCase() + '  ' + r.yr, 'c'); out(r.org, 'd'); r.li.forEach(function(l){ out('  · ' + l); }); });
-        else if (a === 'contact') { out(D.mail.replace('mailto:', '')); D.links.forEach(function(l){ out(l[0].toLowerCase(), '', l[1]); }); }
-        else if (bd) { out(bd.t.toUpperCase(), 'c'); out(bd.tag, 'd'); out(bd.body); if (bd.stat) out(bd.stat, 'c'); if (bd.href) out(bd.href, '', bd.href); }
-        else out('cat: ' + (a || '?') + ': no such file', 'd');
-      },
+      help: function(){ out('ls · cd · pwd · tree · cat <file>      look around\nmkdir · touch · rm · rmdir · mv · cp   make your own files and folders\necho hi > note.txt                     write to a file (>> appends)\nopen <app> · neofetch · race · guess · date · clear · exit\napps: ' + names.join(', ')); },
       open: function(a){ a = (a || '').replace('.pdf', '').replace('.txt', ''); if (APPS[a]) { out('opening ' + a + ' …', 'd'); open(a); } else out('open: ' + (a || '?') + ': no such app. try: ls apps', 'd'); },
       neofetch: function(){ ['KushalOS 1.0 (portfolio edition)', '--------', 'user     kushal', 'role     competitive programmer, systems-minded engineer', 'base     Bengaluru, from Surat', 'builds   ' + D.builds.length + ' selected', 'windows  ' + Object.keys(wins).length + ' open', 'kernel   one html file, no frameworks'].forEach(function(l, i){ out(l, i < 2 ? 'c' : ''); }); },
       race: function(){ var rows = [0, 1, 2].map(function(){ var d = h('div'); o.appendChild(d); return d; }), X = [['std::map   ', 204.5], ['heap       ', 109], ['flat array ', 40.6]], t0 = performance.now(); (function f(now){ var el = reduce ? 3000 : Math.min(3000, now - t0); X.forEach(function(x, i){ var k = Math.floor(el / x[1]); rows[i].textContent = x[0] + '█'.repeat(Math.round(k / 2)) + ' ' + k + ' adds'; if (i === 2) rows[i].className = 'c'; }); o.scrollTop = o.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0); },
@@ -277,21 +280,21 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
       clear: function(){ o.textContent = ''; },
       exit: function(){ close('terminal'); }
     };
-    function args(c){ return c === 'ls' ? ['builds', 'work', 'apps'] : c === 'open' ? names : c === 'cat' ? ['about', 'work', 'numbers', 'contact'].concat(D.builds.map(function(x){ return x.id; })) : []; }
+    function args(c){ return c === 'open' ? names : []; }
     function run(line){
-      out('~ $ ' + line, 'c');
+      out((FS ? FS.prompt() : '~') + ' $ ' + line, 'c');
       if (game) { if (/^q/i.test(line.trim())) { game = null; return out('back to the shell.', 'd'); } var v = parseInt(line, 10); if (isNaN(v)) return out('a number, or q', 'd'); game.k++; if (v === game.n) { out('accepted in ' + game.k + (game.k === 1 ? ' try.' : ' tries.'), 'c'); game = null; } else out(v < game.n ? 'higher' : 'lower'); return; }
       var p = line.trim().split(/\s+/).filter(function(x, i){ return !i || x.charAt(0) !== '-'; }), c = (p[0] || '').toLowerCase(); if (!c) return; hist.push(line); hi = hist.length;
-      if (C[c]) C[c]((p[1] || '').toLowerCase().replace(/^builds\/|^work\/|^apps\//, '')); else if (APPS[c]) C.open(c); else out(c + ': command not found. try: help', 'd');
+      if (FS && FS.has(c)) { FS.exec(c, line, out); ps1.textContent = FS.prompt() + ' $'; } else if (C[c]) C[c]((p[1] || '').toLowerCase().replace(/^.*\/(?=.)/, '')); else if (APPS[c]) C.open(c); else out(c + ': command not found. try: help', 'd');
     }
     inp.addEventListener('keydown', function(e){
       if (e.key === 'Enter') { var v = inp.value; inp.value = ''; run(v); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (hi > 0) inp.value = hist[--hi]; }
       else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
-      else if (e.key === 'Tab') { e.preventDefault(); var ps = inp.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, cur = (first ? ps[0] : ps[1]).toLowerCase(), m = (first ? Object.keys(C) : args(ps[0].toLowerCase())).filter(function(k){ return k.indexOf(cur) === 0; }); if (m.length === 1) inp.value = (first ? '' : ps[0] + ' ') + m[0] + (first && args(m[0]).length ? ' ' : ''); else if (m.length > 1) out(m.join('   '), 'd'); }
+      else if (e.key === 'Tab') { e.preventDefault(); var ps = inp.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, c0 = ps[0].toLowerCase(), cur = ps[ps.length - 1], pre = function(k){ return k.indexOf(cur.toLowerCase()) === 0; }, m = first ? Object.keys(C).concat(FS ? FS.names() : []).filter(pre) : FS && FS.has(c0) ? FS.complete(cur) : args(c0).filter(pre); if (m.length === 1) inp.value = ps.slice(0, -1).concat(m[0]).join(' ') + (first ? ' ' : ''); else if (m.length > 1) out(m.join('   '), 'd'); }
     });
     t.addEventListener('click', function(){ if (!String(getSelection())) inp.focus(); });
-    out('KushalOS terminal. type help, or: open builds', 'd'); setTimeout(function(){ inp.focus(); }, 30);
+    out('KushalOS terminal. type help, or try: ls, cd builds, mkdir mine', 'd'); setTimeout(function(){ inp.focus(); }, 30);
   }
 
   /* ---------- desktop + dock ---------- */

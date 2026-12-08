@@ -686,6 +686,7 @@ html.night body{background:#070708}
   <label class="tin"><span>~ $</span><input id="tcmd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Command"></label>
 </div>
 <div class="verdict" id="verdict" role="status"><b>Accepted</b><span class="mono" id="vtxt"></span></div>
+<script src="/termfs.js"></script>
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -902,15 +903,28 @@ html.night body{background:#070708}
   Object.keys(B).forEach(function(k){ if (B[k].href) LINKS[k] = B[k].href; });
   var mailEl = document.querySelector('.mail'), MAIL = mailEl ? mailEl.getAttribute('href') : '';
   function out(text, cls, href){ var d = document.createElement('div'); if (cls) d.className = cls; if (href) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; d.appendChild(a); } else d.textContent = text; tout.appendChild(d); tout.scrollTop = tout.scrollHeight; }
+  function rowOut(r, o){ var t = function(sel){ var e = r.querySelector(sel); return e ? txt(e) : ''; }; o(t('h3').toUpperCase() + '  ' + t('.yr'), 'c'); if (t('.org')) o(t('.org'), 'd'); [].forEach.call(r.querySelectorAll('li'), function(li){ o('  · ' + txt(li)); }); }
+  function slug(s, into){ var k = s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 36) || 'item', n = k, i = 2; while (into[n]) n = k + '-' + i++; return n; }
+  var SEED = {
+    about: function(o){ o(txt($('state'))); },
+    work: {}, builds: {}, rest: {},
+    numbers: function(o){ [].forEach.call(document.querySelectorAll('#numbers .num'), function(n){ o((txt(n.querySelector('b')) + '          ').slice(0, 10) + txt(n.querySelector('p'))); }); },
+    contact: function(o){ o(MAIL.replace('mailto:', '')); Object.keys(LINKS).filter(function(k){ return !B[k]; }).forEach(function(k){ o(k, '', LINKS[k]); }); },
+    'resume.pdf': function(o){ o('binary file. try: open resume', 'd'); }
+  };
+  [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var h = r.querySelector('h3'); SEED.work[slug(h ? txt(h) : 'role', SEED.work)] = function(o){ rowOut(r, o); }; });
+  Object.keys(B).forEach(function(k){ SEED.builds[k] = function(o){ var b = B[k]; o(b.title.toUpperCase(), 'c'); o(b.tag, 'd'); o(b.body); if (b.stat) o(b.stat, 'c'); if (b.href) o(b.href, '', b.href); }; });
+  [].forEach.call(document.querySelectorAll('.more a:not([data-term])'), function(r){ SEED.rest[slug(r.firstChild && r.firstChild.nodeType === 3 ? r.firstChild.textContent : txt(r), SEED.rest)] = function(o){ o(txt(r), '', r.href); }; });
+  var FS = window.TermFS ? TermFS(SEED, { cdHint: function(t){ t = t.replace(/\/$/, ''); return SECS.indexOf(t) >= 0 ? '. to scroll the page there: goto ' + t : ''; } }) : null;
+  function setPrompt(){ if (!FS) return; term.querySelector('.tin span').textContent = FS.prompt() + ' $'; term.querySelector('.tbar span').textContent = 'kushal@cv : ' + FS.prompt(); }
   var CMD = {
-    help: function(){ out('ls [builds|work|rest]  list what is here\ncat <name>             read it: about, work, contact, numbers, or any build\nopen <name>            open a build, resume, dex, classic, github, linkedin, codeforces\ncd <section>           jump to about, work, builds, numbers, contact\nneofetch · tree        the short version of me, and of this site\nrace                   replay the order-book benchmark, a million times slower\nguess                  binary-search a number against me\nmail kushal            write to me\ntheme night|day        dim the page, or not\nsound on|off           key clicks and a chord\ndate · history · echo · clear · exit\n\ntab completes, up arrow recalls. share this shell: kushaltalati.cv/#terminal'); },
+    help: function(){ out('ls · cd · pwd · tree     look around. it is a real little filesystem\ncat <file>               read it: about, numbers, contact, builds/orderbook …\nmkdir · touch · rm · rmdir · mv · cp     make your own files and folders\necho hi > note.txt       write to a file (>> appends). they stay after a reload\nopen <name>              open a build, resume, dex, classic, github, linkedin, codeforces\ngoto <section>           scroll the page to about, work, builds, numbers, contact\nneofetch                 the short version of me\nrace                     replay the order-book benchmark, a million times slower\nguess                    binary-search a number against me\nmail kushal              write to me\ntheme night|day          dim the page, or not\nsound on|off             key clicks and a chord\ndate · history · clear · exit\n\ntab completes, up arrow recalls. my files are read-only. share this shell: kushaltalati.cv/#terminal'); },
+    goto: function(a){ a = a.replace(/\/$/, '') || 'top'; if (SECS.indexOf(a) < 0) return out('goto: ' + a + ': no such section. try: ' + SECS.join(', '), 'd'); closeTerm(); $(a).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
     neofetch: function(){
       var pill = document.querySelector('.pill'), L = ['kushal@cv', '---------', 'role     competitive programmer, systems-minded engineer', 'base     Bengaluru, from Surat', 'status   ' + (pill ? txt(pill).toLowerCase() : ''), 'builds   ' + Object.keys(B).length + ' selected, more on github', 'solved   2000+ problems', 'next     ICPC Chennai Regionals', 'shell    kushaltalati.cv/#terminal'];
       var A = ['█  █ █████', '█ █    █  ', '██     █  ', '█ █    █  ', '█  █   █  ', '', '', '', ''];
       L.forEach(function(l, i){ var d = document.createElement('div'), a = document.createElement('span'); a.className = 'c'; a.textContent = (A[i] + '              ').slice(0, 14); d.appendChild(a); d.appendChild(document.createTextNode(l)); tout.appendChild(d); }); tout.scrollTop = tout.scrollHeight;
     },
-    tree: function(){ var k = Object.keys(B), R = [].map.call(document.querySelectorAll('#work .row h3'), txt); out('.\n├── about\n├── work/\n' + R.map(function(r, i){ return '│   ' + (i === R.length - 1 ? '└── ' : '├── ') + r.toLowerCase(); }).join('\n') + '\n├── builds/\n' + k.map(function(b, i){ return '│   ' + (i === k.length - 1 ? '└── ' : '├── ') + b; }).join('\n') + '\n├── numbers\n├── contact\n└── resume.pdf'); },
-    cd: function(a){ a = a.replace(/\/$/, '') || 'top'; if (a === '~' || a === '..') a = 'top'; if (SECS.indexOf(a) < 0) return out('cd: ' + a + ': no such section. try: ' + SECS.join(', '), 'd'); closeTerm(); $(a).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
     race: function(){
       var D = [['std::map   ', 204.5], ['heap       ', 109.0], ['flat array ', 40.6]], rows, t0 = performance.now(), DUR = reduce ? 0 : 3000;
       out('one add each, slowed a millionfold. std::map and heap are mine, the flat array is my teammate\'s.', 'd');
@@ -921,49 +935,29 @@ html.night body{background:#070708}
     theme: function(a){ var n = a ? a === 'night' : !document.documentElement.classList.contains('night'); document.documentElement.classList.toggle('night', n); out('theme ' + (n ? 'night' : 'day'), 'd'); },
     date: function(){ out(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST' + (istH < 5 ? ' · probably upsolving' : '')); },
     history: function(){ hist.forEach(function(h, i){ out((i + 1) + '  ' + h); }); },
-    echo: function(a, all){ out(all.replace(/^\s*echo\s?/i, '')); },
     man: function(){ CMD.help(); },
     vim: function(){ out('you would never get out. try: cat about', 'd'); },
-    rm: function(){ out('nice try. everything here is read-only.', 'c'); },
     ping: function(){ out('pong. for a real reply: mail kushal'); },
     classic: function(){ CMD.open('classic'); },
-    ls: function(a){
-      if (a === 'builds') out(Object.keys(B).join('   '));
-      else if (a === 'rest') [].forEach.call(document.querySelectorAll('.more a:not([data-term])'), function(r){ out(txt(r), '', r.href); });
-      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var h = r.querySelector('h3, b, strong'); out((h ? h.textContent : r.textContent).replace(/\s+/g, ' ').trim()); });
-      else if (a) out('ls: ' + a + ': no such directory', 'd');
-      else out('about   work/   builds/   rest/   numbers   contact   resume.pdf');
-    },
-    cat: function(a){
-      if (!a) return out('cat what? try: cat about', 'd');
-      if (a === 'about') out($('state').textContent.replace(/\s+/g, ' ').trim());
-      else if (a === 'work') [].forEach.call(document.querySelectorAll('#work .row'), function(r){ var t = function(sel){ var e = r.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }; out(t('h3').toUpperCase() + '  ' + t('.yr'), 'c'); if (t('.org')) out(t('.org'), 'd'); [].forEach.call(r.querySelectorAll('li'), function(li){ out('  · ' + li.textContent.replace(/\s+/g, ' ').trim()); }); });
-      else if (a === 'numbers') [].forEach.call(document.querySelectorAll('#numbers .num'), function(n){ out((txt(n.querySelector('b')) + '          ').slice(0, 10) + txt(n.querySelector('p'))); });
-      else if (a === 'contact') { out(MAIL.replace('mailto:', '')); Object.keys(LINKS).filter(function(k){ return !B[k]; }).forEach(function(k){ out(k, '', LINKS[k]); }); }
-      else if (B[a]) { var b = B[a]; out(b.title.toUpperCase(), 'c'); out(b.tag, 'd'); out(b.body); if (b.stat) out(b.stat, 'c'); if (b.href) out(b.href, '', b.href); }
-      else if (a === 'resume.pdf' || a === 'resume') out('binary file. try: open resume', 'd');
-      else out('cat: ' + a + ': no such file', 'd');
-    },
     open: function(a){ a = (a || '').replace('.pdf', ''); if (LINKS[a]) { out('opening ' + a + ' …', 'd'); window.open(LINKS[a], '_blank', 'noopener'); } else out('open: ' + (a || '?') + ': not found. try: ' + Object.keys(LINKS).join(', '), 'd'); },
     mail: function(){ if (MAIL) { out('opening your mail app …', 'd'); location.href = MAIL; } },
     sound: function(a){ out(setSound(a !== 'off'), 'd'); },
     whoami: function(){ out('a visitor. the better question is: cat about'); },
-    pwd: function(){ out('/home/kushal/cv'); },
     sudo: function(a, all){ out(/hire/.test(all) ? 'permission granted. next step: mail kushal' : 'nice try.', 'c'); },
     clear: function(){ tout.textContent = ''; },
     exit: function(){ closeTerm(); }
   };
-  function argsFor(c){ return c === 'ls' ? ['builds', 'work', 'rest'] : c === 'cd' ? SECS : c === 'theme' ? ['night', 'day'] : c === 'cat' ? ['about', 'work', 'contact', 'numbers'].concat(Object.keys(B)) : c === 'open' ? Object.keys(LINKS) : c === 'sound' ? ['on', 'off'] : c === 'mail' ? ['kushal'] : []; }
+  function argsFor(c){ return c === 'goto' ? SECS : c === 'theme' ? ['night', 'day'] : c === 'open' ? Object.keys(LINKS) : c === 'sound' ? ['on', 'off'] : c === 'mail' ? ['kushal'] : []; }
   function run(line){
-    out('~ $ ' + line, 'c');
+    out((FS ? FS.prompt() : '~') + ' $ ' + line, 'c');
     if (game) { var v = line.trim(); if (/^q/i.test(v)) { game = null; return out('ok, back to the shell.', 'd'); } var n = parseInt(v, 10); if (isNaN(n)) return out('a number from 1 to 100, or q', 'd'); game.k++; if (n === game.n) { out('accepted in ' + game.k + (game.k === 1 ? ' try' : ' tries') + (game.k <= 7 ? '. that is O(log n).' : '. binary search would have done it in 7.'), 'c'); game = null; } else out(n < game.n ? 'higher' : 'lower'); return; }
     var parts = line.trim().split(/\s+/).filter(function(x, i){ return !i || x.charAt(0) !== '-'; }), c = parts[0].toLowerCase();
     if (!c) return; hist.push(line); hi = hist.length;
-    if (CMD[c]) CMD[c]((parts[1] || '').toLowerCase().replace(/^builds\/|^work\//, ''), line); else out(c + ': command not found. try: help', 'd');
+    if (FS && FS.has(c)) { FS.exec(c, line, out); setPrompt(); } else if (CMD[c]) CMD[c]((parts[1] || '').toLowerCase().replace(/^.*\/(?=.)/, ''), line); else out(c + ': command not found. try: help', 'd');
   }
   function openTerm(){
     if (!term.hidden) return; lastFocus = document.activeElement; term.hidden = false; document.documentElement.style.overflow = 'hidden';
-    if (!tout.childNodes.length) { out('kushaltalati.cv, the terminal edition.', 'c'); out('type help, or try: neofetch, ls builds, race', 'd'); }
+    if (!tout.childNodes.length) { out('kushaltalati.cv, the terminal edition.', 'c'); out('type help, or try: ls, cd builds, mkdir mine, race', 'd'); }
     tcmd.value = ''; setTimeout(function(){ tcmd.focus(); }, 0);
   }
   function closeTerm(){ term.hidden = true; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
@@ -979,9 +973,9 @@ html.night body{background:#070708}
     else if (e.key === 'ArrowDown') { e.preventDefault(); tcmd.value = hi < hist.length - 1 ? hist[++hi] : (hi = hist.length, ''); }
     else if (e.key === 'Tab') {
       e.preventDefault(); if (document.activeElement !== tcmd) return tcmd.focus();
-      var ps = tcmd.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, cur = (first ? ps[0] : ps[1]).toLowerCase();
-      var m = (first ? Object.keys(CMD) : argsFor(ps[0].toLowerCase())).filter(function(k){ return k.indexOf(cur) === 0; });
-      if (m.length === 1) tcmd.value = (first ? '' : ps[0] + ' ') + m[0] + (first && argsFor(m[0]).length ? ' ' : '');
+      var ps = tcmd.value.replace(/^\s+/, '').split(/\s+/), first = ps.length < 2, c0 = ps[0].toLowerCase(), cur = ps[ps.length - 1], pre = function(k){ return k.indexOf(cur.toLowerCase()) === 0; };
+      var m = first ? Object.keys(CMD).concat(FS ? FS.names() : []).filter(pre) : FS && FS.has(c0) ? FS.complete(cur) : argsFor(c0).filter(pre);
+      if (m.length === 1) tcmd.value = ps.slice(0, -1).concat(m[0]).join(' ') + (first ? ' ' : '');
       else if (m.length > 1) out(m.join('   '), 'd');
     }
   });
