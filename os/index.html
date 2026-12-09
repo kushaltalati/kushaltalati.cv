@@ -208,8 +208,8 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
     if (b.stat) pane.appendChild(h('p', 'stat', b.stat)); if (b.href) pane.appendChild(link(b.go || 'Open', b.href));
   }
   function race(host){
-    var D3 = [['std::map', 204.5], ['heap', 109.0], ['flat array', 40.6]], lanes = D3.map(function(x, i){ var l = h('div', 'lane' + (i === 2 ? ' w' : '')); l.appendChild(h('span', '', x[0])); var ln = h('div', 'ln'), b = h('b'); ln.appendChild(b); l.appendChild(ln); var em = h('em', '', '0 adds'); l.appendChild(em); host.appendChild(l); return { b: b, em: em, ms: x[1] }; }), raf = 0;
-    function run(){ cancelAnimationFrame(raf); var t0 = performance.now(), DUR = 4000, top = DUR / 40.6; (function f(now){ var el = reduce ? DUR : Math.min(DUR, now - t0); lanes.forEach(function(l){ var k = Math.floor(el / l.ms); l.b.style.width = (k / top * 100) + '%'; l.em.textContent = k + ' adds'; }); if (el < DUR) raf = requestAnimationFrame(f); })(t0); }
+    var D3 = [['std::map', 184.1], ['heap', 107.8], ['flat array', 29.0]], lanes = D3.map(function(x, i){ var l = h('div', 'lane' + (i === 2 ? ' w' : '')); l.appendChild(h('span', '', x[0])); var ln = h('div', 'ln'), b = h('b'); ln.appendChild(b); l.appendChild(ln); var em = h('em', '', '0 adds'); l.appendChild(em); host.appendChild(l); return { b: b, em: em, ms: x[1] }; }), raf = 0;
+    function run(){ cancelAnimationFrame(raf); var t0 = performance.now(), DUR = 4000, top = DUR / 29.0; (function f(now){ var el = reduce ? DUR : Math.min(DUR, now - t0); lanes.forEach(function(l){ var k = Math.floor(el / l.ms); l.b.style.width = (k / top * 100) + '%'; l.em.textContent = k + ' adds'; }); if (el < DUR) raf = requestAnimationFrame(f); })(t0); }
     run(); return run;
   }
   var APPS = {
@@ -231,7 +231,7 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
     numbers: { name: 'Numbers', title: 'Numbers', gl: '#', cls: 'y', w: 560, h: 470, data: 1, render: function(b){ var g = h('div', 'nums'); D.nums.forEach(function(x){ var d = h('div'); d.appendChild(h('b', '', x[0])); d.appendChild(h('p', '', x[1])); g.appendChild(d); }); b.appendChild(g); } },
     orderbook: { name: 'Order Book', title: 'Order Book — replay', gl: '≡', cls: 'k', w: 560, h: 330, render: function(b){
       b.appendChild(h('span', 'tag mono', 'One add each, slowed a millionfold')); var host = h('div'); b.appendChild(host); var run = race(host);
-      var p = h('p', 'dim', 'Three designs behind one API. I wrote the std::map baseline and the heap book; the flat array that wins is my teammate\'s design.'); p.style.marginTop = '18px'; b.appendChild(p);
+      var p = h('p', 'dim', 'Three designs behind one API: a std::map baseline, a heap book, and the branch-free flat array that wins.'); p.style.marginTop = '18px'; b.appendChild(p);
       var bt = h('button', 'btn', 'Replay'); bt.type = 'button'; bt.addEventListener('click', run); b.appendChild(bt);
     } },
     resume: { name: 'Résumé', title: 'resume.pdf', gl: 'R', cls: '', w: 700, h: 560, render: function(b){
@@ -273,7 +273,7 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
       help: function(){ out('ls · cd · pwd · tree · cat <file>      look around\nmkdir · touch · rm · rmdir · mv · cp   make your own files and folders\necho hi > note.txt                     write to a file (>> appends)\nopen <app> · neofetch · race · guess · date · clear · exit\napps: ' + names.join(', ')); },
       open: function(a){ a = (a || '').replace('.pdf', '').replace('.txt', ''); if (APPS[a]) { out('opening ' + a + ' …', 'd'); open(a); } else out('open: ' + (a || '?') + ': no such app. try: ls apps', 'd'); },
       neofetch: function(){ ['KushalOS 1.0 (portfolio edition)', '--------', 'user     kushal', 'role     competitive programmer, systems-minded engineer', 'base     Bengaluru, from Surat', 'builds   ' + D.builds.length + ' selected', 'windows  ' + Object.keys(wins).length + ' open', 'kernel   one html file, no frameworks'].forEach(function(l, i){ out(l, i < 2 ? 'c' : ''); }); },
-      race: function(){ var rows = [0, 1, 2].map(function(){ var d = h('div'); o.appendChild(d); return d; }), X = [['std::map   ', 204.5], ['heap       ', 109], ['flat array ', 40.6]], t0 = performance.now(); (function f(now){ var el = reduce ? 3000 : Math.min(3000, now - t0); X.forEach(function(x, i){ var k = Math.floor(el / x[1]); rows[i].textContent = x[0] + '█'.repeat(Math.round(k / 2)) + ' ' + k + ' adds'; if (i === 2) rows[i].className = 'c'; }); o.scrollTop = o.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0); },
+      race: function(){ var rows = [0, 1, 2].map(function(){ var d = h('div'); o.appendChild(d); return d; }), X = [['std::map   ', 184.1], ['heap       ', 107.8], ['flat array ', 29.0]], t0 = performance.now(); (function f(now){ var el = reduce ? 3000 : Math.min(3000, now - t0); X.forEach(function(x, i){ var k = Math.floor(el / x[1]); rows[i].textContent = x[0] + '█'.repeat(Math.round(k / 2)) + ' ' + k + ' adds'; if (i === 2) rows[i].className = 'c'; }); o.scrollTop = o.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0); },
       guess: function(){ game = { n: 1 + Math.floor(Math.random() * 100), k: 0 }; out('I picked a number from 1 to 100. Binary search does it in 7. Type a number, or q.', 'c'); },
       date: function(){ out(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' IST'); },
       whoami: function(){ out('guest'); },

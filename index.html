@@ -398,14 +398,14 @@ html.night body{background:#070708}
           <span class="no">01</span>
           <span class="tag mono">C++17 · perf · cachegrind · Oct 2026</span>
           <div class="race" id="race"><p class="mono"><span>One add each, slowed a millionfold</span><button type="button" id="rerun">Replay</button></p>
-            <div class="lane" data-ms="204.5"><span>std::map</span><div class="ln"><b></b></div><em>0 adds</em></div>
-            <div class="lane" data-ms="109.0"><span>heap</span><div class="ln"><b></b></div><em>0 adds</em></div>
-            <div class="lane win" data-ms="40.6"><span>flat array</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="184.1"><span>std::map</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="107.8"><span>heap</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane win" data-ms="29.0"><span>flat array</span><div class="ln"><b></b></div><em>0 adds</em></div>
           </div>
           <h3>Low-latency limit order book</h3>
           <div class="body">
-            <p>Built with one teammate: three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote the <code>std::map</code> baseline and the heap book (1.9× faster adds), profiled all three, and wrote the analysis</strong> of why my teammate's flat-array design wins 5×.</p>
-            <div><p class="stat">p99 add · 84 ns</p><a class="go mono" href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">Pull request #110 ↗</a></div>
+            <p>Three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote a <code>std::map</code> baseline, a heap book (1.7× faster adds) and a branch-free flat-array book</strong> that adds an order in 29 ns, 6× faster than the baseline.</p>
+            <div><p class="stat">add · 29 ns</p><a class="go mono" href="https://github.com/kushaltalati/scaler-HFT-C--2028/commit/7bea8247e3c1ab518e50f518aa15f8c0d993ca00">Source on GitHub ↗</a></div>
           </div>
         </article>
 
@@ -489,11 +489,11 @@ html.night body{background:#070708}
     <h2 class="lab mono"><span>D — In numbers</span><span>All measured or counted</span></h2>
     <div class="nums">
       <div class="num rv"><b data-n="2000" data-s="+">2000+</b><p>problems solved across Codeforces, CodeChef and LeetCode</p></div>
-      <div class="num rv"><b data-n="84" data-s=" ns">84 ns</b><p>p99 order add in the book I built with a teammate</p></div>
+      <div class="num rv"><b data-n="29" data-s=" ns">29 ns</b><p>to add an order in my branch-free order book</p></div>
       <div class="num rv"><b data-n="2000" data-s="+" data-c="1">2,000+</b><p>benchmark tasks written to train and evaluate AI agents</p></div>
       <div class="num rv"><b>100–200</b><p>people adopted the multi-agent automation layer I built at Scaler AI Labs</p></div>
       <div class="num rv"><b data-n="70">70</b><p>tests across MiniDB, the database engine my team of four built</p></div>
-      <div class="num rv"><b>1.9×</b><p>faster adds from my heap order book than my <code>std::map</code> baseline</p></div>
+      <div class="num rv"><b>1.7×</b><p>faster adds from my heap order book than my <code>std::map</code> baseline</p></div>
     </div>
   </section>
 
@@ -850,7 +850,7 @@ html.night body{background:#070708}
   var race = $('race'), raceRAF = 0, raceRan = false;
   function runRace(){
     cancelAnimationFrame(raceRAF);
-    var lanes = [].slice.call(race.querySelectorAll('.lane')), DUR = 4000, top = DUR / 40.6, t0 = performance.now(), last = [];
+    var lanes = [].slice.call(race.querySelectorAll('.lane')), DUR = 4000, top = DUR / 29.0, t0 = performance.now(), last = [];
     (function frame(now){
       var el = Math.min(DUR, now - t0);
       lanes.forEach(function(l, i){
@@ -862,7 +862,7 @@ html.night body{background:#070708}
   }
   if (race) {
     $('rerun').addEventListener('click', runRace);
-    if (reduce) [].forEach.call(race.querySelectorAll('.lane'), function(l){ var n = Math.floor(4000 / +l.dataset.ms); l.querySelector('b').style.width = (n / (4000 / 40.6) * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; });
+    if (reduce) [].forEach.call(race.querySelectorAll('.lane'), function(l){ var n = Math.floor(4000 / +l.dataset.ms); l.querySelector('b').style.width = (n / (4000 / 29.0) * 100) + '%'; l.querySelector('em').textContent = n + ' adds'; });
     else if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !raceRan) { raceRan = true; runRace(); } }); }, { threshold: 0.9 }).observe(race);
   }
 
@@ -902,7 +902,7 @@ html.night body{background:#070708}
       L.forEach(function(l, i){ var d = document.createElement('div'), a = document.createElement('span'); a.className = 'c'; a.textContent = (A[i] + '              ').slice(0, 14); d.appendChild(a); d.appendChild(document.createTextNode(l)); tout.appendChild(d); }); tout.scrollTop = tout.scrollHeight;
     },
     race: function(){
-      var D = [['std::map   ', 204.5], ['heap       ', 109.0], ['flat array ', 40.6]], rows, t0 = performance.now(), DUR = reduce ? 0 : 3000;
+      var D = [['std::map   ', 184.1], ['heap       ', 107.8], ['flat array ', 29.0]], rows, t0 = performance.now(), DUR = reduce ? 0 : 3000;
       out('one add each, slowed a millionfold.', 'd');
       rows = D.map(function(){ var d = document.createElement('div'); tout.appendChild(d); return d; });
       (function f(now){ var el = Math.min(3000, DUR ? now - t0 : 3000); D.forEach(function(x, i){ var n = Math.floor(el / x[1]); rows[i].textContent = x[0] + ('█'.repeat(Math.round(n / 2)) + ' ' + n + ' adds'); if (i === 2) rows[i].className = 'c'; }); tout.scrollTop = tout.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0);

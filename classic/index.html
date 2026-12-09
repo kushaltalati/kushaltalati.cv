@@ -316,8 +316,8 @@ html:not(.js) .rv{opacity:1;transform:none}
           <span class="tag mono">C++17 · perf · cachegrind · Oct 2026</span>
           <h3>Low-latency limit order book</h3>
           <div class="body">
-            <p>Built with one teammate: three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote the <code>std::map</code> baseline and the heap book (1.9× faster adds), profiled all three, and wrote the analysis</strong> of why my teammate's flat-array design wins 5×.</p>
-            <div><p class="stat">p99 add · 84 ns</p><a class="go mono" href="https://github.com/KnightKnight27/scaler-HFT-C--2028/pull/110">Pull request #110 ↗</a></div>
+            <p>Three designs behind one API, checked against each other on a 1M-operation workload. <strong>I wrote a <code>std::map</code> baseline, a heap book (1.7× faster adds) and a branch-free flat-array book</strong> that adds an order in 29 ns, 6× faster than the baseline.</p>
+            <div><p class="stat">add · 29 ns</p><a class="go mono" href="https://github.com/kushaltalati/scaler-HFT-C--2028/commit/7bea8247e3c1ab518e50f518aa15f8c0d993ca00">Source on GitHub ↗</a></div>
           </div>
         </article>
 
@@ -399,11 +399,11 @@ html:not(.js) .rv{opacity:1;transform:none}
     <h2 class="lab mono"><span>04 — In numbers</span><span>All measured or counted</span></h2>
     <div class="nums">
       <div class="num rv"><b data-n="2000" data-s="+">2000+</b><p>problems solved across Codeforces, CodeChef and LeetCode</p></div>
-      <div class="num rv"><b data-n="84" data-s=" ns">84 ns</b><p>p99 order add in the book I built with a teammate</p></div>
+      <div class="num rv"><b data-n="29" data-s=" ns">29 ns</b><p>to add an order in my branch-free order book</p></div>
       <div class="num rv"><b data-n="2000" data-s="+" data-c="1">2,000+</b><p>benchmark tasks written to train and evaluate AI agents</p></div>
       <div class="num rv"><b>100–200</b><p>people adopted the multi-agent automation layer I built at Scaler AI Labs</p></div>
       <div class="num rv"><b data-n="70">70</b><p>tests across MiniDB, the database engine my team of four built</p></div>
-      <div class="num rv"><b>1.9×</b><p>faster adds from my heap order book than my <code>std::map</code> baseline</p></div>
+      <div class="num rv"><b>1.7×</b><p>faster adds from my heap order book than my <code>std::map</code> baseline</p></div>
     </div>
   </section>
 
