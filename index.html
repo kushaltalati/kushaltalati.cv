@@ -468,6 +468,7 @@ html.night body{background:#070708}
             <a href="https://build-verse-saarthi.vercel.app/">Saarthi <span>disaster relief · hackathon</span></a>
             <a href="/pokemon/">KushalDex <span>catch my projects, one by one</span></a>
             <a href="#terminal" data-term>Terminal edition <span>this site as a shell · press /</span></a>
+            <a href="/os/">KushalOS <span>this site as a desktop</span></a>
           </div>
           <div class="body"><p>Everything else lives on GitHub.</p><div><a class="go mono" href="https://github.com/kushaltalati">github.com/kushaltalati ↗</a></div></div>
         </article>
@@ -504,6 +505,7 @@ html.night body{background:#070708}
         <a href="/resume.pdf">Résumé</a>
         <a href="/pokemon/">KushalDex</a>
         <a href="#terminal" data-term>Terminal</a>
+        <a href="/os/">KushalOS</a>
       </nav>
     </div>
   </section>
@@ -864,9 +866,9 @@ html.night body{background:#070708}
     if (!SLUGS[i]) return; var q = function(sel){ var e = pn.querySelector(sel); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }, go = pn.querySelector('a.go');
     B[SLUGS[i]] = { title: q('h3'), tag: q('.tag'), body: q('.body p'), stat: q('.stat'), href: go ? go.href : '' };
   });
-  var LINKS = { resume: '/resume.pdf', dex: '/pokemon/', classic: '/classic/' }, SECS = ['top', 'about', 'work', 'builds', 'numbers', 'contact'], game = null;
+  var LINKS = { resume: '/resume.pdf', dex: '/pokemon/', os: '/os/', classic: '/classic/' }, SECS = ['top', 'about', 'work', 'builds', 'numbers', 'contact'], game = null;
   function txt(e){ return e.textContent.replace(/\s+/g, ' ').trim(); }
-  [].forEach.call(document.querySelectorAll('.foot a'), function(a){ var k = a.textContent.replace(/[^a-z]/gi, '').toLowerCase(); if (k && a.href && k !== 'rsum' && k !== 'kushaldex' && !a.hasAttribute('data-term')) LINKS[k] = a.href; });
+  [].forEach.call(document.querySelectorAll('.foot a'), function(a){ var k = a.textContent.replace(/[^a-z]/gi, '').toLowerCase(); if (k && a.href && k !== 'rsum' && k !== 'kushaldex' && k !== 'kushalos' && !a.hasAttribute('data-term')) LINKS[k] = a.href; });
   Object.keys(B).forEach(function(k){ if (B[k].href) LINKS[k] = B[k].href; });
   var mailEl = document.querySelector('.mail'), MAIL = mailEl ? mailEl.getAttribute('href') : '';
   function out(text, cls, href){ var d = document.createElement('div'); if (cls) d.className = cls; if (href) { var a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; d.appendChild(a); } else d.textContent = text; tout.appendChild(d); tout.scrollTop = tout.scrollHeight; }
@@ -885,7 +887,7 @@ html.night body{background:#070708}
   var FS = window.TermFS ? TermFS(SEED, { cdHint: function(t){ t = t.replace(/\/$/, ''); return SECS.indexOf(t) >= 0 ? '. to scroll the page there: goto ' + t : ''; } }) : null;
   function setPrompt(){ if (!FS) return; term.querySelector('.tin span').textContent = FS.prompt() + ' $'; term.querySelector('.tbar span').textContent = 'kushal@cv : ' + FS.prompt(); }
   var CMD = {
-    help: function(){ out('ls · cd · pwd · tree     look around. it is a real little filesystem\ncat <file>               read it: about, numbers, contact, builds/orderbook …\nmkdir · touch · rm · rmdir · mv · cp     make your own files and folders\necho hi > note.txt       write to a file (>> appends). they stay after a reload\nopen <name>              open a build, resume, dex, classic, github, linkedin, codeforces\ngoto <section>           scroll the page to about, work, builds, numbers, contact\nneofetch                 the short version of me\nrace                     replay the order-book benchmark, a million times slower\nguess                    binary-search a number against me\nmail kushal              write to me\ntheme night|day          dim the page, or not\nsound on|off             key clicks and a chord\ndate · history · clear · exit\n\ntab completes, up arrow recalls. my files are read-only. share this shell: kushaltalati.cv/#terminal'); },
+    help: function(){ out('ls · cd · pwd · tree     look around. it is a real little filesystem\ncat <file>               read it: about, numbers, contact, builds/orderbook …\nmkdir · touch · rm · rmdir · mv · cp     make your own files and folders\necho hi > note.txt       write to a file (>> appends). they stay after a reload\nopen <name>              open a build, resume, dex, os, classic, github, linkedin, codeforces\ngoto <section>           scroll the page to about, work, builds, numbers, contact\nneofetch                 the short version of me\nrace                     replay the order-book benchmark, a million times slower\nguess                    binary-search a number against me\nmail kushal              write to me\ntheme night|day          dim the page, or not\nsound on|off             key clicks and a chord\ndate · history · clear · exit\n\ntab completes, up arrow recalls. my files are read-only. share this shell: kushaltalati.cv/#terminal'); },
     goto: function(a){ a = a.replace(/\/$/, '') || 'top'; if (SECS.indexOf(a) < 0) return out('goto: ' + a + ': no such section. try: ' + SECS.join(', '), 'd'); closeTerm(); $(a).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); },
     neofetch: function(){
       var pill = document.querySelector('.pill'), L = ['kushal@cv', '---------', 'role     competitive programmer, systems-minded engineer', 'base     Bengaluru, from Surat', 'status   ' + (pill ? txt(pill).toLowerCase() : ''), 'builds   ' + Object.keys(B).length + ' selected, more on github', 'solved   2000+ problems', 'next     ICPC Chennai Regionals', 'shell    kushaltalati.cv/#terminal'];
@@ -906,6 +908,7 @@ html.night body{background:#070708}
     vim: function(){ out('you would never get out. try: cat about', 'd'); },
     ping: function(){ out('pong. for a real reply: mail kushal'); },
     classic: function(){ CMD.open('classic'); },
+    os: function(){ CMD.open('os'); },
     open: function(a){ a = (a || '').replace('.pdf', ''); if (LINKS[a]) { out('opening ' + a + ' …', 'd'); window.open(LINKS[a], '_blank', 'noopener'); } else out('open: ' + (a || '?') + ': not found. try: ' + Object.keys(LINKS).join(', '), 'd'); },
     mail: function(){ if (MAIL) { out('opening your mail app …', 'd'); location.href = MAIL; } },
     sound: function(a){ out(setSound(a !== 'off'), 'd'); },
