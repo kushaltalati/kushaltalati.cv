@@ -208,7 +208,7 @@ dl{margin:14px 0 0}dl div{border-top:1px solid var(--hair);padding:9px 0}dt{colo
     if (b.stat) pane.appendChild(h('p', 'stat', b.stat)); if (b.href) pane.appendChild(link(b.go || 'Open', b.href));
   }
   function race(host){
-    var D3 = [['std::map · mine', 204.5], ['heap · mine', 109.0], ["flat array · teammate's", 40.6]], lanes = D3.map(function(x, i){ var l = h('div', 'lane' + (i === 2 ? ' w' : '')); l.appendChild(h('span', '', x[0])); var ln = h('div', 'ln'), b = h('b'); ln.appendChild(b); l.appendChild(ln); var em = h('em', '', '0 adds'); l.appendChild(em); host.appendChild(l); return { b: b, em: em, ms: x[1] }; }), raf = 0;
+    var D3 = [['std::map', 204.5], ['heap', 109.0], ['flat array', 40.6]], lanes = D3.map(function(x, i){ var l = h('div', 'lane' + (i === 2 ? ' w' : '')); l.appendChild(h('span', '', x[0])); var ln = h('div', 'ln'), b = h('b'); ln.appendChild(b); l.appendChild(ln); var em = h('em', '', '0 adds'); l.appendChild(em); host.appendChild(l); return { b: b, em: em, ms: x[1] }; }), raf = 0;
     function run(){ cancelAnimationFrame(raf); var t0 = performance.now(), DUR = 4000, top = DUR / 40.6; (function f(now){ var el = reduce ? DUR : Math.min(DUR, now - t0); lanes.forEach(function(l){ var k = Math.floor(el / l.ms); l.b.style.width = (k / top * 100) + '%'; l.em.textContent = k + ' adds'; }); if (el < DUR) raf = requestAnimationFrame(f); })(t0); }
     run(); return run;
   }

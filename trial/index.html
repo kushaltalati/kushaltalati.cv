@@ -419,9 +419,9 @@ html.night body{background:#070708}
           <span class="no">01</span>
           <span class="tag mono">C++17 · perf · cachegrind · Oct 2026</span>
           <div class="race" id="race"><p class="mono"><span>One add each, slowed a millionfold</span><button type="button" id="rerun">Replay</button></p>
-            <div class="lane" data-ms="204.5"><span>std::map · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
-            <div class="lane" data-ms="109.0"><span>heap · mine</span><div class="ln"><b></b></div><em>0 adds</em></div>
-            <div class="lane win" data-ms="40.6"><span>flat array · teammate's</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="204.5"><span>std::map</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane" data-ms="109.0"><span>heap</span><div class="ln"><b></b></div><em>0 adds</em></div>
+            <div class="lane win" data-ms="40.6"><span>flat array</span><div class="ln"><b></b></div><em>0 adds</em></div>
           </div>
           <h3>Low-latency limit order book</h3>
           <div class="body">
@@ -927,7 +927,7 @@ html.night body{background:#070708}
     },
     race: function(){
       var D = [['std::map   ', 204.5], ['heap       ', 109.0], ['flat array ', 40.6]], rows, t0 = performance.now(), DUR = reduce ? 0 : 3000;
-      out('one add each, slowed a millionfold. std::map and heap are mine, the flat array is my teammate\'s.', 'd');
+      out('one add each, slowed a millionfold.', 'd');
       rows = D.map(function(){ var d = document.createElement('div'); tout.appendChild(d); return d; });
       (function f(now){ var el = Math.min(3000, DUR ? now - t0 : 3000); D.forEach(function(x, i){ var n = Math.floor(el / x[1]); rows[i].textContent = x[0] + ('█'.repeat(Math.round(n / 2)) + ' ' + n + ' adds'); if (i === 2) rows[i].className = 'c'; }); tout.scrollTop = tout.scrollHeight; if (el < 3000) requestAnimationFrame(f); })(t0);
     },
